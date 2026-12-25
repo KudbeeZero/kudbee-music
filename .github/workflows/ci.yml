@@ -28,7 +28,9 @@ jobs:
   # The eval gate: a real 2s render through Chromium + ffmpeg, then hermes-qa
   # scores it (container, not-black, not-frozen). "eval passed -> ship safely."
   smoke:
-    runs-on: ubuntu-latest
+    # Pinned: `ubuntu-latest` moved to 26.04, which Playwright 1.56.1 can't install
+    # Chromium on. Unpin together with a Playwright bump that supports the new image.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

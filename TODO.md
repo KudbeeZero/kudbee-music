@@ -559,6 +559,10 @@ Board** governance / Solana / token / NFT layer integrates with this engine via 
 later (kept out of this repo's core so it stays free + local).
 
 ## ✅ Shipped (newest first)
+- [x] **CI `smoke` pinned to `ubuntu-24.04`** — GitHub moved `ubuntu-latest` to 26.04, which
+      Playwright 1.56.1 has no Chromium for, so `smoke` died at browser install on every branch
+      (`main` last ran before the move, so it still showed green). Unpin in the same PR as a
+      Playwright bump that supports the new image. _(#254)_
 - [x] **🎧 The Band + the Stage — press play and hear the song (roadmap 3.7)** — about 100
       features in, the song factory had never made a sound. `lib/hermes/band.ts` reads a
       finished package like a session player reads a chart: key, chords, one of 10 genre
