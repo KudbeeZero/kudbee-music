@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { arrangeSong, clockTime, encodeWav, energyProfile, grooveFor, lineIndexAt, sectionKind, STEMS } from '../band';
+import { arrangeSong, clipWindow, clockTime, encodeWav, energyProfile, grooveFor, lineIndexAt, sectionKind, STEMS } from '../band';
 import { demoSong } from '../exampleSong';
 import { runPipeline } from '../pipeline';
 import { inputsFromLine, PLAYGROUND_GENRES } from '../livePlayground';
@@ -28,6 +28,22 @@ describe('the band — arrangeSong', () => {
     expect(b.keyName).toBe(a.keyName);
     const backing = (s: typeof a) => s.events.filter((e) => e.stem !== 'voice');
     expect(backing(b)).toEqual(backing(a));
+  });
+
+  it('clips a postable stretch: a hook when there is one, 12–30s, on bar lines, inside the song', async () => {
+    for (const pkg of [demoSong(), ...(await Promise.all(PLAYGROUND_GENRES.map((g) => generate('driving home after the funeral', g.id))))]) {
+      const s = arrangeSong(pkg);
+      const c = clipWindow(s);
+      expect(s.sections.find((x) => Math.abs(x.start - c.start) < 1e-6)?.kind).toBe('hook');
+      expect(c.end - c.start).toBeGreaterThanOrEqual(12);
+      expect(c.end - c.start).toBeLessThanOrEqual(30);
+      expect(c.end).toBeLessThanOrEqual(s.duration);
+      const bars = (c.end - c.start) / (240 / s.bpm);
+      expect(bars).toBeCloseTo(Math.round(bars), 4);
+    }
+    const tiny = arrangeSong({ ...demoSong(), sections: [{ label: 'Verse', lines: ['one line'] }] });
+    expect(clipWindow(tiny)).toMatchObject({ start: 0, end: tiny.duration });
+    expect(clipWindow(arrangeSong({ ...demoSong(), sections: [] })).start).toBe(0);
   });
 
   it('plays every section in order with all four stems, and every note is in key', async () => {

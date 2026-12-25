@@ -9,8 +9,8 @@
 //   · horizontal overflow (scrollWidth > viewport — the classic mobile bug)
 //   · tap targets smaller than 40px on touch devices (Apple HIG floor is 44px;
 //     40 keeps borderless icon-buttons honest without false alarms)
-// /hermes is audited twice: at the welcome gate, and again with a finished song open —
-// the screen people actually spend their time on (its overflow bug once hid the bottom
+// /hermes is audited three times: at the welcome gate, as a shared link, and with a finished
+// song open — the screen people actually spend their time on (its overflow bug once hid the bottom
 // nav on every phone while this script, gate-only, stayed green).
 // Screenshots land in out/mobile-matrix/ (gitignored) for eyeballing.
 //
@@ -41,6 +41,11 @@ const MATRIX = [
   { name: 'iPad Mini', profile: devices['iPad Mini'] },
   { name: 'Desktop 1280', profile: { viewport: { width: 1280, height: 800 } } },
 ];
+// A share token in the v1 layout (lib/hermes/shareLink.ts), with a long title to stress wrapping.
+const SHARED = Buffer.from(JSON.stringify({
+  v: 1, s: 12345,
+  i: { title: 'Kitchen Light, Sunday Morning, Grandmother’s House', theme: 'my grandmother singing while she cooked', mood: 'warm', genre: 'soul', tempoMin: 80, tempoMax: 96, voice: '', audience: 'Rosa', doNotUse: [], references: '', structure: 'full-song' },
+})).toString('base64url');
 const PAGES = ['/', '/hermes', '/crossroads', '/tde'];
 
 const argv = process.argv.slice(2);
@@ -108,6 +113,13 @@ async function auditPage(context, base, path, dev, slug) {
     await page.waitForTimeout(900);
     const withSong = await inspect(page, dev, `${slug}-song`, consoleErrors);
     problems.push(...withSong.map((p) => `[song open] ${p}`));
+    // …and the page a shared link opens, which is most visitors' first sight of the app
+    consoleErrors.length = 0;
+    await page.goto(`${base}/hermes?s=${SHARED}`, { waitUntil: 'load' });
+    await page.getByRole('button', { name: 'Play the song' }).waitFor();
+    await page.waitForTimeout(400);
+    const listening = await inspect(page, dev, `${slug}-shared`, consoleErrors);
+    problems.push(...listening.map((p) => `[shared link] ${p}`));
   }
   await page.close();
   return problems;

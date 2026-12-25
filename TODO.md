@@ -83,9 +83,9 @@ binding constraint. The phases below are ordered by what actually drives revenue
 - [ ] Usage limits actually enforced server-side per Stripe tier (needs Phase 0)
 
 **Phase 4 — Growth loop (compounding, not paid ads)**
-- [ ] **Public shareable song pages** — the share-card/PNG infra already exists; make a
-  shared song a public page with a "made with HERMES" link back (today share cards are
-  downloads, not a public growth surface)
+- [x] **Public shareable song pages** — a share link opens a listening page that ends in "Make
+  your own song", and the hook video carries the site's address (roadmap 3.8). Per-song
+  previews in chat apps still wait on activating `docs/og-unfurl.md`.
 - [ ] **Discord community** (already queued in the ecosystem backlog)
 - [ ] Referral incentive (free month for referring a paying friend)
 
@@ -559,6 +559,17 @@ Board** governance / Solana / token / NFT layer integrates with this engine via 
 later (kept out of this repo's core so it stays free + local).
 
 ## ✅ Shipped (newest first)
+- [x] **💌 Send it — a listening page, honest links, and a hook video (roadmap 3.8)** — a shared
+      link used to scroll a stranger past a brain diagram into the full pro studio. It now opens
+      a listening page: the song, a play button, the lyrics, and "Make your own song"
+      (`SharedSong.tsx`; `&studio=1` still goes straight to the deck). **Two real bugs fixed:**
+      links carried only the brief + seed, so edited lyrics, a re-picked hook or a new title
+      were silently replaced by the first draft (`sharedSong.ts` now carries the differences and
+      opens its own token to prove it's faithful, or offers no link); and opening someone's link
+      saved it to your vault and taught your brain their words. **Hook video:** one tap records
+      the song's biggest hook as a 9:16 karaoke clip, 12–30s, with the band's mix
+      (`clipVideo.ts` + `ClipMaker.tsx`; MediaRecorder, $0, no deps), MP4 where the browser can.
+      `mobile-matrix` audits the shared-link page too. Untested on a real iPhone. _(#254)_
 - [x] **CI `smoke` pinned to `ubuntu-24.04`** — GitHub moved `ubuntu-latest` to 26.04, which
       Playwright 1.56.1 has no Chromium for, so `smoke` died at browser install on every branch
       (`main` last ran before the move, so it still showed green). Unpin in the same PR as a

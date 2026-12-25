@@ -11,10 +11,17 @@ import { isValidOccasionId, findOccasionPack } from './occasionPacks';
 
 /** Bumped if the token layout changes; decodeShare rejects unknown versions. */
 const SHARE_VERSION = 1;
-/** A share token longer than this is refused outright (defense against abuse). */
-const MAX_TOKEN_LEN = 4000;
+/** A share token longer than this is refused outright (defense against abuse). Roomy
+ *  enough for a full edited lyric, still well under the 16KB URL limit at the edge. */
+export const MAX_TOKEN_LEN = 12_000;
 /** Free-text fields are capped (mirrors the pipeline's TEXT_CAP) before they hit state. */
 const TEXT_CAP = 2000;
+const LYRICS_CAP = 8000;
+
+/** What the artist changed after generation. Inputs + seed only reproduce the FIRST draft,
+ *  so anything rewritten since has to travel in the link itself. */
+export interface ShareEdits { title?: string; hook?: string; lyrics?: string }
+export interface SharedSong { inputs: SongInputs; seed: number; edits?: ShareEdits }
 
 const STRUCTURES: SongStructure[] = ['hook-first', 'verse-first', 'radio-edit', 'short-form', 'full-song'];
 const DANGEROUS = new Set(['__proto__', 'constructor', 'prototype']);
@@ -68,18 +75,41 @@ function sanitizeInputs(raw: unknown): SongInputs {
   };
 }
 
-/** Encode a song's inputs + seed into a compact, URL-safe share token. */
-export function encodeShare(inputs: SongInputs, seed: number): string {
-  const payload = { v: SHARE_VERSION, i: sanitizeInputs(inputs), s: (Number.isFinite(seed) ? seed : 0) >>> 0 };
+/** Untrusted text → plain printable text: no control characters (newlines optional), capped. */
+function cleanText(v: unknown, cap: number, multiline = false): string | undefined {
+  if (typeof v !== 'string') return undefined;
+  const flat = v.replace(/\r\n?/g, '\n')
+    // eslint-disable-next-line no-control-regex
+    .replace(multiline ? /[\u0000-\u0009\u000b-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g : /[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, ' ')
+    .slice(0, cap).trim();
+  return flat || undefined;
+}
+
+function sanitizeEdits(raw: unknown): ShareEdits | undefined {
+  if (!raw || typeof raw !== 'object') return undefined;
+  const r = raw as Record<string, unknown>;
+  const title = cleanText(r.t, 200), hook = cleanText(r.h, 300), lyrics = cleanText(r.l, LYRICS_CAP, true);
+  if (!title && !hook && !lyrics) return undefined;
+  return { ...(title ? { title } : {}), ...(hook ? { hook } : {}), ...(lyrics ? { lyrics } : {}) };
+}
+
+/** Encode a song's inputs + seed (plus any later edits) into a compact, URL-safe token.
+ *  Without edits the token is byte-identical to the original v1 layout. */
+export function encodeShare(inputs: SongInputs, seed: number, edits?: ShareEdits): string {
+  const e = edits && sanitizeEdits({ t: edits.title, h: edits.hook, l: edits.lyrics });
+  const payload = {
+    v: SHARE_VERSION, i: sanitizeInputs(inputs), s: (Number.isFinite(seed) ? seed : 0) >>> 0,
+    ...(e ? { e: { t: e.title, h: e.hook, l: e.lyrics } } : {}),
+  };
   return toB64Url(JSON.stringify(payload));
 }
 
 /**
- * Decode a share token back to { inputs, seed }, or null if it's malformed,
+ * Decode a share token back to { inputs, seed, edits? }, or null if it's malformed,
  * oversized, or the wrong version. Never throws. The JSON.parse reviver drops
  * prototype-pollution keys; sanitizeInputs coerces the rest.
  */
-export function decodeShare(token: string): { inputs: SongInputs; seed: number } | null {
+export function decodeShare(token: string): SharedSong | null {
   if (typeof token !== 'string' || !token || token.length > MAX_TOKEN_LEN) return null;
   let parsed: unknown;
   try {
@@ -90,10 +120,12 @@ export function decodeShare(token: string): { inputs: SongInputs; seed: number }
   if (!parsed || typeof parsed !== 'object') return null;
   const p = parsed as Record<string, unknown>;
   if (p.v !== SHARE_VERSION) return null;
-  return { inputs: sanitizeInputs(p.i), seed: numOr(p.s, 0) >>> 0 };
+  const edits = sanitizeEdits(p.e);
+  return { inputs: sanitizeInputs(p.i), seed: numOr(p.s, 0) >>> 0, ...(edits ? { edits } : {}) };
 }
 
-/** Build the full shareable URL for a token. Origin defaults to the current page. */
+/** Build the full shareable URL for a token. Origin defaults to the current page. It opens
+ *  the listening page; add `&studio=1` to land in the studio and watch the brain write it. */
 export function shareUrl(token: string, origin?: string): string {
   const base = origin ?? (typeof window !== 'undefined' ? window.location.origin : '');
   return `${base}/hermes?s=${token}`;
@@ -107,5 +139,5 @@ export function giftMessage(inputs: SongInputs, url: string): string {
   const who = inputs.audience.trim();
   const pack = findOccasionPack(inputs.occasion);
   if (!pack || !who) return url;
-  return `${pack.emoji} A ${pack.label} song for ${who} — open it to watch the brain write it: ${url}`;
+  return `${pack.emoji} A ${pack.label} song for ${who} — open it and press play: ${url}`;
 }

@@ -472,6 +472,26 @@ export function energyProfile(score: SongScore, buckets: number): number[] {
   return peak ? out.map((v) => v / peak) : out;
 }
 
+/**
+ * The stretch worth posting: the song's biggest hook (or its biggest section when nothing is
+ * called a hook), padded or trimmed by whole bars to land between `min` and `max` seconds.
+ */
+export function clipWindow(score: SongScore, min = 12, max = 30): { start: number; end: number; label: string } {
+  const barSec = 240 / score.bpm;
+  const sung = score.sections.filter((s) => s.kind !== 'intro' && s.kind !== 'outro');
+  const hooks = sung.filter((s) => s.kind === 'hook');
+  const pool = hooks.length ? hooks : sung.length ? sung : score.sections;
+  if (!pool.length) return { start: 0, end: Math.min(score.duration, max), label: 'Song' };
+  const power = (s: ScoreSection) =>
+    score.events.reduce((n, e) => (e.time >= s.start && e.time < s.end ? n + e.vel * (WEIGHT[e.inst] ?? 0.3) : n), 0) / (s.end - s.start);
+  const best = pool.reduce((a, b) => (power(b) > power(a) + 1e-9 ? b : a));
+  let { start, end } = best;
+  while (end - start < min && end + barSec <= score.duration + 1e-6) end += barSec;
+  while (end - start < min && start - barSec >= -1e-6) start -= barSec;
+  while (end - start > max && end - start > barSec * 2) end -= barSec * 2; // a lyric line is two bars
+  return { start: Math.max(0, start), end: Math.min(score.duration, end), label: best.label };
+}
+
 /** m:ss for a number of seconds. */
 export function clockTime(sec: number): string {
   const s = Math.max(0, Math.floor(sec));

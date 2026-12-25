@@ -188,7 +188,7 @@ export default function LivePlayground() {
                     <span className={styles.playVerdict}>{score.verdict}</span>
                   </div>
                 )}
-                <SongStage pkg={pkg} compact animate={!reduced} />
+                <SongStage pkg={pkg} variant="compact" animate={!reduced} />
                 <div className={styles.playActions}>
                   <button className={styles.playActionGhost} onClick={() => void copyShare()}>
                     {copied ? '✓ Link copied' : '🔗 Share this'}
@@ -196,7 +196,7 @@ export default function LivePlayground() {
                   {shareToken && (
                     <Link
                       className={styles.playActionPrimary}
-                      href={`/hermes?s=${shareToken}`}
+                      href={`/hermes?s=${shareToken}&studio=1`}
                     >
                       Open in the full studio →
                     </Link>

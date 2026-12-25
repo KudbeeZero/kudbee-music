@@ -2,12 +2,16 @@
 
 // The Stage — press play and hear the song. The band (lib/hermes/band.ts) works out a
 // deterministic arrangement from the finished package; this plays it with the lyrics lit
-// word by word, a seekable waveform, per-stem mutes and a WAV download. `compact` is the
-// landing-page cut: play, words and waveform only.
+// word by word, a seekable waveform, per-stem mutes, a share link, a hook video and a WAV.
+// `compact` is the landing-page cut (play, words, waveform); `listener` is what someone who
+// was sent the song gets: the same stage without the maker's tools.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { SongPackage } from '@/lib/hermes/types';
 import { arrangeSong, clockTime, energyProfile, lineIndexAt, type Stem } from '@/lib/hermes/band';
 import { BandPlayer, FULL_MIX, renderSongWav, type StemMix } from '@/lib/hermes/bandPlayer';
+import { clipFormat } from '@/lib/hermes/clipVideo';
+import ClipMaker from './ClipMaker';
+import { useShareLink } from './useShareLink';
 import styles from './stage.module.css';
 
 const STEM_CHIPS: { id: Stem; label: string }[] = [
@@ -17,9 +21,9 @@ const STEM_CHIPS: { id: Stem; label: string }[] = [
   { id: 'voice', label: '🎤 Guide vocal' },
 ];
 
-export default function SongStage({ pkg, compact = false, autoPlay = false, animate = true, dock = false }: {
+export default function SongStage({ pkg, variant = 'studio', autoPlay = false, animate = true, dock = false }: {
   pkg: SongPackage;
-  compact?: boolean;
+  variant?: 'studio' | 'listener' | 'compact';
   /** Start as soon as it mounts — only pass this from a click that promised sound. */
   autoPlay?: boolean;
   /** False on low-power / reduced-motion devices: the waveform stops bouncing. */
@@ -27,6 +31,7 @@ export default function SongStage({ pkg, compact = false, autoPlay = false, anim
   /** True when the phone bottom nav is showing, so the mini-player sits above it. */
   dock?: boolean;
 }) {
+  const compact = variant === 'compact';
   // Keyed on what the band reads, so picking a hook or saving to the vault (new object,
   // same music) doesn't cut the song off mid-line.
   const chart = JSON.stringify([pkg.id, pkg.sections, pkg.inputs, pkg.production, pkg.seed]);
@@ -40,6 +45,7 @@ export default function SongStage({ pkg, compact = false, autoPlay = false, anim
   const [bounce, setBounce] = useState<'idle' | 'busy' | 'error'>('idle');
   const [problem, setProblem] = useState<string | null>(null);
   const [offscreen, setOffscreen] = useState(false);
+  const [clipOpen, setClipOpen] = useState(false);
 
   const playerRef = useRef<BandPlayer | null>(null);
   const rootRef = useRef<HTMLElement>(null);
@@ -156,6 +162,14 @@ export default function SongStage({ pkg, compact = false, autoPlay = false, anim
     playerRef.current?.setMix(next);
   }
 
+  function makeClip() {
+    playerRef.current?.pause();
+    setPlaying(false);
+    if (!clipFormat()) { setProblem('This browser can’t record video. Try the current Chrome or Safari.'); return; }
+    setProblem(null);
+    setClipOpen(true);
+  }
+
   async function download() {
     if (bounce === 'busy') return;
     setBounce('busy');
@@ -164,7 +178,7 @@ export default function SongStage({ pkg, compact = false, autoPlay = false, anim
       const url = URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }));
       const a = document.createElement('a');
       a.href = url;
-      a.download = `${pkg.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'hermes-song'}.wav`;
+      a.download = `${fileName}.wav`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 10_000);
       setBounce('idle');
@@ -179,6 +193,7 @@ export default function SongStage({ pkg, compact = false, autoPlay = false, anim
   const next = score.lines[cue.line + 1];
   const playLabel = playing ? 'Pause' : started ? 'Resume' : 'Play the song';
   const hook = pkg.chosenHook?.text;
+  const fileName = pkg.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'hermes-song';
 
   return (
     <section
@@ -194,9 +209,11 @@ export default function SongStage({ pkg, compact = false, autoPlay = false, anim
             <h2 className={styles.songTitle}>{pkg.title || 'Untitled'}</h2>
             <p className={styles.meta}>{score.grooveLabel} · {score.keyName} · {score.bpm} BPM</p>
           </div>
-          <div className={styles.score} title={pkg.score.verdict}>
-            <b>{pkg.score.total}</b><span>banger score</span>
-          </div>
+          {variant === 'studio' && (
+            <div className={styles.score} title={pkg.score.verdict}>
+              <b>{pkg.score.total}</b><span>banger score</span>
+            </div>
+          )}
         </div>
       )}
 
@@ -215,7 +232,7 @@ export default function SongStage({ pkg, compact = false, autoPlay = false, anim
           <>
             <p className={styles.sectionTag}>{compact ? 'Hear it' : 'Lead hook'}</p>
             <p className={styles.now}><span data-sung>{compact ? 'The band already worked out the parts.' : hook ? `“${hook}”` : 'Ready when you are.'}</span></p>
-            <p className={styles.next}>{compact ? `${score.grooveLabel} · ${score.keyName} · ${score.bpm} BPM` : 'Press play. The band has worked out the parts.'}</p>
+            <p className={styles.next}>{compact ? `${score.grooveLabel} · ${score.keyName} · ${score.bpm} BPM` : variant === 'listener' ? 'Press play, and turn it up.' : 'Press play. The band has worked out the parts.'}</p>
           </>
         )}
       </div>
@@ -262,7 +279,11 @@ export default function SongStage({ pkg, compact = false, autoPlay = false, anim
               </button>
             ))}
           </div>
-          <div className={styles.mixer}>
+          {variant === 'studio' && <div className={styles.sendRow}>
+            <SendButton pkg={pkg} />
+            <button type="button" className={styles.video} onClick={makeClip}>🎬 Make a hook video</button>
+          </div>}
+          {variant === 'studio' && <div className={styles.mixer}>
             <div className={styles.stems} role="group" aria-label="Mixer">
               {STEM_CHIPS.map((c) => (
                 <button
@@ -280,15 +301,19 @@ export default function SongStage({ pkg, compact = false, autoPlay = false, anim
             <button type="button" className={styles.wav} onClick={() => void download()} disabled={bounce === 'busy'}>
               {bounce === 'busy' ? 'Bouncing…' : bounce === 'error' ? 'Couldn’t bounce. Retry' : '⬇ Download WAV'}
             </button>
-          </div>
+          </div>}
           <p className={styles.note}>
             A demo sketch, synthesized in your browser: the guide vocal hums the tune, it doesn’t
-            pronounce the words. The WAV matches the mixer.
+            pronounce the words.{variant === 'studio' && ' The WAV and the video match the mixer.'}
           </p>
         </>
       )}
 
       {problem && <p className={styles.problem} role="alert">{problem}</p>}
+
+      {clipOpen && (
+        <ClipMaker score={score} mix={mix} title={pkg.title || 'Untitled'} fileName={fileName} onClose={() => setClipOpen(false)} />
+      )}
 
       {!compact && playing && offscreen && (
         <div className={styles.mini} data-dock={dock || undefined}>
@@ -304,5 +329,17 @@ export default function SongStage({ pkg, compact = false, autoPlay = false, anim
         </div>
       )}
     </section>
+  );
+}
+
+function SendButton({ pkg }: { pkg: SongPackage }) {
+  const link = useShareLink(pkg);
+  if (link.ready && !link.token && !link.tooLong) return null; // the built-in example has no link
+  const label = link.state === 'copied' ? '✓ Link copied' : link.state === 'failed' ? 'Couldn’t copy. Try again'
+    : link.tooLong ? 'Too long for a link' : link.gift ? `${link.gift.pack.emoji} Send it to ${link.gift.who}` : '🔗 Send this song';
+  return (
+    <button type="button" className={styles.send} onClick={() => void link.share()} disabled={!link.token}>
+      {label}
+    </button>
   );
 }

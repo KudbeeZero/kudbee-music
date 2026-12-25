@@ -8,10 +8,9 @@ import { renderTraceHtml } from '@/lib/hermes/traceHtml';
 import { arrangeSong, clockTime } from '@/lib/hermes/band';
 import { sunoStyle, sunoLyrics, sunoTrack } from '@/lib/hermes/suno';
 import { songMarkdown } from '@/lib/hermes/markdownExport';
-import { encodeShare, shareUrl, giftMessage } from '@/lib/hermes/shareLink';
-import { findOccasionPack } from '@/lib/hermes/occasionPacks';
 import { downloadShareCard } from '@/lib/hermes/shareCard';
 import { rhymesWith } from '@/lib/hermes/lexicon';
+import { useShareLink } from './useShareLink';
 import ScribeEditor from './ScribeEditor';
 import VoiceNotes from './VoiceNotes';
 import HookBattle from './HookBattle';
@@ -29,7 +28,6 @@ export default function SongPackageView({ pkg, onSaveEdit, onChooseHook, onRegen
   const [draft, setDraft] = useState(rawLyrics);
   const [learned, setLearned] = useState(false);
   const [copiedClip, setCopiedClip] = useState(-1);
-  const [shared, setShared] = useState(false);
   const [cardState, setCardState] = useState<'idle' | 'busy' | 'error'>('idle');
   const [copiedLyrics, setCopiedLyrics] = useState(false);
   const [copiedSuno, setCopiedSuno] = useState(false);
@@ -152,23 +150,10 @@ export default function SongPackageView({ pkg, onSaveEdit, onChooseHook, onRegen
     setTimeout(() => URL.revokeObjectURL(url), 60_000); // let the new tab load before revoking
   }
 
-  // "HERMES Live" — copy a link that reproduces this EXACT song (inputs + seed).
-  // Anyone who opens it watches the brain generate the identical package. $0, static.
-  // Only offered when the package carries its real generation seed: a seedless
-  // package (the hand-authored example song, or an older import without one) would
-  // share seed 0 and reproduce a DIFFERENT song than the one on screen — a silent
-  // break of the "reproduces it exactly" promise, so the button hides instead.
-  const shareable = typeof pkg.seed === 'number';
-  // Song Gifts (phase 2): an occasion + a dedicated name turns the share button into
-  // a gift button — the clipboard text becomes a one-line gift message, not a bare URL.
-  const giftPack = findOccasionPack(pkg.inputs.occasion);
-  const isGift = shareable && !!giftPack && !!pkg.inputs.audience.trim();
-  function shareSong() {
-    if (!shareable) return;
-    const link = shareUrl(encodeShare(pkg.inputs, pkg.seed as number));
-    const text = isGift ? giftMessage(pkg.inputs, link) : link;
-    navigator.clipboard?.writeText(text).then(() => { setShared(true); setTimeout(() => setShared(false), 1600); }).catch(() => {});
-  }
+  // "HERMES Live" — a link that rebuilds this song as it stands now, edits included.
+  // Hidden when no faithful link exists (a seedless example or import): sending a
+  // different song than the one on screen would be worse than not offering.
+  const link = useShareLink(pkg);
 
   function copyClip(text: string, i: number) {
     navigator.clipboard?.writeText(text).then(() => { setCopiedClip(i); setTimeout(() => setCopiedClip(-1), 1200); }).catch(() => {});
@@ -198,16 +183,16 @@ export default function SongPackageView({ pkg, onSaveEdit, onChooseHook, onRegen
       >
         <span>Song Package · “{pkg.title}” · v{pkg.version}</span>
         <span style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-          {shareable && (
+          {link.token && (
             <button
               className={styles.copyBtn}
               style={{ marginLeft: 0 }}
-              onClick={shareSong}
-              title={isGift
-                ? `Copy a gift message + link for ${pkg.inputs.audience.trim()} — opening it plays this exact ${giftPack!.label} song, dedication and all ($0, no key).`
-                : "Copy a link that regenerates this song from the same brief + seed — anyone who opens it watches the brain think ($0, no key). Personal avoid-words don't travel with the link, so a heavily customized brain may render small differences."}
+              onClick={() => void link.share()}
+              title={link.gift
+                ? `Send ${link.gift.who} this ${link.gift.pack.label} song — the link opens it ready to play, dedication and all.`
+                : 'Send a link that opens this song ready to play, with your edits.'}
             >
-              {shared ? (isGift ? 'gift copied ✓' : 'link copied ✓') : (isGift ? `${giftPack!.emoji} Share the gift` : '🔗 Share')}
+              {link.state === 'copied' ? (link.gift ? 'gift copied ✓' : 'link copied ✓') : link.state === 'failed' ? 'couldn’t copy' : link.gift ? `${link.gift.pack.emoji} Share the gift` : '🔗 Share'}
             </button>
           )}
           <button
@@ -215,8 +200,8 @@ export default function SongPackageView({ pkg, onSaveEdit, onChooseHook, onRegen
             style={{ marginLeft: 0 }}
             onClick={downloadCard}
             disabled={cardState === 'busy'}
-            title={isGift
-              ? `Download a shareable PNG card for this ${giftPack!.label} song — the same brain heat-map + hook, framed as a gift for ${pkg.inputs.audience.trim()}.`
+            title={link.gift
+              ? `Download a shareable PNG card for this ${link.gift.pack.label} song — the same brain heat-map + hook, framed as a gift for ${link.gift.who}.`
               : 'Download a shareable PNG card of this song — brain heat-map, lead hook, and banger score. Deterministic: this song always renders the same image.'}
           >
             {cardState === 'busy' ? 'rendering…' : cardState === 'error' ? 'failed — retry' : '🖼 Download card'}

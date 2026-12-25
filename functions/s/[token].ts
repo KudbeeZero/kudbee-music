@@ -23,7 +23,8 @@ export const onRequestGet = (ctx: PagesContext<OgEnv>): Response => {
   const token = Array.isArray(raw) ? (raw[0] ?? '') : (raw ?? '');
   const origin = new URL(ctx.request.url).origin;
   const decoded = token ? decodeShare(token) : null;
-  const d = cardData(decoded?.inputs ?? null, decoded?.seed ?? 0);
+  const inputs = decoded && { ...decoded.inputs, title: decoded.edits?.title ?? decoded.inputs.title };
+  const d = cardData(inputs, decoded?.seed ?? 0);
 
   const html = renderShimHtmlFor(d, token, origin);
   return new Response(html, {

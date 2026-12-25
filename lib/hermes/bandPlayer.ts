@@ -282,6 +282,7 @@ export class BandPlayer {
   private cursor = 0;     // next event to schedule
   private mix: StemMix = { ...FULL_MIX };
   private disposed = false;
+  private lead = 0.06;
   analyser: AnalyserNode | null = null;
   playing = false;
 
@@ -298,9 +299,13 @@ export class BandPlayer {
     return Math.max(this.position, Math.min(this.score.duration, t));
   }
 
-  /** Must be called from a user gesture the first time (browser autoplay rules). */
-  async play(): Promise<void> {
-    if (this.playing || this.disposed) return;
+  /** Song time as the mixer sees it, ahead of the speakers — what a recording is timed to.
+   *  Runs slightly negative (from the start point) during the lead-in. */
+  get mixTime(): number {
+    return this.playing && this.rig && this.ctx ? this.ctx.currentTime - this.startedAt : this.position;
+  }
+
+  private open(): AudioContext {
     if (!this.ctx) {
       this.ctx = new AudioContext();
       this.analyser = this.ctx.createAnalyser();
@@ -308,8 +313,29 @@ export class BandPlayer {
       this.analyser.smoothingTimeConstant = 0.78;
       this.analyser.connect(this.ctx.destination);
     }
+    return this.ctx;
+  }
+
+  /** The mix as a live stream, for recording alongside a canvas. Call from a user gesture. */
+  captureStream(): MediaStream {
+    const tap = this.open().createMediaStreamDestination();
+    this.analyser!.connect(tap);
+    return tap.stream;
+  }
+
+  /** Ramp the mix to silence over `seconds`; playback carries on underneath. */
+  fadeOut(seconds: number): void {
+    if (this.rig && this.ctx) this.rig.master.gain.setTargetAtTime(0, this.ctx.currentTime, seconds / 4);
+  }
+
+  /** Must be called from a user gesture the first time (browser autoplay rules).
+   *  `lead` is the breath of silence before the first note. */
+  async play(lead = 0.06): Promise<void> {
+    if (this.playing || this.disposed) return;
+    this.open();
+    this.lead = lead;
     this.playing = true;
-    await this.ctx.resume();
+    await this.ctx!.resume();
     if (!this.playing || this.disposed) return; // paused or torn down while the device woke up
     if (this.position >= this.score.duration - 0.05) this.position = 0;
     this.begin();
@@ -348,7 +374,7 @@ export class BandPlayer {
     const ctx = this.ctx!;
     this.rig = createRig(ctx, this.mix);
     this.rig.master.connect(this.analyser!);
-    this.startedAt = ctx.currentTime + 0.06 - this.position;
+    this.startedAt = ctx.currentTime + this.lead - this.position;
     const i = this.score.events.findIndex((e) => e.time >= this.position - 0.001);
     this.cursor = i < 0 ? this.score.events.length : i;
     this.pump();

@@ -271,6 +271,7 @@ flow, and the non-negotiables — plus the code-generated [brain-wiring diagram]
 - [x] Code-only, vocal-synced 1080p music videos (the flagship)
 - [x] Two-hemisphere **brain** + `--brain` dominance dial + `hermes-qa` eval gate (CI-gated)
 - [x] 4 **scene packs** · project-targeted builds · 9:16/1:1/4:5 · `−14 LUFS` mastering
+- [x] **Send it** — a share link opens a listening page with your edits intact, and one tap records the hook as a vertical karaoke video
 - [x] **Hear it** — press play and a synthesized band performs your song with karaoke lyrics, mutes and WAV download ($0, in-browser)
 - [x] **Hit Factory** — 10-agent song brain, banger score, local uniqueness checker
 - [x] **Memory layer** — persistent preferences + growing exclusion list
@@ -321,7 +322,7 @@ flow, and the non-negotiables — plus the code-generated [brain-wiring diagram]
 **Next** — generated from the spine [`brain/roadmap.json`](brain/roadmap.json); the human backlog is [`TODO.md`](TODO.md), the full board is [`STATUS.md`](STATUS.md).
 
 <!-- STATUS:BEGIN generated: edit brain/roadmap.json, then GEN_DOCS=1 npx vitest run status -->
-**📊 Status board:** ✅ 100 shipped · 🔨 3 in build · 💤 11 queued (114 tracked) — full tables in [`STATUS.md`](STATUS.md), source of truth [`brain/roadmap.json`](brain/roadmap.json).
+**📊 Status board:** ✅ 101 shipped · 🔨 3 in build · 💤 11 queued (115 tracked) — full tables in [`STATUS.md`](STATUS.md), source of truth [`brain/roadmap.json`](brain/roadmap.json).
 
 | | Up next | id |
 |---|---------|----|

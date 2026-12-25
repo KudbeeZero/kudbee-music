@@ -130,10 +130,10 @@ export function cardTitle(d: CardData): string {
   return d.title ? `“${d.title}” — a HERMES Live song` : 'A HERMES Live song';
 }
 export function cardDescription(d: CardData): string {
-  if (d.gift) return `Someone wrote ${d.gift.who} a ${d.gift.label} song with HERMES — open it to watch the brain write it. $0, no API key.`;
+  if (d.gift) return `Someone wrote ${d.gift.who} a ${d.gift.label} song with HERMES — open it and press play.`;
   const bits = [d.genre, d.mood].filter(Boolean).join(' · ');
   const lead = bits ? `${bits}. ` : '';
-  return `${lead}A deterministic brain wrote this — open to watch it think. $0, no API key.`;
+  return `${lead}Open it and press play: HERMES wrote it and plays it in your browser.`;
 }
 
 // ---- the SVG card ----------------------------------------------------------------

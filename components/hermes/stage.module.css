@@ -76,6 +76,16 @@
 .sectionBtn[data-on] { color: #170d04; background: linear-gradient(135deg, var(--amber), var(--amber-2)); box-shadow: var(--glow-amber); }
 .sectionBtn:hover, .stem:hover, .wav:hover { filter: brightness(1.12); }
 
+.sendRow { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 16px; }
+.send, .video {
+  flex: none; min-height: 48px; border: none; border-radius: 999px; padding: 10px 22px; cursor: pointer;
+  font-weight: 700; font-size: 15px; color: #170d04;
+  background: linear-gradient(135deg, var(--amber), var(--amber-2)); box-shadow: var(--glow-amber);
+}
+.video { color: var(--ink); background: linear-gradient(135deg, var(--magenta), var(--violet)); box-shadow: 0 0 22px -5px rgba(210, 75, 255, 0.95); }
+.send:hover, .video:hover { filter: brightness(1.1); }
+.send:disabled { cursor: default; filter: saturate(0.6); }
+
 .mixer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 .stems { display: flex; flex-wrap: wrap; gap: 7px; }
 .stem { color: #0a0d12; background: linear-gradient(135deg, var(--cyan), rgba(54, 224, 212, 0.72)); box-shadow: 0 0 16px -5px rgba(54, 224, 212, 0.95); }
@@ -86,7 +96,7 @@
 .note { margin: 14px 0 0; font-size: 12px; line-height: 1.5; color: var(--ink-dim); max-width: 70ch; }
 .problem { margin: 12px 0 0; color: var(--bad); font-size: 13px; }
 
-.play:focus-visible, .sectionBtn:focus-visible, .stem:focus-visible, .wav:focus-visible,
+.play:focus-visible, .send:focus-visible, .video:focus-visible, .clipClose:focus-visible, .sectionBtn:focus-visible, .stem:focus-visible, .wav:focus-visible,
 .miniPlay:focus-visible, .miniText:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 .mini {
@@ -107,4 +117,37 @@
   .stem, .wav { min-height: 44px; }
   .sectionBtn { min-height: 44px; }
   .wav { width: 100%; }
+  .sendRow { display: grid; grid-template-columns: 1fr; }
 }
+
+/* ---- the hook video ---- */
+.clip {
+  margin: auto; width: min(400px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto;
+  padding: 16px; border-radius: 20px; color: var(--ink); background: var(--panel-solid);
+  border: 1px solid rgba(210, 75, 255, 0.6); box-shadow: 0 0 60px -14px rgba(210, 75, 255, 0.9);
+}
+.clip::backdrop { background: rgba(7, 7, 11, 0.82); }
+.clipHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.clipHead h3 { font-size: 20px; }
+.clipClose { width: 44px; height: 44px; border: none; border-radius: 50%; cursor: pointer; color: var(--ink); font-size: 15px; background: linear-gradient(135deg, var(--violet), rgba(139, 92, 255, 0.55)); box-shadow: 0 0 16px -5px rgba(139, 92, 255, 0.9); }
+/* Sized by height so the picture and its buttons fit on one phone screen. */
+.clipFrame { position: relative; margin: 0 auto 14px; aspect-ratio: 9 / 16; height: min(58dvh, 560px); max-width: 100%; border-radius: 14px; overflow: hidden; background: var(--bg-0); }
+.clipFrame canvas, .clipFrame video { display: block; width: 100%; height: 100%; }
+.clipFrame canvas[hidden] { display: none; }
+.clipBar { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: rgba(210, 75, 255, 0.25); }
+.clipBar span { display: block; height: 100%; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, var(--amber), var(--magenta)); }
+.clipActions { display: flex; flex-direction: column; gap: 10px; }
+.clip .wav { display: grid; place-items: center; width: 100%; min-height: 48px; text-decoration: none; }
+.clip .note { margin: 12px 0 0; text-align: center; }
+
+/* ---- the listening page a shared link opens ---- */
+.listen { max-width: 860px; margin: 0 auto; padding-bottom: 56px; }
+.listenFrom { margin: 6px 0 14px; text-align: center; font-family: var(--ff-display); font-weight: 700; font-size: clamp(17px, 2.4vw, 22px); }
+.listenActions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; }
+.listenActions .wav { min-height: 48px; padding: 10px 20px; font-size: 15px; }
+@media (max-width: 640px) { .listenActions { display: grid; } }
+.listenPitch { margin: 14px auto 34px; text-align: center; color: var(--ink-dim); font-size: 14px; line-height: 1.5; max-width: 46ch; }
+.lyrics { columns: 2 300px; column-gap: 48px; padding: 0 clamp(4px, 2vw, 30px); }
+.lyrics > div { break-inside: avoid; margin-bottom: 24px; }
+.lyrics h3 { margin-bottom: 6px; font-size: 13px; color: var(--magenta); }
+.lyrics p { margin: 0; font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; }

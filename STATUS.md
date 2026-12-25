@@ -2,7 +2,7 @@
 
 > **Generated from [`brain/roadmap.json`](brain/roadmap.json) — do not hand-edit.** Status lives ONLY in the spine; edit it there, then regenerate with `GEN_DOCS=1 npx vitest run status`. `statusBoard.test.ts` fails CI if this file drifts.
 
-**Scoreboard:** ✅ 100 shipped · 🔨 3 in build · 💤 11 queued — 114 tracked items
+**Scoreboard:** ✅ 101 shipped · 🔨 3 in build · 💤 11 queued — 115 tracked items
 (legend: ✅ shipped · 🔌 scaffold shipped, founder-gated · 🔨 in build · ⏭️ next · 💤 queued · 💭 idea · 🚧 blocked on founder)
 
 ## Tracks
@@ -50,7 +50,7 @@
 | ✅ | **Agent Network codenames — Council companion identities** | `lib/hermes/agents.ts + components/hermes/Council.tsx` | #185 |
 | ✅ | **AgentAvatar — $0 SVG glyphs for the Agent Network codenames** | `components/hermes/AgentAvatar.tsx` | #186 |
 
-### Phase 3 — Make it yours (the living world) — `▰▰▰▰▰▰▰▰▰▱` 6/7
+### Phase 3 — Make it yours (the living world) — `▰▰▰▰▰▰▰▰▰▱` 7/8
 
 | | Item | Where it lives | PR |
 |---|------|----------------|----|
@@ -61,6 +61,7 @@
 | ✅ | **Bring Your Own Sound, PR1 — Voice Notes: record & attach a take** | `lib/hermes/audioVault.ts + components/hermes/VoiceNotes.tsx` | — |
 | ✅ | **Bring Your Own Sound — upload an existing audio file (not just live mic recording)** | `components/hermes/VoiceNotes.tsx + lib/hermes/audioVault.ts` | — |
 | ✅ | **🎧 The Band + the Stage — press play and hear the song** | `lib/hermes/band.ts + lib/hermes/bandPlayer.ts + components/hermes/SongStage.tsx` | — |
+| ✅ | **💌 Send it — listening page, faithful links, hook video** | `lib/hermes/sharedSong.ts + lib/hermes/clipVideo.ts + components/hermes/SharedSong.tsx + components/hermes/ClipMaker.tsx` | — |
 
 ### Phase 4 — Durability — `▰▰▰▰▰▱▱▱▱▱` 1/2
 
