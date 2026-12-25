@@ -1,6 +1,7 @@
 'use client';
 
-// The welcome gate — shown by the Hit Factory shell when no profile exists yet.
+// The welcome gate — shown after someone signs out, never to a first-time visitor (they go
+// straight in as a guest). Anyone with songs saved here can step back into them.
 // Honest by design: "Continue as guest" is the real, working path (local-first
 // account in this browser); Google/GitHub buttons render ONLY when a provider is
 // actually configured at build time; and the founder's developer entry is a
@@ -11,11 +12,13 @@ import {
   authProviders,
   beginOAuth,
   isDevEntryAllowed,
+  signInAs,
   signInDev,
   signInGuest,
   type AuthProvider,
   type Profile,
 } from '@/lib/hermes/identity';
+import { savedAccounts, type SavedAccount } from '@/lib/hermes/accounts';
 import styles from './auth.module.css';
 
 const PROVIDER_LABEL: Record<AuthProvider, string> = { google: 'Google', github: 'GitHub' };
@@ -24,11 +27,13 @@ export default function WelcomeGate({ onEnter }: { onEnter: (profile: Profile) =
   const [name, setName] = useState('');
   const [devDoor, setDevDoor] = useState(false);
   const [oauthError, setOauthError] = useState<string | null>(null);
+  const [accounts, setAccounts] = useState<SavedAccount[]>([]);
   const providers = authProviders();
 
   // client-only: the dev door reads the URL + localStorage (avoids SSR mismatch)
   useEffect(() => {
     setDevDoor(isDevEntryAllowed());
+    setAccounts(savedAccounts());
   }, []);
 
   function enterAsGuest() {
@@ -57,6 +62,18 @@ export default function WelcomeGate({ onEnter }: { onEnter: (profile: Profile) =
           Describe a song idea and a brain of cross-checking agents turns it into a complete
           original package — hooks, lyrics, production notes, and a Suno prompt.
         </p>
+
+        {accounts.length > 0 && (
+          <div className={styles.accounts}>
+            <p>Pick up where you left off</p>
+            {accounts.map(({ profile, songs }) => (
+              <button key={profile.id} className={styles.accountBtn} onClick={() => onEnter(signInAs(profile))}>
+                <span>{profile.name}</span> {songs === 1 ? '1 song' : `${songs} songs`}
+              </button>
+            ))}
+            <p>Or start fresh</p>
+          </div>
+        )}
 
         <label className={styles.nameLabel} htmlFor="wg-name">
           Artist name <span className={styles.optional}>(optional)</span>

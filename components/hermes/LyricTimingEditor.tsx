@@ -21,12 +21,10 @@ export default function LyricTimingEditor({
   pkg,
   onSave,
   id,
-  active,
 }: {
   pkg: SongPackage | null;
   onSave?: (sections: SectionMarkers[]) => void;
   id?: string;
-  active?: boolean;
 }) {
   const [sections, setSections] = useState<SectionMarkers[]>([]);
   const [selectedSection, setSelectedSection] = useState(0);
@@ -221,7 +219,7 @@ export default function LyricTimingEditor({
   }
 
   return (
-    <div id={id} className={`${styles.panel} ${styles.flowFocus}`} data-active={active}>
+    <div id={id} className={styles.panel}>
       <div className={styles.panelTitle}>⏱️ Lyric Timing Editor — Phase 2</div>
 
       {/* Section tabs */}

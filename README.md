@@ -272,6 +272,7 @@ flow, and the non-negotiables — plus the code-generated [brain-wiring diagram]
 - [x] Two-hemisphere **brain** + `--brain` dominance dial + `hermes-qa` eval gate (CI-gated)
 - [x] 4 **scene packs** · project-targeted builds · 9:16/1:1/4:5 · `−14 LUFS` mastering
 - [x] **Songs that make sense** — the free writer reads what you typed, sings your own words as the hook, and tells the story in hand-written rhymes
+- [x] **One line in, a whole song out** — say what it's about, tap a sound, get a song; the studio folds away until you want it
 - [x] **Swap a line** — the lyrics sit under the player; tap any line for others that fit, or write your own
 - [x] **Link previews** — a song pasted into a chat shows its title, hook and a picture *(built; off until switched on)*
 - [x] **Send it** — a share link opens a listening page with your edits intact, and one tap records the hook as a vertical karaoke video
@@ -313,7 +314,7 @@ flow, and the non-negotiables — plus the code-generated [brain-wiring diagram]
 - [x] **HERMES Studio** — a Suno-Studio-style arrangement timeline: your song's real sections as clips, a click-to-preview lyric readout, and a "meter bridge" reading the live 11-region brain state — a 5th tab on the Studio Flow rail, read-only for now
 - [x] **Bottom nav on phone** — Lab · Council · Studio · Package · Vault, one tap away from anywhere; the Council is no longer buried inside the Studio Flow rail
 - [x] **Sticky top app bar on phone** — Crossroads/Albums/Vault/Sign-out stay reachable without scrolling back to the top
-- [x] **Sticky Studio Flow rail on phone** — Review/Refine/Keep/Release/Studio stays visible flush under the app bar, no matter how far you've scrolled
+- [x] **Sticky Studio Flow rail on phone** — Review/Refine/Keep/Release/Studio stays visible flush under the app bar, no matter how far you've scrolled (replaced by the folds in “One line in, a whole song out”)
 - [x] **Song Lab accordion on phone** — the 4 key fields + Surprise Me lead; the other ~10 fields collapse into three named sections instead of one long wall of inputs
 - [x] **Agent Board tabs on phone** — Proposes/Challenges/Judges, without breaking the live "it's literally them thinking" connector line (all 10 cards stay mounted; only their visual density changes)
 - [x] **⚔️ Hook Battle** — a single-elimination bracket over the same council-ranked hooks, an alternative to the flat hook-options list; picking a winner wires into the real re-scoring pipeline
@@ -325,7 +326,7 @@ flow, and the non-negotiables — plus the code-generated [brain-wiring diagram]
 **Next** — generated from the spine [`brain/roadmap.json`](brain/roadmap.json); the human backlog is [`TODO.md`](TODO.md), the full board is [`STATUS.md`](STATUS.md).
 
 <!-- STATUS:BEGIN generated: edit brain/roadmap.json, then GEN_DOCS=1 npx vitest run status -->
-**📊 Status board:** ✅ 104 shipped · 🔨 3 in build · 💤 11 queued (118 tracked) — full tables in [`STATUS.md`](STATUS.md), source of truth [`brain/roadmap.json`](brain/roadmap.json).
+**📊 Status board:** ✅ 105 shipped · 🔨 3 in build · 💤 11 queued (119 tracked) — full tables in [`STATUS.md`](STATUS.md), source of truth [`brain/roadmap.json`](brain/roadmap.json).
 
 | | Up next | id |
 |---|---------|----|

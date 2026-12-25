@@ -234,6 +234,15 @@ A second-opinion review flagged real risks worth acting on (truth-first):
 
 ## 🌱 Fresh captures
 
+- ✅ **"Make the app amazing" (founder, 2026-12-25)** — toured the live site as a first-time visitor:
+  gate, long form, dead button, then a 15-screen page. Shipped as one line in, a whole song out
+  (roadmap 3.12).
+- 💭 **Where the first minute goes next (2026-12-25, agent-captured while shipping roadmap 3.12):**
+  (a) play the new song the moment it lands, since the tap that made it allows sound; (b) flip
+  between takes of the same idea side by side; (c) restyle the panels inside the folds, which still
+  look like the old studio; (d) the landing page is 8.7 phone screens and could ask the same one
+  question at the top.
+
 - ✅ **"Keep making the music app better" (founder, 2026-12-25)** — toured a finished song on a phone.
   The words were the best new thing in the app and the hardest to find or change. Shipped as swap a
   line (roadmap 3.11).

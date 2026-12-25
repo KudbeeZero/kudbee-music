@@ -559,6 +559,18 @@ Board** governance / Solana / token / NFT layer integrates with this engine via 
 later (kept out of this repo's core so it stays free + local).
 
 ## ✅ Shipped (newest first)
+- [x] **✍️ One line in, a whole song out (roadmap 3.12)** — a first song used to take a sign-in gate,
+      a form with ten-plus fields, and a button that stayed dead until both theme and genre were
+      filled in. Now it's one question, ten sounds to tap (or "Pick for me", which reads the story:
+      `sounds.ts`) and one button that always answers. Every other dial waits under "More choices".
+      The finished song went from about 15 phone screens to 3.5: player, words, then "Write another
+      take", "Change the idea" (the brief comes back filled in) and six folds (`Fold.tsx`) holding
+      every panel that was there before, opened by the bottom nav too.
+      **Fixed on the way:** signing out stranded your songs. The next guest got a fresh, empty vault
+      and nothing in the app could reach the old one. The gate now offers everyone with songs saved
+      in this browser, including people stranded before this (`accounts.ts`), and only appears
+      after signing out; the account menu can rename you and switch between accounts. On phones that
+      menu's Sign out button sat under the bottom nav. _(this PR)_
 - [x] **🎲 Swap a line — the words up front, and yours to change (roadmap 3.11)** — a finished song
       used to bury its lyrics halfway down a 15-screen phone page. They now sit right under the
       player (`SongWords.tsx`). Tap a line and the pair it rhymes with lights up, with three other
@@ -569,7 +581,7 @@ later (kept out of this repo's core so it stays free + local).
       failed for everyone without one, and now uses the songbook; the release checklist told untitled songs
       to "add a title" the hook had already given them; every long song was nagged for repeating
       its hook; and a page that loaded while the site was updating stayed broken, and now reloads
-      itself once (`lib/staleBuild.ts`). The landing page shows a taste of the lyrics too. _(this PR)_
+      itself once (`lib/staleBuild.ts`). The landing page shows a taste of the lyrics too. _(#257)_
 - [x] **✍️ The songbook — lyrics that make sense (roadmap 3.10)** — the free writer used to drop
       loose nouns into a dozen fixed sentences ("Nothing in my hands but daughter and the
       dream"). It now reads the brief (`briefReader.ts`), makes the visitor's own words the hook

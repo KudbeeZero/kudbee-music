@@ -13,11 +13,12 @@ import VoiceNotes from './VoiceNotes';
 import HookBattle from './HookBattle';
 import styles from './hermes.module.css';
 
-export default function SongPackageView({ pkg, onChooseHook, onRegenerateFromCritiques, flowStage }: {
-  pkg: SongPackage; onChooseHook?: (h: HookOption) => void;
+export default function SongPackageView({ pkg, part, onChooseHook, onRegenerateFromCritiques }: {
+  pkg: SongPackage;
+  /** Which fold this is in: sending it out, the hook choices, or playing and recording it. */
+  part: 'release' | 'hooks' | 'production';
+  onChooseHook?: (h: HookOption) => void;
   onRegenerateFromCritiques?: (keys: CritiqueKey[]) => void;
-  /** Studio Flow rail stage — highlights the toolbar (release) when active. */
-  flowStage?: 'review' | 'refine' | 'lyrics' | 'keep' | 'release' | 'studio';
 }) {
   const rawLyrics = pkg.sections.map((s) => `[${s.label}]\n${s.lines.join('\n')}`).join('\n\n');
   const [copiedClip, setCopiedClip] = useState(-1);
@@ -112,54 +113,8 @@ export default function SongPackageView({ pkg, onChooseHook, onRegenerateFromCri
     }
   }
 
-  return (
+  if (part === 'hooks') return (
     <div className={styles.panel}>
-      <div
-        id="song-toolbar"
-        className={`${styles.panelTitle} ${styles.flowFocus}`}
-        data-active={flowStage === 'release'}
-        style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'space-between', alignItems: 'center' }}
-      >
-        <span>Song Package · “{pkg.title}” · v{pkg.version}</span>
-        <span style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-          {link.token && (
-            <button
-              className={styles.copyBtn}
-              style={{ marginLeft: 0 }}
-              onClick={() => void link.share()}
-              title={link.gift
-                ? `Send ${link.gift.who} this ${link.gift.pack.label} song — the link opens it ready to play, dedication and all.`
-                : 'Send a link that opens this song ready to play, with your edits.'}
-            >
-              {link.state === 'copied' ? (link.gift ? 'gift copied ✓' : 'link copied ✓') : link.state === 'failed' ? 'couldn’t copy' : link.gift ? `${link.gift.pack.emoji} Share the gift` : '🔗 Share'}
-            </button>
-          )}
-          <button
-            className={styles.copyBtn}
-            style={{ marginLeft: 0 }}
-            onClick={downloadCard}
-            disabled={cardState === 'busy'}
-            title={link.gift
-              ? `Download a shareable PNG card for this ${link.gift.pack.label} song — the same brain heat-map + hook, framed as a gift for ${link.gift.who}.`
-              : 'Download a shareable PNG card of this song — brain heat-map, lead hook, and banger score. Deterministic: this song always renders the same image.'}
-          >
-            {cardState === 'busy' ? 'rendering…' : cardState === 'error' ? 'failed — retry' : '🖼 Download card'}
-          </button>
-          <button className={styles.copyBtn} style={{ marginLeft: 0 }} onClick={explainSong} title="Open the interactive brain trace for this song — heat-map, what each region did, and a copy-paste Suno prompt">🔍 Explain this song</button>
-          <button className={styles.copyBtn} style={{ marginLeft: 0 }} onClick={copyLyrics} title="Copy the full lyrics as plain text — section labels + lines, ready to paste into Suno or a lyric sheet">
-            {copiedLyrics ? 'lyrics copied ✓' : '📋 Copy lyrics'}
-          </button>
-          <button className={styles.copyBtn} style={{ marginLeft: 0 }} onClick={copySunoPrompt} title="Copy the Suno-ready prompt (style of music + tagged lyrics) straight to the clipboard">
-            {copiedSuno ? 'suno prompt copied ✓' : '🎵 Copy Suno prompt'}
-          </button>
-          <button className={styles.copyBtn} style={{ marginLeft: 0 }} onClick={exportMarkdown} title="Download a clean Markdown version — title, concept, hook, lyrics, production notes. For Notion, GitHub, or a lyric sheet.">⬇ Export Markdown</button>
-          <button className={styles.copyBtn} style={{ marginLeft: 0 }} onClick={exportSong} title="Download this song package as JSON (backup / re-import into your vault)">⬇ Export JSON</button>
-          <button className={styles.copyBtn} style={{ marginLeft: 0 }} onClick={copyJson} title="Copy this song package as JSON straight to the clipboard — no download, ready to paste into a chat or another tool">
-            {copiedJson ? 'JSON copied ✓' : '📋 Copy JSON'}
-          </button>
-        </span>
-      </div>
-
       <Section label="Concept">
         <div className={styles.kv}>{pkg.conceptSummary}</div>
       </Section>
@@ -206,7 +161,10 @@ export default function SongPackageView({ pkg, onChooseHook, onRegenerateFromCri
         )}
         {pkg.chosenHook && <Deliberation hook={pkg.chosenHook.text} pkg={pkg} onRegenerateFromCritiques={onRegenerateFromCritiques} />}
       </Section>
-
+    </div>
+  );
+  if (part === 'production') return (
+    <div className={styles.panel}>
       <Section label="🎙️ Your sound — record a take or upload an audio file for this song">
         <VoiceNotes songId={pkg.id} />
       </Section>
@@ -230,6 +188,54 @@ export default function SongPackageView({ pkg, onChooseHook, onRegenerateFromCri
           <b>Stacks:</b> {pkg.vocals.doublesAndStacks}
         </div>
       </Section>
+    </div>
+  );
+  return (
+    <div className={styles.panel}>
+      <div
+        id="song-toolbar"
+        className={styles.panelTitle}
+        style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'space-between', alignItems: 'center' }}
+      >
+        <span>Song Package · “{pkg.title}” · v{pkg.version}</span>
+        <span style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+          {link.token && (
+            <button
+              className={styles.copyBtn}
+              style={{ marginLeft: 0 }}
+              onClick={() => void link.share()}
+              title={link.gift
+                ? `Send ${link.gift.who} this ${link.gift.pack.label} song — the link opens it ready to play, dedication and all.`
+                : 'Send a link that opens this song ready to play, with your edits.'}
+            >
+              {link.state === 'copied' ? (link.gift ? 'gift copied ✓' : 'link copied ✓') : link.state === 'failed' ? 'couldn’t copy' : link.gift ? `${link.gift.pack.emoji} Share the gift` : '🔗 Share'}
+            </button>
+          )}
+          <button
+            className={styles.copyBtn}
+            style={{ marginLeft: 0 }}
+            onClick={downloadCard}
+            disabled={cardState === 'busy'}
+            title={link.gift
+              ? `Download a shareable PNG card for this ${link.gift.pack.label} song — the same brain heat-map + hook, framed as a gift for ${link.gift.who}.`
+              : 'Download a shareable PNG card of this song — brain heat-map, lead hook, and banger score. Deterministic: this song always renders the same image.'}
+          >
+            {cardState === 'busy' ? 'rendering…' : cardState === 'error' ? 'failed — retry' : '🖼 Download card'}
+          </button>
+          <button className={styles.copyBtn} style={{ marginLeft: 0 }} onClick={explainSong} title="Open the interactive brain trace for this song — heat-map, what each region did, and a copy-paste Suno prompt">🔍 Explain this song</button>
+          <button className={styles.copyBtn} style={{ marginLeft: 0 }} onClick={copyLyrics} title="Copy the full lyrics as plain text — section labels + lines, ready to paste into Suno or a lyric sheet">
+            {copiedLyrics ? 'lyrics copied ✓' : '📋 Copy lyrics'}
+          </button>
+          <button className={styles.copyBtn} style={{ marginLeft: 0 }} onClick={copySunoPrompt} title="Copy the Suno-ready prompt (style of music + tagged lyrics) straight to the clipboard">
+            {copiedSuno ? 'suno prompt copied ✓' : '🎵 Copy Suno prompt'}
+          </button>
+          <button className={styles.copyBtn} style={{ marginLeft: 0 }} onClick={exportMarkdown} title="Download a clean Markdown version — title, concept, hook, lyrics, production notes. For Notion, GitHub, or a lyric sheet.">⬇ Export Markdown</button>
+          <button className={styles.copyBtn} style={{ marginLeft: 0 }} onClick={exportSong} title="Download this song package as JSON (backup / re-import into your vault)">⬇ Export JSON</button>
+          <button className={styles.copyBtn} style={{ marginLeft: 0 }} onClick={copyJson} title="Copy this song package as JSON straight to the clipboard — no download, ready to paste into a chat or another tool">
+            {copiedJson ? 'JSON copied ✓' : '📋 Copy JSON'}
+          </button>
+        </span>
+      </div>
 
       <Section label="Album cover prompt" copy={pkg.visuals.albumCoverPrompt}>
         <div className={styles.promptBox}>{pkg.visuals.albumCoverPrompt}</div>

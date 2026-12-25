@@ -73,6 +73,19 @@ function primaryProfileId(store: KV): string {
   return active;
 }
 
+/** Who has songs saved in this browser, signed in or not: profile id → song count. */
+export function savedVaults(): { id: string; songs: number }[] {
+  const store = rawKv();
+  const keys = store === memoryKV ? [...memory.keys()] : Object.keys(window.localStorage);
+  const base = (k: string) => k.replace(`${KEY}${BAK}`, KEY); // the mirror counts if the live copy is gone
+  const vaults = new Set(keys.map(base).filter((k) => k === KEY || k.startsWith(`${KEY}::`)));
+  return [...vaults].map((k) => {
+    const scope = k.slice(KEY.length);
+    const read = (key: string) => parseArray<SongPackage>(store.getItem(key + scope));
+    return { id: scope.slice(2) || primaryProfileId(store), songs: (read(KEY) ?? read(KEY + BAK) ?? []).length };
+  }).filter((v) => v.songs > 0);
+}
+
 function kv(): KV {
   const store = rawKv();
   const primary = primaryProfileId(store);

@@ -197,7 +197,7 @@ This lets Claude generate the right command upfront instead of learning via tria
 ## Status board
 
 <!-- STATUS:BEGIN generated: edit brain/roadmap.json, then GEN_DOCS=1 npx vitest run status -->
-**📊 Status board:** ✅ 104 shipped · 🔨 3 in build · 💤 11 queued (118 tracked) — full tables in [`STATUS.md`](STATUS.md), source of truth [`brain/roadmap.json`](brain/roadmap.json).
+**📊 Status board:** ✅ 105 shipped · 🔨 3 in build · 💤 11 queued (119 tracked) — full tables in [`STATUS.md`](STATUS.md), source of truth [`brain/roadmap.json`](brain/roadmap.json).
 <!-- STATUS:END -->
 
 ## Memory layers — where the brain keeps things
@@ -234,7 +234,7 @@ table is the top-level index across *all* memory tiers, folder pages included.
 | Per-user vault (browser) | localStorage `hermes.vault.v1`, `hermes.albums.v1`, `hermes.taste.v1`, `hermes.bannedWords.v1`, `hermes.artistAlias.v1`, `hermes.favorites.v1`, `hermes.songNotes.v1`, `hermes.recentlyViewed.v1` (each mirrored to a `.bak` key), `hermes.scribeTourSeen.v1` (a plain one-time "seen it" flag, not `.bak`-mirrored) via `lib/hermes/storage.ts`. Each of these keys is **namespaced per signed-in profile** (`<key>::<profileId>`) so every account has its own saved memory; the first profile "adopts" the un-namespaced legacy keys (no migration), tracked by `hermes.primaryProfile.v1` |
 | Audio clip vault (browser, voice/riff takes) | IndexedDB `hermes.audioVault.v1` via `lib/hermes/audioVault.ts` — binary, so it lives outside the JSON localStorage vault; falls back to an in-memory store with no IndexedDB (SSR/tests). Pure attachment, never fed into generation. |
 | TDE mock mission queue (browser) | localStorage `hermes.tdeMissions.v1` (+ `.bak` mirror) via `components/tde/tdeStorage.ts` — the visitor’s own suggest-only mission cards on `/tde`; sanitized on load, mock state only, never executed |
-| Identity / dev door (browser) | localStorage `hermes.profile.v1`, `hermes.devDoor.v1` via `lib/hermes/identity.ts` |
+| Identity / dev door (browser) | localStorage `hermes.profile.v1` (who's signed in), `hermes.profiles.v1` (everyone who has been, so signing out never strands their songs: `lib/hermes/accounts.ts`), `hermes.devDoor.v1` via `lib/hermes/identity.ts` |
 | Claude Engine BYOK key (browser, visitor's own) | localStorage `hermes.claudeKey.v1`, `hermes.claudeEngineActive.v1` via `lib/hermes/claudeKey.ts` — never sent to any server we control |
 | Lightning Engine BYOK endpoint (browser, visitor's own) | localStorage `hermes.lightningEndpoint.v1`, `hermes.lightningApiKey.v1` via `lib/hermes/lightningKey.ts` — same shape as Claude's slot, never sent to any server we control |
 | Mid-deploy reload guard (browser) | sessionStorage `hermes.reloadedAt` via `lib/staleBuild.ts` — when this tab last reloaded itself to pick up a new build, so it can't loop |

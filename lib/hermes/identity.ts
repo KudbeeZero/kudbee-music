@@ -17,6 +17,7 @@ export interface Profile {
 }
 
 const PROFILE_KEY = 'hermes.profile.v1';
+const PROFILES_KEY = 'hermes.profiles.v1'; // everyone who has signed in here, latest first
 const DEV_DOOR_KEY = 'hermes.devDoor.v1';
 
 interface KV {
@@ -64,7 +65,38 @@ export function currentProfile(): Profile | null {
   }
 }
 
+/** Every profile that has signed in on this browser, most recent first. */
+export function knownProfiles(): Profile[] {
+  try {
+    const list: unknown = JSON.parse(kv().getItem(PROFILES_KEY) ?? '[]');
+    return Array.isArray(list) ? list.filter(isProfile) : [];
+  } catch {
+    return [];
+  }
+}
+
+function remember(profile: Profile): void {
+  try {
+    const rest = knownProfiles().filter((p) => p.id !== profile.id);
+    kv().setItem(PROFILES_KEY, JSON.stringify([profile, ...rest].slice(0, 20)));
+  } catch {
+    /* quota — accounts.ts still finds a forgotten profile by its vault */
+  }
+}
+
+/** Come back as someone who has been here before, songs and all. */
+export function signInAs(profile: Profile): Profile {
+  return persist({ ...profile, createdAt: profile.createdAt || new Date().toISOString() });
+}
+
+/** Change the artist name on the signed-in profile. */
+export function renameProfile(name: string): Profile | null {
+  const profile = currentProfile();
+  return profile && persist({ ...profile, name: name.trim().slice(0, 80) || 'Guest' });
+}
+
 function persist(profile: Profile): Profile {
+  remember(profile);
   try {
     kv().setItem(PROFILE_KEY, JSON.stringify(profile));
   } catch {
@@ -108,9 +140,11 @@ export function restoreProfile(raw: unknown): Profile | null {
   return persist(clean);
 }
 
-/** Forget the profile. Deliberately does NOT touch the vault — songs, albums,
- *  taste, and avoid-words stay in this browser. */
+/** Step out. The vault stays in this browser, and so does the profile that opens it, so
+ *  signing back in (signInAs) brings every song back. */
 export function signOut(): void {
+  const leaving = currentProfile();
+  if (leaving) remember(leaving); // signed in before profiles were remembered
   try {
     kv().removeItem(PROFILE_KEY);
   } catch {
@@ -216,6 +250,7 @@ export function __clearIdentity(): void {
   memory.clear();
   try {
     kv().removeItem(PROFILE_KEY);
+    kv().removeItem(PROFILES_KEY);
     kv().removeItem(DEV_DOOR_KEY);
   } catch {
     /* ignore */

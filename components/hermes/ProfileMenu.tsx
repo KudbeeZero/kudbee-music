@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import styles from './hermes.module.css';
 import authStyles from '../auth/auth.module.css';
 import type { Profile } from '@/lib/hermes/identity';
+import type { SavedAccount } from '@/lib/hermes/accounts';
 
 // Header-overcrowding fix, phases 2-5 (brain/uiDesignLanguage.json
 // knownGapsBacklog["header-overcrowding"]). The profile chip becomes the single
@@ -22,6 +23,9 @@ export default function ProfileMenu({
   onLyricLab,
   onAlbums,
   onSignOut,
+  onRename,
+  others,
+  onSwitch,
 }: {
   profile: Profile;
   albumCount: number;
@@ -30,7 +34,12 @@ export default function ProfileMenu({
   onLyricLab: () => void;
   onAlbums: () => void;
   onSignOut: () => void;
+  onRename: (name: string) => void;
+  /** Everyone else with songs saved on this device. */
+  others: SavedAccount[];
+  onSwitch: (to: Profile) => void;
 }) {
+  const [name, setName] = useState(profile.name === 'Guest' ? '' : profile.name);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -52,6 +61,29 @@ export default function ProfileMenu({
           </span>
           <button className={styles.ghostBtn} onClick={onClose} aria-label="Close menu">✕</button>
         </div>
+
+        <form className={authStyles.renameRow} onSubmit={(e) => { e.preventDefault(); onRename(name); onClose(); }}>
+          <input
+            className={authStyles.nameInput}
+            value={name}
+            maxLength={80}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Your artist name"
+            aria-label="Your artist name"
+          />
+          <button type="submit" className={authStyles.accountBtn}><span>Save</span></button>
+        </form>
+
+        {others.length > 0 && (
+          <div className={authStyles.accounts}>
+            <p>Also saved on this device</p>
+            {others.map(({ profile: p, songs }) => (
+              <button key={p.id} className={authStyles.accountBtn} onClick={() => { onSwitch(p); onClose(); }}>
+                <span>{p.name}</span> {songs === 1 ? '1 song' : `${songs} songs`}
+              </button>
+            ))}
+          </div>
+        )}
 
         <nav className={styles.menuList} aria-label="Account and navigation">
           <button
