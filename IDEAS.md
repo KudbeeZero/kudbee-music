@@ -234,6 +234,14 @@ A second-opinion review flagged real risks worth acting on (truth-first):
 
 ## 🌱 Fresh captures
 
+- ✅ **"This is coming out amazing, I know we can take it to the next level" (founder, 2026-12-25)** —
+  shipped as it plays the moment it's done (roadmap 3.13).
+- 💭 **After that (2026-12-25, agent-captured while shipping roadmap 3.13):** (a) a full-screen
+  sing-along view, with big words and the hook video's visuals moving live to the band; (b) let the
+  artist record over the band and send that; (c) more sound in the band itself (fills, a second
+  synth, a real intro), once the founder has said how it sounds today; (d) mark a take as the
+  keeper, so the five-versions-per-title limit never drops it.
+
 - ✅ **"Make the app amazing" (founder, 2026-12-25)** — toured the live site as a first-time visitor:
   gate, long form, dead button, then a 15-screen page. Shipped as one line in, a whole song out
   (roadmap 3.12).

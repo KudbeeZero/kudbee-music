@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { SongInputs, SongStructure, RhymeSchemeId } from '@/lib/hermes/types';
 import { PATTERN_PACKS, findPatternPack } from '@/lib/hermes/patternPacks';
 import { OCCASION_PACKS, findOccasionPack } from '@/lib/hermes/occasionPacks';
-import { SOUNDS, soundFor, soundOf, withSound } from '@/lib/hermes/sounds';
+import { BLANK_BRIEF, readyBrief, SOUNDS, soundFor, soundOf, withSound } from '@/lib/hermes/sounds';
 import styles from './hermes.module.css';
 import quick from './folds.module.css';
 
@@ -33,24 +33,7 @@ const RHYME_SCHEMES: { value: RhymeSchemeId; label: string }[] = [
   { value: 'AXAX', label: 'AXAX — odd-line rhyme' },
 ];
 
-// A new visitor starts with a blank page — no preloaded words. Only neutral
-// craft settings (tempo/structure/rhyme) carry a default.
-const DEFAULTS: SongInputs = {
-  title: '',
-  theme: '',
-  mood: '',
-  genre: '',
-  tempoMin: 130,
-  tempoMax: 145,
-  voice: '',
-  audience: '',
-  doNotUse: [],
-  references: '',
-  structure: 'hook-first',
-  rhymeTemp: 'balanced',
-  rhymeScheme: 'AABB',
-};
-
+const DEFAULTS = BLANK_BRIEF;
 const UNTOUCHED: [number, number] = [DEFAULTS.tempoMin, DEFAULTS.tempoMax];
 
 const EXAMPLE_BRIEF: SongInputs = {
@@ -180,8 +163,7 @@ export default function SongLabForm({
   function submit() {
     if (!v.theme.trim()) { setAsked(true); ideaRef.current?.focus(); return; }
     const doNotUse = doNotUseRaw.split(',').map((s) => s.trim()).filter(Boolean);
-    const brief = v.genre.trim() ? v : withSound(v, soundFor(v.theme), UNTOUCHED);
-    onRun({ ...brief, doNotUse });
+    onRun({ ...readyBrief(v), doNotUse });
   }
 
   // A quick way back to blank after trying Surprise Me / an occasion / a Pattern
@@ -282,6 +264,7 @@ export default function SongLabForm({
         <button type="submit" className={quick.go} disabled={running}>{running ? 'Writing your song…' : 'Make my song'}</button>
         <button type="button" className={quick.soft} onClick={surpriseMe} title="Fill this in with a random idea">🎲 Surprise me</button>
       </div>
+      <p className={quick.say} style={{ marginTop: -8 }}>It plays as soon as it&rsquo;s ready.</p>
 
       <div className={quick.more}>
         <button type="button" className={quick.moreBar} aria-expanded={more} onClick={() => setMore(!more)}>

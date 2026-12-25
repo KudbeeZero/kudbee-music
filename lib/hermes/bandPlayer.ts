@@ -7,6 +7,7 @@
 // download is what you heard. (The SCORE is deterministic; the exact sample values are the
 // browser's own DSP and may differ in the last bits between engines.)
 import { encodeWav, STEMS, type BandEvent, type SongScore, type Stem, type Vowel } from './band';
+import { takeWarmSound } from './soundGate';
 import { makeRng } from './text';
 
 export type StemMix = Record<Stem, boolean>;
@@ -307,7 +308,7 @@ export class BandPlayer {
 
   private open(): AudioContext {
     if (!this.ctx) {
-      this.ctx = new AudioContext();
+      this.ctx = takeWarmSound() ?? new AudioContext();
       this.analyser = this.ctx.createAnalyser();
       this.analyser.fftSize = 256;
       this.analyser.smoothingTimeConstant = 0.78;

@@ -559,6 +559,15 @@ Board** governance / Solana / token / NFT layer integrates with this engine via 
 later (kept out of this repo's core so it stays free + local).
 
 ## ✅ Shipped (newest first)
+- [x] **🔊 It plays the moment it's done (roadmap 3.13)** — the front page now asks "What's your song
+      about?" (`HeroAsk.tsx`). One line, one tap, and the studio opens already writing, then the
+      song starts by itself, about three seconds later. The tap opens the browser's sound
+      (`soundGate.ts`), so it's only ever a tap that makes noise: a link or a reload waits for play.
+      The idea travels in sessionStorage for one use within a minute, never in the URL, so no link
+      can put a song in someone's vault (`firstIdea.ts`). A "Your takes" row above the player flips
+      between every take of the same idea. Replaces the landing's separate playground, which made a
+      smaller version of the same thing further down the page. The hero no longer clips on short
+      phones or phones on their side. _(this PR)_
 - [x] **✍️ One line in, a whole song out (roadmap 3.12)** — a first song used to take a sign-in gate,
       a form with ten-plus fields, and a button that stayed dead until both theme and genre were
       filled in. Now it's one question, ten sounds to tap (or "Pick for me", which reads the story:
@@ -570,7 +579,7 @@ later (kept out of this repo's core so it stays free + local).
       and nothing in the app could reach the old one. The gate now offers everyone with songs saved
       in this browser, including people stranded before this (`accounts.ts`), and only appears
       after signing out; the account menu can rename you and switch between accounts. On phones that
-      menu's Sign out button sat under the bottom nav. _(this PR)_
+      menu's Sign out button sat under the bottom nav. _(#258)_
 - [x] **🎲 Swap a line — the words up front, and yours to change (roadmap 3.11)** — a finished song
       used to bury its lyrics halfway down a 15-screen phone page. They now sit right under the
       player (`SongWords.tsx`). Tap a line and the pair it rhymes with lights up, with three other

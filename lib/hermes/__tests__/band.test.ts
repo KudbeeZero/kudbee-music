@@ -2,11 +2,13 @@ import { describe, it, expect } from 'vitest';
 import { arrangeSong, clipWindow, clockTime, encodeWav, energyProfile, grooveFor, lineIndexAt, sectionKind, STEMS } from '../band';
 import { demoSong } from '../exampleSong';
 import { runPipeline } from '../pipeline';
-import { inputsFromLine, PLAYGROUND_GENRES } from '../livePlayground';
+import { BLANK_BRIEF, SOUNDS, withSound } from '../sounds';
 import type { SongPackage } from '../types';
 
+const brief = (theme: string, sound: string) =>
+  withSound({ ...BLANK_BRIEF, theme }, SOUNDS.find((s) => s.id === sound)!, [130, 145]);
 const generate = async (line: string, genre: string, seed = 7) =>
-  (await runPipeline(inputsFromLine(line, genre), { seed, id: 'x', now: '2026-01-01T00:00:00.000Z' })).pkg;
+  (await runPipeline(brief(line, genre), { seed, id: 'x', now: '2026-01-01T00:00:00.000Z' })).pkg;
 
 const SCALE = { major: [0, 2, 4, 5, 7, 9, 11], minor: [0, 2, 3, 5, 7, 8, 10] };
 
@@ -31,7 +33,7 @@ describe('the band — arrangeSong', () => {
   });
 
   it('clips a postable stretch: a hook when there is one, 12–30s, on bar lines, inside the song', async () => {
-    for (const pkg of [demoSong(), ...(await Promise.all(PLAYGROUND_GENRES.map((g) => generate('driving home after the funeral', g.id))))]) {
+    for (const pkg of [demoSong(), ...(await Promise.all(SOUNDS.map((g) => generate('driving home after the funeral', g.id))))]) {
       const s = arrangeSong(pkg);
       const c = clipWindow(s);
       expect(s.sections.find((x) => Math.abs(x.start - c.start) < 1e-6)?.kind).toBe('hook');
@@ -47,7 +49,7 @@ describe('the band — arrangeSong', () => {
   });
 
   it('plays every section in order with all four stems, and every note is in key', async () => {
-    for (const pkg of [demoSong(), ...(await Promise.all(PLAYGROUND_GENRES.map((g) => generate('driving home after the funeral', g.id))))]) {
+    for (const pkg of [demoSong(), ...(await Promise.all(SOUNDS.map((g) => generate('driving home after the funeral', g.id))))]) {
       const s = arrangeSong(pkg);
       expect(s.sections.map((x) => x.label)).toEqual(pkg.sections.map((x) => x.label));
       for (let i = 1; i < s.sections.length; i++) expect(s.sections[i].start).toBeCloseTo(s.sections[i - 1].end, 6);

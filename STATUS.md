@@ -2,7 +2,7 @@
 
 > **Generated from [`brain/roadmap.json`](brain/roadmap.json) — do not hand-edit.** Status lives ONLY in the spine; edit it there, then regenerate with `GEN_DOCS=1 npx vitest run status`. `statusBoard.test.ts` fails CI if this file drifts.
 
-**Scoreboard:** ✅ 105 shipped · 🔨 3 in build · 💤 11 queued — 119 tracked items
+**Scoreboard:** ✅ 106 shipped · 🔨 3 in build · 💤 11 queued — 120 tracked items
 (legend: ✅ shipped · 🔌 scaffold shipped, founder-gated · 🔨 in build · ⏭️ next · 💤 queued · 💭 idea · 🚧 blocked on founder)
 
 ## Tracks
@@ -50,7 +50,7 @@
 | ✅ | **Agent Network codenames — Council companion identities** | `lib/hermes/agents.ts + components/hermes/Council.tsx` | #185 |
 | ✅ | **AgentAvatar — $0 SVG glyphs for the Agent Network codenames** | `components/hermes/AgentAvatar.tsx` | #186 |
 
-### Phase 3 — Make it yours (the living world) — `▰▰▰▰▰▰▰▰▰▱` 11/12
+### Phase 3 — Make it yours (the living world) — `▰▰▰▰▰▰▰▰▰▱` 12/13
 
 | | Item | Where it lives | PR |
 |---|------|----------------|----|
@@ -65,7 +65,8 @@
 | ✅ | **🔗 Link previews — a shared song shows its title, hook and picture in chat apps** | `functions/hermes.ts + functions/_lib/preview.ts + scripts/make-og-cards.mjs` | #255 |
 | ✅ | **✍️ The songbook — lyrics that make sense** | `brain/songbook.json + lib/hermes/briefReader.ts + lib/hermes/songbook.ts + lib/hermes/providers/songbookLyricsProvider.ts` | #256 |
 | ✅ | **🎲 Swap a line — the words up front, and yours to change** | `lib/hermes/swapLines.ts + components/hermes/SongWords.tsx + lib/staleBuild.ts` | #257 |
-| ✅ | **✍️ One line in, a whole song out — a simple start and a short finish** | `components/hermes/SongLabForm.tsx + Fold.tsx + lib/hermes/sounds.ts + lib/hermes/accounts.ts` | — |
+| ✅ | **✍️ One line in, a whole song out — a simple start and a short finish** | `components/hermes/SongLabForm.tsx + Fold.tsx + lib/hermes/sounds.ts + lib/hermes/accounts.ts` | #258 |
+| ✅ | **🔊 It plays the moment it's done — one line on the front page to a playing song** | `components/landing/HeroAsk.tsx + lib/hermes/firstIdea.ts + lib/hermes/soundGate.ts` | — |
 
 ### Phase 4 — Durability — `▰▰▰▰▰▱▱▱▱▱` 1/2
 

@@ -3,8 +3,7 @@
 // The Stage — press play and hear the song. The band (lib/hermes/band.ts) works out a
 // deterministic arrangement from the finished package; this plays it with the lyrics lit
 // word by word, a seekable waveform, per-stem mutes, a share link, a hook video and a WAV.
-// `compact` is the landing-page cut (play, words, waveform); `listener` is what someone who
-// was sent the song gets: the same stage without the maker's tools.
+// `listener` is what someone who was sent the song gets: the same stage without the maker's tools.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { SongPackage } from '@/lib/hermes/types';
 import { arrangeSong, clockTime, energyProfile, lineIndexAt, type Stem } from '@/lib/hermes/band';
@@ -23,7 +22,7 @@ const STEM_CHIPS: { id: Stem; label: string }[] = [
 
 export default function SongStage({ pkg, variant = 'studio', autoPlay = false, animate = true, dock = false, from }: {
   pkg: SongPackage;
-  variant?: 'studio' | 'listener' | 'compact';
+  variant?: 'studio' | 'listener';
   /** Start as soon as it mounts — only pass this from a click that promised sound. */
   autoPlay?: boolean;
   /** False on low-power / reduced-motion devices: the waveform stops bouncing. */
@@ -33,7 +32,6 @@ export default function SongStage({ pkg, variant = 'studio', autoPlay = false, a
   /** Play from this lyric line. Bump `n` to ask again. */
   from?: { section: number; line: number; n: number } | null;
 }) {
-  const compact = variant === 'compact';
   // Keyed on what the band reads, so picking a hook or saving to the vault (new object,
   // same music) doesn't cut the song off mid-line.
   const chart = JSON.stringify([pkg.id, pkg.sections, pkg.inputs, pkg.production, pkg.seed]);
@@ -125,11 +123,11 @@ export default function SongStage({ pkg, variant = 'studio', autoPlay = false, a
 
   // Once the stage scrolls away mid-song, a mini-player keeps pause (and the words) in reach.
   useEffect(() => {
-    if (compact || !rootRef.current) return;
+    if (!rootRef.current) return;
     const io = new IntersectionObserver(([e]) => setOffscreen(!e.isIntersecting));
     io.observe(rootRef.current);
     return () => io.disconnect();
-  }, [compact]);
+  }, []);
 
   const toggle = useCallback(async () => {
     const player = playerRef.current;
@@ -211,23 +209,20 @@ export default function SongStage({ pkg, variant = 'studio', autoPlay = false, a
     <section
       ref={rootRef}
       className={styles.stage}
-      data-compact={compact || undefined}
       data-playing={playing || undefined}
       aria-label={`Listen to ${pkg.title || 'your song'}`}
     >
-      {!compact && (
-        <div className={styles.top}>
-          <div className={styles.titles}>
-            <h2 className={styles.songTitle}>{pkg.title || 'Untitled'}</h2>
-            <p className={styles.meta}>{score.grooveLabel} · {score.keyName} · {score.bpm} BPM</p>
-          </div>
-          {variant === 'studio' && (
-            <div className={styles.score} title={pkg.score.verdict}>
-              <b>{pkg.score.total}</b><span>banger score</span>
-            </div>
-          )}
+      <div className={styles.top}>
+        <div className={styles.titles}>
+          <h2 className={styles.songTitle}>{pkg.title || 'Untitled'}</h2>
+          <p className={styles.meta}>{score.grooveLabel} · {score.keyName} · {score.bpm} BPM</p>
         </div>
-      )}
+        {variant === 'studio' && (
+          <div className={styles.score} title={pkg.score.verdict}>
+            <b>{pkg.score.total}</b><span>banger score</span>
+          </div>
+        )}
+      </div>
 
       <div className={styles.words} aria-live="off">
         {started && line ? (
@@ -242,9 +237,9 @@ export default function SongStage({ pkg, variant = 'studio', autoPlay = false, a
           </>
         ) : (
           <>
-            <p className={styles.sectionTag}>{compact ? 'Hear it' : 'Lead hook'}</p>
-            <p className={styles.now}><span data-sung>{compact ? 'The band already worked out the parts.' : hook ? `“${hook}”` : 'Ready when you are.'}</span></p>
-            <p className={styles.next}>{compact ? `${score.grooveLabel} · ${score.keyName} · ${score.bpm} BPM` : variant === 'listener' ? 'Press play, and turn it up.' : 'Press play. The band has worked out the parts.'}</p>
+            <p className={styles.sectionTag}>Lead hook</p>
+            <p className={styles.now}><span data-sung>{hook ? `“${hook}”` : 'Ready when you are.'}</span></p>
+            <p className={styles.next}>{variant === 'listener' ? 'Press play, and turn it up.' : 'Press play. The band has worked out the parts.'}</p>
           </>
         )}
       </div>
@@ -275,51 +270,47 @@ export default function SongStage({ pkg, variant = 'studio', autoPlay = false, a
         </div>
       </div>
 
-      {!compact && (
-        <>
-          <div className={styles.sections} role="group" aria-label="Jump to a section">
-            {score.sections.map((s, i) => (
-              <button
-                key={i}
-                type="button"
-                className={styles.sectionBtn}
-                data-kind={s.kind}
-                data-on={(started && line?.section === i) || undefined}
-                onClick={() => seek(s.start)}
-              >
-                {s.label}
-              </button>
-            ))}
-          </div>
-          {variant === 'studio' && <div className={styles.sendRow}>
-            <SendButton pkg={pkg} />
-            <button type="button" className={styles.video} onClick={makeClip}>🎬 Make a hook video</button>
-          </div>}
-          {variant === 'studio' && <div className={styles.mixer}>
-            <div className={styles.stems} role="group" aria-label="Mixer">
-              {STEM_CHIPS.map((c) => (
-                <button
-                  key={c.id}
-                  type="button"
-                  className={styles.stem}
-                  data-stem={c.id}
-                  aria-pressed={mix[c.id]}
-                  onClick={() => toggleStem(c.id)}
-                >
-                  {c.label}
-                </button>
-              ))}
-            </div>
-            <button type="button" className={styles.wav} onClick={() => void download()} disabled={bounce === 'busy'}>
-              {bounce === 'busy' ? 'Bouncing…' : bounce === 'error' ? 'Couldn’t bounce. Retry' : '⬇ Download WAV'}
+      <div className={styles.sections} role="group" aria-label="Jump to a section">
+        {score.sections.map((s, i) => (
+          <button
+            key={i}
+            type="button"
+            className={styles.sectionBtn}
+            data-kind={s.kind}
+            data-on={(started && line?.section === i) || undefined}
+            onClick={() => seek(s.start)}
+          >
+            {s.label}
+          </button>
+        ))}
+      </div>
+      {variant === 'studio' && <div className={styles.sendRow}>
+        <SendButton pkg={pkg} />
+        <button type="button" className={styles.video} onClick={makeClip}>🎬 Make a hook video</button>
+      </div>}
+      {variant === 'studio' && <div className={styles.mixer}>
+        <div className={styles.stems} role="group" aria-label="Mixer">
+          {STEM_CHIPS.map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              className={styles.stem}
+              data-stem={c.id}
+              aria-pressed={mix[c.id]}
+              onClick={() => toggleStem(c.id)}
+            >
+              {c.label}
             </button>
-          </div>}
-          <p className={styles.note}>
-            A demo sketch, synthesized in your browser: the guide vocal hums the tune, it doesn’t
-            pronounce the words.{variant === 'studio' && ' The WAV and the video match the mixer.'}
-          </p>
-        </>
-      )}
+          ))}
+        </div>
+        <button type="button" className={styles.wav} onClick={() => void download()} disabled={bounce === 'busy'}>
+          {bounce === 'busy' ? 'Bouncing…' : bounce === 'error' ? 'Couldn’t bounce. Retry' : '⬇ Download WAV'}
+        </button>
+      </div>}
+      <p className={styles.note}>
+        A demo sketch, synthesized in your browser: the guide vocal hums the tune, it doesn’t
+        pronounce the words.{variant === 'studio' && ' The WAV and the video match the mixer.'}
+      </p>
 
       {problem && <p className={styles.problem} role="alert">{problem}</p>}
 
@@ -327,7 +318,7 @@ export default function SongStage({ pkg, variant = 'studio', autoPlay = false, a
         <ClipMaker score={score} mix={mix} title={pkg.title || 'Untitled'} fileName={fileName} onClose={() => setClipOpen(false)} />
       )}
 
-      {!compact && playing && offscreen && (
+      {playing && offscreen && (
         <div className={styles.mini} data-dock={dock || undefined}>
           <button type="button" className={styles.miniPlay} onClick={() => void toggle()} aria-label="Pause">❚❚</button>
           <button
