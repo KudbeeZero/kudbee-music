@@ -84,8 +84,8 @@ binding constraint. The phases below are ordered by what actually drives revenue
 
 **Phase 4 — Growth loop (compounding, not paid ads)**
 - [x] **Public shareable song pages** — a share link opens a listening page that ends in "Make
-  your own song", and the hook video carries the site's address (roadmap 3.8). Per-song
-  previews in chat apps still wait on activating `docs/og-unfurl.md`.
+  your own song", and the hook video carries the site's address (roadmap 3.8). Previews
+  in chat apps are built and wait on the founder's switch (`docs/og-unfurl.md`).
 - [ ] **Discord community** (already queued in the ecosystem backlog)
 - [ ] Referral incentive (free month for referring a paying friend)
 
@@ -559,6 +559,14 @@ Board** governance / Solana / token / NFT layer integrates with this engine via 
 later (kept out of this repo's core so it stays free + local).
 
 ## ✅ Shipped (newest first)
+- [x] **🔗 Link previews — a shared song looks like a song in the chat (roadmap 3.9)** — title,
+      hook and a "Press play" picture (one per occasion for gifts), added to `/hermes?s=` by
+      `functions/hermes.ts`. **Off until the founder sets `OG_UNFURL=1`** (steps in
+      `docs/og-unfurl.md`). Replaces the never-activated `/og` + `/s/<token>` routes: their SVG
+      picture wouldn't show in most apps, and their link format would have broken every share
+      link while the switch was off. Links now always carry their hook. Also fixed: gifts read
+      "A Anniversary song". Verified in Cloudflare's local emulator, on and off; not yet seen in
+      a real chat app. _(this PR)_
 - [x] **💌 Send it — a listening page, honest links, and a hook video (roadmap 3.8)** — a shared
       link used to scroll a stranger past a brain diagram into the full pro studio. It now opens
       a listening page: the song, a play button, the lyrics, and "Make your own song"

@@ -85,7 +85,7 @@ export default function LivePlayground() {
         }
       }
       if (myRun !== runIdRef.current) return;
-      setShareToken(encodeShare(inputs, seed));
+      setShareToken(encodeShare(inputs, seed, { hook: result.chosenHook?.text }));
       setPkg(result);
     } catch (e) {
       if (myRun !== runIdRef.current) return;

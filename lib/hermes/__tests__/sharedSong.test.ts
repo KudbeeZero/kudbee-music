@@ -18,11 +18,13 @@ const make = async (opts = {}) => (await runPipeline(INPUTS, { ...FIX, seed: 77,
 const open = async (token: string | null) => openShared(decodeShare(token!)!, FIX);
 
 describe('sharedSong — the recipient gets the song as it stands, not the first draft', () => {
-  it('an untouched song travels as inputs + seed only, and comes back identical', async () => {
+  it('an untouched song travels as inputs + seed + its hook, and comes back identical', async () => {
     const pkg = await make();
     const token = await shareTokenFor(pkg);
-    expect(token).toBe(encodeShare(INPUTS, 77));
+    expect(token).toBe(encodeShare(INPUTS, 77, { hook: pkg.chosenHook!.text }));
     expect(await open(token)).toEqual(pkg);
+    // links made before the hook travelled still open the same song
+    expect(await open(encodeShare(INPUTS, 77))).toEqual(pkg);
   });
 
   it('carries edited lyrics, the chosen hook and a new title, playing the same music', async () => {

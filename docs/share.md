@@ -55,18 +55,12 @@ karaoke clip: a canvas plus the Band's own mix, encoded by the browser's MediaRe
 time while you watch. Chrome and Safari save MP4; browsers that can't save WebM and say so.
 Phones that can share files get the share sheet. Nothing is uploaded.
 
-## What is **not** static: auto-unfurling OG images
+## What is **not** static: link previews in chat apps
 
-When you paste a link into Twitter/X, Discord, iMessage, etc., the platform fetches the
-page and reads its `<meta property="og:image">` to render a preview. A **dynamic,
-per-song** OG image — one that shows *this* song's hook and score in the unfurl — can't
-come from a purely static export, because the crawler wants a distinct image URL per
-token and won't run our client JS.
-
-That needs a tiny **edge function** (being built separately as a Cloudflare Pages
-Function) that reads the `?s=` token and returns a rendered image — a few milliseconds of
-compute per request, still effectively free on the Pages free tier, but no longer *zero*
-infrastructure. It's an enhancement, not a dependency.
+Chat apps read a page's `<meta>` tags without running its JavaScript, so a static page can't
+tell them which song a link holds. `functions/hermes.ts`, a small Cloudflare Pages Function,
+adds the song's title, hook and a picture for them. It is off until `OG_UNFURL=1` is set; see
+[Link previews](og-unfurl.md). Links work the same either way.
 
 The **client-rendered share card above is the static-friendly version**: it gives you the
 same receipt image with no server at all — you just attach it to the post yourself
