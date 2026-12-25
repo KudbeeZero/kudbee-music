@@ -27,6 +27,7 @@ const MIX: Record<GrooveId, { kit: Kit; room: number; duck: number; echo: number
   trap: { kit: 'punch', room: 0.1, duck: 0.4, echo: 0.3, keys: 1.6, bass: 0.85 },
   drill: { kit: 'punch', room: 0.12, duck: 0.4, echo: 0.25, keys: 1.6, bass: 0.85 },
   'boom-bap': { kit: 'dusty', room: 0.2, duck: 0.2, echo: 0.12, keys: 1.4, bass: 1 },
+  rnb: { kit: 'punch', room: 0.24, duck: 0.35, echo: 0.28, keys: 1.35, bass: 0.9 },
   soul: { kit: 'dusty', room: 0.24, duck: 0.12, echo: 0.16, keys: 1.25, bass: 0.9 },
   synthwave: { kit: 'retro', room: 0.32, duck: 0.35, echo: 0.36, keys: 1.3, bass: 0.55 },
   house: { kit: 'club', room: 0.12, duck: 0.5, echo: 0.3, keys: 1.35, bass: 0.5 },
@@ -38,7 +39,7 @@ const MIX: Record<GrooveId, { kit: Kit; room: number; duck: number; echo: number
 
 // Loudness and usual seat (-1 left .. 1 right) of everything that plays from a computed note.
 const DRUMS: Partial<Record<Instrument, { gain: number; pan: number; takes?: number }>> = {
-  kick: { gain: 1, pan: 0 }, snare: { gain: 0.72, pan: 0.04, takes: 3 }, rim: { gain: 0.34, pan: 0.12, takes: 3 },
+  kick: { gain: 1, pan: 0 }, snare: { gain: 0.72, pan: 0.04, takes: 3 }, rim: { gain: 0.34, pan: 0.12, takes: 3 }, snap: { gain: 0.55, pan: -0.14, takes: 3 },
   clap: { gain: 0.5, pan: -0.05 }, hat: { gain: 0.34, pan: 0.3, takes: 3 }, openhat: { gain: 0.32, pan: 0.3, takes: 2 },
   shaker: { gain: 0.4, pan: -0.42, takes: 3 }, conga: { gain: 0.42, pan: 0, takes: 2 }, crash: { gain: 0.46, pan: -0.35 },
   tomHi: { gain: 0.6, pan: -0.4 }, tomMid: { gain: 0.65, pan: 0.05 }, tomLow: { gain: 0.7, pan: 0.42 },

@@ -21,7 +21,7 @@ export const STEMS: readonly Stem[] = ['drums', 'bass', 'keys', 'voice'];
 export type Vowel = 'a' | 'e' | 'i' | 'o' | 'u';
 
 export type Instrument =
-  | 'kick' | 'snare' | 'rim' | 'clap' | 'hat' | 'openhat' | 'shaker' | 'conga' | 'crash'
+  | 'kick' | 'snare' | 'rim' | 'snap' | 'clap' | 'hat' | 'openhat' | 'shaker' | 'conga' | 'crash'
   | 'tomHi' | 'tomMid' | 'tomLow' | 'riser' | 'swell' | 'impact' | 'vinyl'
   | '808' | 'dist808' | 'analog' | 'ebass'
   | 'pad' | 'strings' | 'saw' | 'pluck' | 'lead' | 'piano' | 'epiano' | 'guitar' | 'power' | 'mute' | 'bell' | 'marimba'
@@ -52,7 +52,7 @@ export type SectionKind = 'intro' | 'verse' | 'pre' | 'hook' | 'bridge' | 'outro
 export interface ScoreSection { label: string; kind: SectionKind; start: number; end: number; bars: number; }
 
 export type GrooveId =
-  | 'trap' | 'drill' | 'boom-bap' | 'soul' | 'synthwave' | 'house' | 'afro' | 'rock' | 'folk' | 'pop';
+  | 'trap' | 'drill' | 'boom-bap' | 'rnb' | 'soul' | 'synthwave' | 'house' | 'afro' | 'rock' | 'folk' | 'pop';
 
 export interface SongScore {
   seed: number;
@@ -93,7 +93,7 @@ interface Groove {
 }
 
 /** The chord player's part. Verses hold back so hooks have somewhere to go. */
-type Comp = 'strum' | 'power' | 'soul' | 'chops' | 'pop' | 'house' | 'afro' | 'dark' | 'neon';
+type Comp = 'strum' | 'power' | 'rnb' | 'soul' | 'chops' | 'pop' | 'house' | 'afro' | 'dark' | 'neon';
 
 // Digits are velocity 1–9; '.' is a rest.
 const GROOVES: Record<GrooveId, Groove> = {
@@ -111,6 +111,11 @@ const GROOVES: Record<GrooveId, Groove> = {
     label: 'Boom-bap', kick: ['9......6..8.....', '9.5....6..8..5..'], snare: ['....9.......9...', '....9.......9..3'],
     hat: '7.5.7.5.7.5.7.5.', openhat: '..............4.', bass: '9......6..8.....', swing: 0.3,
     bassist: 'ebass', comp: 'chops', riff: 'epiano', live: true,
+  },
+  rnb: {
+    label: 'Hip-hop R&B', kick: ['9......7.58.....', '9.7.......8..5..'], snare: ['....9.......9...', '....9.......9...'],
+    clap: '....7.......7...', hat: '6.4.7.4.6.4.7.45', openhat: '..............4.', bass: '9......7..8.....', swing: 0.2, rolls: true,
+    bassist: '808', comp: 'rnb', riff: 'bell', live: false,
   },
   soul: {
     label: 'Lo-fi soul', kick: ['8.........7.....', '8..5......7.....'], snare: ['....7.......7...', '....7.......7..3'],
@@ -155,6 +160,7 @@ const GENRE_RULES: [RegExp, GrooveId][] = [
   [/drill/, 'drill'],
   [/\btrap|808|melodic rap|cloud rap/, 'trap'],
   [/boom.?bap/, 'boom-bap'],
+  [/hip.?hop[\s\/,&+-]*(r\s?&\s?b|rnb)|(r\s?&\s?b|rnb)[\s\/,&+-]*hip.?hop/, 'rnb'],
   [/afro|reggaeton|latin|dancehall|reggae|amapiano|dembow/, 'afro'],
   [/house|edm|techno|disco|festival|club|dance/, 'house'],
   [/synth|dream|retro|electro|80s/, 'synthwave'],
@@ -193,11 +199,25 @@ const PROGRESSIONS = {
   },
 } as const;
 
+// R&B leans on two-fives and circles that never quite land.
+const RNB_PROGRESSIONS = {
+  minor: {
+    main: [[0, 3, 0, 3], [5, 4, 0, 0], [3, 4, 0, 5], [5, 3, 0, 6]],
+    lift: [[5, 4, 0, 3], [3, 4, 0, 0], [5, 6, 0, 3], [3, 6, 2, 5]],
+    turn: [[3, 3, 4, 4], [5, 5, 3, 4]],
+  },
+  major: {
+    main: [[3, 2, 1, 0], [1, 4, 0, 5], [0, 5, 1, 4], [3, 4, 2, 5]],
+    lift: [[3, 2, 5, 0], [1, 2, 3, 4], [3, 4, 2, 5], [1, 4, 0, 0]],
+    turn: [[1, 1, 4, 4], [5, 5, 1, 4]],
+  },
+} as const;
+
 /** Major or minor. The stated mood outranks the theme; street genres stay minor unless
  *  the artist clearly asked for something bright. */
 function modeFor(pkg: SongPackage, groove: GrooveId): 'major' | 'minor' {
   const mood = deriveEmotion({ ...pkg.inputs, theme: '' }).valence;
-  const dark = groove === 'trap' || groove === 'drill' || groove === 'boom-bap' || groove === 'synthwave';
+  const dark = groove === 'trap' || groove === 'drill' || groove === 'boom-bap' || groove === 'synthwave' || groove === 'rnb';
   if (dark) return mood > 0.5 ? 'major' : 'minor';
   return (mood || deriveEmotion(pkg.inputs).valence) > 0.15 ? 'major' : 'minor';
 }
@@ -240,6 +260,18 @@ function phraseRhythm(n: number, rotation: number): number[] {
   return Array.from({ length: n }, (_, i) => (i * PHRASE_STEPS) / n); // very wordy: even patter
 }
 
+/** Sixteenth-note patter for a rapped line: it leans back off the one, then runs. */
+function flowRhythm(n: number, line: number): number[] {
+  const start = [0, 2, 1, 2][line % 4];
+  for (const cell of [[2], [2, 1, 1], [1, 1, 2], [1]]) {
+    const onsets: number[] = [];
+    let at = start;
+    for (let i = 0; i < n; i++) { onsets.push(at); at += cell[i % cell.length]; }
+    if (at <= PHRASE_STEPS + 1) return onsets;
+  }
+  return Array.from({ length: n }, (_, i) => (i * PHRASE_STEPS) / n);
+}
+
 const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n));
 
 /** Work out everything the band plays for this song. Pure and deterministic. */
@@ -258,7 +290,7 @@ export function arrangeSong(pkg: SongPackage): SongScore {
   const mode = modeFor(pkg, grooveId);
   const tonic = Math.floor(rng() * 12);
   const scale = SCALE[mode];
-  const progs = PROGRESSIONS[mode];
+  const progs = (grooveId === 'rnb' ? RNB_PROGRESSIONS : PROGRESSIONS)[mode];
   const main = pick([...progs.main], rng);
   const lift = pick([...progs.lift], rng);
   const turn = pick([...progs.turn], rng);
@@ -269,7 +301,7 @@ export function arrangeSong(pkg: SongPackage): SongScore {
   const bassNote = (production.bass ?? '').toLowerCase();
   const bassInst: Instrument = groove.bassist === '808' && /distort/.test(bassNote) ? 'dist808' : groove.bassist;
   const glides = groove.bassist === '808';
-  const hasStrings = /string|choir|pad|swell/.test(sheet) || grooveId === 'trap' || grooveId === 'pop';
+  const hasStrings = grooveId !== 'rnb' && (/string|choir|pad|swell/.test(sheet) || grooveId === 'trap' || grooveId === 'pop');
   const hasBell = /bell/.test(sheet) && groove.riff !== 'bell';
   const hasVinyl = /vinyl/.test(sheet) && !['rock', 'house', 'synthwave'].includes(grooveId) || grooveId === 'soul';
 
@@ -296,12 +328,19 @@ export function arrangeSong(pkg: SongPackage): SongScore {
   /** Fold a pitch class into the octave starting at `floor`. */
   const fold = (pc: number, floor: number) => floor + ((pc - (floor % 12)) + 12) % 12;
   const chordSize = grooveId === 'soul' || grooveId === 'house' ? 4 : 3; // sevenths belong to these two
+  /** What the right hand plays. An R&B keyboardist leaves the root to the bass and adds the
+   *  ninth, unless that ninth would grind a half step above the root. */
+  const handPcs = (degree: number): number[] => {
+    if (grooveId !== 'rnb') return chordPcs(degree, chordSize);
+    const [root, third, fifth, seventh, ninth] = chordPcs(degree, 5);
+    return (ninth - root + 12) % 12 === 2 ? [third, fifth, seventh, ninth] : [root, third, fifth, seventh];
+  };
 
   // Voice leading: each chord takes whichever inversion moves the fingers least, so the
   // harmony flows instead of jumping about.
   let hand: number[] = [];
   const voiceChord = (degree: number): number[] => {
-    const pcs = chordPcs(degree, chordSize);
+    const pcs = handPcs(degree);
     let best: number[] = [], cost = Infinity;
     for (let floor = 53; floor <= 60; floor++) {
       const v = pcs.map((pc) => fold(pc, floor)).sort((x, y) => x - y);
@@ -390,7 +429,7 @@ export function arrangeSong(pkg: SongPackage): SongScore {
       const drum = (step: number, inst: Instrument, vel: number, extra: Partial<BandEvent> = {}) =>
         events.push({ time: timeOf(at, step) + loose() + (inst === 'snare' && groove.swing > 0.2 ? 0.008 : 0), dur: stepSec, stem: 'drums', inst, vel: clamp(vel, 0.02, 1), take: Math.floor(feel() * 3), ...extra });
       if (drumsOn) {
-        const backbeat: Instrument = early && groove.live && grooveId !== 'rock' && grooveId !== 'boom-bap' || grooveId === 'afro' ? 'rim' : 'snare';
+        const backbeat: Instrument = grooveId === 'rnb' && !full ? 'snap' : early && groove.live && grooveId !== 'rock' && grooveId !== 'boom-bap' || grooveId === 'afro' ? 'rim' : 'snare';
         for (let s = 0; s < cut; s++) {
           const human = (0.88 + feel() * 0.12) * (full ? 1 : early ? 0.74 : 0.82);
           const k = velAt(groove.kick[b % 2], s); if (k) drum(s, 'kick', k * human);
@@ -502,6 +541,14 @@ export function arrangeSong(pkg: SongPackage): SongScore {
           if (full || kind === 'bridge') comp('strings', 0, 16, 0.34);
           break;
         }
+        case 'rnb':
+          // held chords that push just ahead of the beat, with air between them
+          comp('epiano', 0, 6.5, 0.62 * loud);
+          comp('epiano', 7, 3, 0.4 * loud);
+          if (b % 2) comp('epiano', 11, 5, 0.46 * loud);
+          if (full || kind === 'bridge' || kind === 'intro') comp('pad', 0, 16, 0.3);
+          if (kind === 'verse' && !early) pickOut('guitar', 4, 0.3, -0.45);
+          break;
         case 'soul':
           comp('epiano', 0, 6.5, 0.6 * loud);
           comp('epiano', 7, 2.5, 0.42 * loud);
@@ -563,7 +610,8 @@ export function arrangeSong(pkg: SongPackage): SongScore {
     // Verses sit back so hooks can step forward; tension-builders keep their full swell.
     if (!full) for (const e of events.slice(mark)) if (e.inst !== 'riser' && e.inst !== 'swell') e.vel *= 0.84;
 
-    // --- the guide voice
+    // --- the guide voice: hip-hop R&B raps its verses and sings everything else
+    const rapped = grooveId === 'rnb' && kind === 'verse';
     sung.forEach((text, li) => {
       const firstBar = start + li * BARS_PER_LINE;
       const words = text.split(/\s+/);
@@ -573,7 +621,7 @@ export function arrangeSong(pkg: SongPackage): SongScore {
       });
       const slot = kind === 'hook' ? 'AABA'[li % 4] : 'ABAC'[li % 4];
       const contour = contourFor(kind, slot);
-      const onsets = phraseRhythm(syllables.length, hashString(`${seed}:${kind}:${slot}:r`));
+      const onsets = rapped ? flowRhythm(syllables.length, li) : phraseRhythm(syllables.length, hashString(`${seed}:${kind}:${slot}:r`));
       const center = Math.floor(ladder.length / 2) + (kind === 'hook' ? 1 : -1);
       const wordTimes: ScoreWord[] = words.map((w) => ({ text: w, start: -1, end: -1 }));
 
@@ -581,7 +629,8 @@ export function arrangeSong(pkg: SongPackage): SongScore {
       syllables.forEach((syl, i) => {
         const step = onsets[i];
         const isLast = i === syllables.length - 1;
-        const len = isLast ? clamp(PHRASE_STEPS + 2 - step, 2, 8) : onsets[i + 1] - step;
+        const gap = isLast ? clamp(PHRASE_STEPS + 2 - step, 2, 8) : onsets[i + 1] - step;
+        const len = rapped ? Math.min(gap, isLast ? 3 : 2) * 0.8 : gap; // rap is clipped, song is held
         let midi = ladder[clamp(center + contour[i % contour.length], 0, ladder.length - 1)];
         if (isLast || Math.floor(step) % 8 === 0) {
           // strong beats and landings settle on the chord, so the tune agrees with the band
@@ -593,11 +642,17 @@ export function arrangeSong(pkg: SongPackage): SongScore {
           }
           midi = best;
         }
-        const vel = kind === 'hook' ? 0.8 : 0.6;
+        if (rapped) {
+          // a flow sits on one low note, steps up for the stress and drops to end the bar
+          const home = fold(tonic, 55);
+          const stress = step % 8 === 0 || syllables[i - 1]?.wi !== syl.wi && step % 4 === 2;
+          midi = isLast ? (li % 2 ? home - 2 : home) : stress ? neighbour(home, 1) : home;
+        }
+        const vel = kind === 'hook' ? 0.8 : rapped ? (step % 4 === 0 ? 0.72 : 0.52) : 0.6;
         const at = firstBar + Math.floor(step / STEPS);
         const sing = (inst: Instrument, m: number, v: number, extra: Partial<BandEvent> = {}) =>
           play('voice', inst, at, step % STEPS, len * 0.94, m, v, { vowel: syl.vowel, onset: syl.onset, ...extra });
-        sing('vox', midi, vel, { ...(before === undefined ? {} : { from: before }), ...(kind === 'hook' ? { wide: true } : {}) });
+        sing('vox', midi, vel, { ...(before === undefined || rapped ? {} : { from: before }), ...(kind === 'hook' ? { wide: true } : {}) });
         before = midi;
         if (kind === 'hook') {
           sing('voxDouble', midi - 12, 0.4);
@@ -613,6 +668,16 @@ export function arrangeSong(pkg: SongPackage): SongScore {
         if (word.start < 0) word.start = t0;
         word.end = t0 + len * stepSec;
       });
+      // the ad-lib: the end of the hook line comes back from the side while the singer breathes
+      if (grooveId === 'rnb' && kind === 'hook' && li % 2 === 1) {
+        const tail = syllables.slice(-2);
+        const home = chordPcs(prog[(li * BARS_PER_LINE + 1) % prog.length]);
+        let m = fold(home[1], 67);
+        tail.forEach((syl, n) => {
+          play('voice', 'voxDouble', firstBar + 1, 13 + n * 1.5, 1.4, m, 0.5, { vowel: syl.vowel, onset: syl.onset, pan: li % 4 === 1 ? 0.6 : -0.6 });
+          m = n ? m : neighbour(m, -1);
+        });
+      }
       lines.push({ text, section: sections.length, start: wordTimes[0].start, end: wordTimes[wordTimes.length - 1].end, words: wordTimes });
     });
 
@@ -624,7 +689,7 @@ export function arrangeSong(pkg: SongPackage): SongScore {
   if (sections.length) {
     hit(bar, 0, 'kick', 0.9); hit(bar, 0, 'crash', 0.7, 16);
     play('bass', bassInst, bar, 0, 14, fold(tonic, 31), 0.7);
-    const ends: Record<Comp, Instrument> = { strum: 'guitar', power: 'power', soul: 'epiano', chops: 'piano', pop: 'piano', house: 'piano', afro: 'epiano', dark: 'piano', neon: 'pad' };
+    const ends: Record<Comp, Instrument> = { strum: 'guitar', power: 'power', soul: 'epiano', chops: 'piano', pop: 'piano', house: 'piano', afro: 'epiano', dark: 'piano', neon: 'pad', rnb: 'epiano' };
     const end = ends[groove.comp];
     if (end === 'power') for (const pan of [-0.8, 0.8]) play('keys', end, bar, 0, 16, fold(tonic, 38), 0.8, { pan, take: pan > 0 ? 1 : 0 });
     else voiceChord(0).forEach((m, n) => events.push({ time: bar * barSec + n * 0.018, dur: barSec, stem: 'keys', inst: end, midi: m, vel: 0.55 }));

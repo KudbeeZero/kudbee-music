@@ -10,6 +10,7 @@ export const SOUNDS: Sound[] = [
   { id: 'acoustic', label: 'Acoustic', genre: 'acoustic folk', mood: 'honest, tender', tempo: [82, 98] },
   { id: 'soul', label: 'Soul', genre: 'lo-fi soul', mood: 'warm, tender, aching', tempo: [72, 88] },
   { id: 'rock', label: 'Rock', genre: 'pop-rock', mood: 'defiant, wide open', tempo: [122, 138] },
+  { id: 'rnb', label: 'Hip-hop R&B', genre: 'hip-hop r&b', mood: 'smooth, late-night, confident', tempo: [86, 96] },
   { id: 'trap', label: 'Trap', genre: '808 trap', mood: 'moody, melodic, confident', tempo: [130, 145] },
   { id: 'boom-bap', label: 'Boom-bap', genre: 'boom-bap hip-hop', mood: 'gritty, reflective, head-nod', tempo: [84, 96] },
   { id: 'dance', label: 'Dance', genre: 'house', mood: 'euphoric, late-night', tempo: [120, 126] },
