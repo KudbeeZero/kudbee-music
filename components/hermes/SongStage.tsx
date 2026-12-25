@@ -299,7 +299,7 @@ export default function SongStage({ pkg, variant = 'studio', autoPlay = false, a
               aria-pressed={mix[c.id]}
               onClick={() => toggleStem(c.id)}
             >
-              {c.label}
+              {c.id === 'keys' && (score.groove === 'rock' || score.groove === 'folk') ? '🎸 Guitars' : c.label}
             </button>
           ))}
         </div>

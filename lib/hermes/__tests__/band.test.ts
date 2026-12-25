@@ -1,5 +1,6 @@
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
-import { arrangeSong, clipWindow, clockTime, encodeWav, energyProfile, grooveFor, lineIndexAt, sectionKind, STEMS } from '../band';
+import { arrangeSong, clipWindow, clockTime, encodeWav, energyProfile, grooveFor, lineIndexAt, sectionKind, STEMS, type SongScore } from '../band';
 import { demoSong } from '../exampleSong';
 import { runPipeline } from '../pipeline';
 import { BLANK_BRIEF, SOUNDS, withSound } from '../sounds';
@@ -115,6 +116,58 @@ describe('the band — arrangeSong', () => {
     }
     const novel = arrangeSong({ ...pkg, sections: [{ label: 'Verse', lines: Array(5000).fill('word '.repeat(60)) }] });
     expect(novel.lines).toHaveLength(160);
+  });
+});
+
+describe('the band — how it plays', () => {
+  const played = async (sound: string) => arrangeSong(await generate('driving home after the funeral', sound));
+  const inSection = (s: SongScore, i: number) => s.events.filter((e) => e.time >= s.sections[i].start - 1e-6 && e.time < s.sections[i].end - 1e-6);
+
+  // Songs people already have must keep their key, tempo and tune, however much better the
+  // band gets. Never update these: a change here means every saved and shared song changed.
+  it('never changes the tune of a song that already exists', async () => {
+    const print = (s: SongScore) => createHash('sha256').update(JSON.stringify([
+      s.keyName, s.bpm, s.duration.toFixed(3), s.events.filter((e) => e.inst === 'vox').map((e) => [e.time.toFixed(4), e.midi]),
+    ])).digest('hex').slice(0, 16);
+    const prints: Record<string, string> = { demo: print(arrangeSong(demoSong())) };
+    for (const { id } of SOUNDS) prints[id] = print(await played(id));
+    expect(prints).toEqual({
+      demo: '4864124289ffbd87', pop: 'e882241a038f6475', acoustic: 'a892ae9080c333e3', soul: 'b525a853ed60e4cf', rock: '33495b1fb0d4c3b1',
+      trap: '256d87ff63d3dc7f', 'boom-bap': '78311c3ebcc21509', dance: '5ec38a87ed7db9be', afrobeats: 'b4ba48c876cae1a5',
+      synthwave: '5c2880c3449a9e0f', drill: 'a103cb15484641ab',
+    });
+  });
+
+  it('gives each style its own players, whatever the production notes say', async () => {
+    const has = async (id: string) => new Set((await played(id)).events.map((e) => e.inst));
+    const folk = await has('acoustic'), rock = await has('rock'), trap = await has('trap');
+    expect(folk.has('guitar') && folk.has('ebass') && !folk.has('808')).toBe(true); // its notes ask for a sliding 808
+    expect(rock.has('power') && rock.has('mute')).toBe(true);
+    expect(trap.has('808') && !trap.has('ebass')).toBe(true);
+  });
+
+  it('moves between chords smoothly instead of jumping', async () => {
+    for (const id of ['pop', 'trap', 'boom-bap']) {
+      const s = await played(id);
+      const bar = 240 / s.bpm;
+      const chords = Array.from({ length: Math.floor(s.duration / bar) - 1 }, (_, b) =>
+        s.events.filter((e) => e.inst === 'piano' && e.pan === undefined && Math.abs(e.time - b * bar) < 1e-6).map((e) => e.midi!).sort((x, y) => x - y)).filter((c) => c.length === 3);
+      expect(chords.length).toBeGreaterThan(20);
+      for (let i = 1; i < chords.length; i++) chords[i].forEach((m, n) => expect(Math.abs(m - chords[i - 1][n])).toBeLessThanOrEqual(7));
+    }
+  });
+
+  it('builds: harmony waits for the second hook, and the hook outplays the verse', async () => {
+    for (const { id } of SOUNDS) {
+      const s = await played(id);
+      const hooks = s.sections.flatMap((x, i) => (x.kind === 'hook' ? [i] : []));
+      const verse = s.sections.findIndex((x) => x.kind === 'verse');
+      const count = (i: number, inst: string) => inSection(s, i).filter((e) => e.inst === inst).length;
+      expect([id, count(hooks[0], 'voxHarm')]).toEqual([id, 0]);
+      expect(count(hooks[1], 'voxHarm')).toBeGreaterThan(0);
+      const force = (i: number) => inSection(s, i).reduce((n, e) => n + e.vel, 0) / s.sections[i].bars;
+      expect(force(hooks[0])).toBeGreaterThan(force(verse) * 1.3);
+    }
   });
 });
 
