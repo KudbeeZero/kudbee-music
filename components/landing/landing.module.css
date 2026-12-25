@@ -771,3 +771,7 @@
 }
 .footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
 .footerMeta { color: var(--ink-faint); }
+
+.playWords { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px 24px; margin-top: 20px; }
+.playWords h3 { margin: 0 0 4px; font-size: 13px; color: var(--magenta); }
+.playWords p { margin: 0; font-size: 15px; line-height: 1.55; overflow-wrap: anywhere; }

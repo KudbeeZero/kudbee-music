@@ -2,7 +2,7 @@
 
 > **Generated from [`brain/roadmap.json`](brain/roadmap.json) — do not hand-edit.** Status lives ONLY in the spine; edit it there, then regenerate with `GEN_DOCS=1 npx vitest run status`. `statusBoard.test.ts` fails CI if this file drifts.
 
-**Scoreboard:** ✅ 103 shipped · 🔨 3 in build · 💤 11 queued — 117 tracked items
+**Scoreboard:** ✅ 104 shipped · 🔨 3 in build · 💤 11 queued — 118 tracked items
 (legend: ✅ shipped · 🔌 scaffold shipped, founder-gated · 🔨 in build · ⏭️ next · 💤 queued · 💭 idea · 🚧 blocked on founder)
 
 ## Tracks
@@ -50,7 +50,7 @@
 | ✅ | **Agent Network codenames — Council companion identities** | `lib/hermes/agents.ts + components/hermes/Council.tsx` | #185 |
 | ✅ | **AgentAvatar — $0 SVG glyphs for the Agent Network codenames** | `components/hermes/AgentAvatar.tsx` | #186 |
 
-### Phase 3 — Make it yours (the living world) — `▰▰▰▰▰▰▰▰▰▱` 9/10
+### Phase 3 — Make it yours (the living world) — `▰▰▰▰▰▰▰▰▰▱` 10/11
 
 | | Item | Where it lives | PR |
 |---|------|----------------|----|
@@ -63,7 +63,8 @@
 | ✅ | **🎧 The Band + the Stage — press play and hear the song** | `lib/hermes/band.ts + lib/hermes/bandPlayer.ts + components/hermes/SongStage.tsx` | — |
 | ✅ | **💌 Send it — listening page, faithful links, hook video** | `lib/hermes/sharedSong.ts + lib/hermes/clipVideo.ts + components/hermes/SharedSong.tsx + components/hermes/ClipMaker.tsx` | — |
 | ✅ | **🔗 Link previews — a shared song shows its title, hook and picture in chat apps** | `functions/hermes.ts + functions/_lib/preview.ts + scripts/make-og-cards.mjs` | #255 |
-| ✅ | **✍️ The songbook — lyrics that make sense** | `brain/songbook.json + lib/hermes/briefReader.ts + lib/hermes/songbook.ts + lib/hermes/providers/songbookLyricsProvider.ts` | — |
+| ✅ | **✍️ The songbook — lyrics that make sense** | `brain/songbook.json + lib/hermes/briefReader.ts + lib/hermes/songbook.ts + lib/hermes/providers/songbookLyricsProvider.ts` | #256 |
+| ✅ | **🎲 Swap a line — the words up front, and yours to change** | `lib/hermes/swapLines.ts + components/hermes/SongWords.tsx + lib/staleBuild.ts` | — |
 
 ### Phase 4 — Durability — `▰▰▰▰▰▱▱▱▱▱` 1/2
 

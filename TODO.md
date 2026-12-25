@@ -559,6 +559,17 @@ Board** governance / Solana / token / NFT layer integrates with this engine via 
 later (kept out of this repo's core so it stays free + local).
 
 ## ✅ Shipped (newest first)
+- [x] **🎲 Swap a line — the words up front, and yours to change (roadmap 3.11)** — a finished song
+      used to bury its lyrics halfway down a 15-screen phone page. They now sit right under the
+      player (`SongWords.tsx`). Tap a line and the pair it rhymes with lights up, with three other
+      couplets that fit the same spot, the story, the rhyme scheme and the avoid-list
+      (`swapLines.ts`), plus show others, write my own, undo, and hear it from here. A chorus
+      changes everywhere it's sung; tapping the hook offers the other hooks or your own.
+      **Fixed on the way:** the editor's ✨ button called a server on the visitor's own machine and
+      failed for everyone without one, and now uses the songbook; the release checklist told untitled songs
+      to "add a title" the hook had already given them; every long song was nagged for repeating
+      its hook; and a page that loaded while the site was updating stayed broken, and now reloads
+      itself once (`lib/staleBuild.ts`). The landing page shows a taste of the lyrics too. _(this PR)_
 - [x] **✍️ The songbook — lyrics that make sense (roadmap 3.10)** — the free writer used to drop
       loose nouns into a dozen fixed sentences ("Nothing in my hands but daughter and the
       dream"). It now reads the brief (`briefReader.ts`), makes the visitor's own words the hook
@@ -570,7 +581,7 @@ later (kept out of this repo's core so it stays free + local).
       `writerVersions.test.ts`. Also: rhyme detection goes by sound ("door / more"), picking a
       different hook now changes what's sung, untitled songs are named after their hook so the
       title is optional, and the flagship + five demo songs were re-minted. How to add lines:
-      `docs/songbook.md`. _(this PR)_
+      `docs/songbook.md`. _(#256)_
 - [x] **🔗 Link previews — a shared song looks like a song in the chat (roadmap 3.9)** — title,
       hook and a "Press play" picture (one per occasion for gifts), added to `/hermes?s=` by
       `functions/hermes.ts`. **Off until the founder sets `OG_UNFURL=1`** (steps in

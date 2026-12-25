@@ -272,6 +272,7 @@ flow, and the non-negotiables — plus the code-generated [brain-wiring diagram]
 - [x] Two-hemisphere **brain** + `--brain` dominance dial + `hermes-qa` eval gate (CI-gated)
 - [x] 4 **scene packs** · project-targeted builds · 9:16/1:1/4:5 · `−14 LUFS` mastering
 - [x] **Songs that make sense** — the free writer reads what you typed, sings your own words as the hook, and tells the story in hand-written rhymes
+- [x] **Swap a line** — the lyrics sit under the player; tap any line for others that fit, or write your own
 - [x] **Link previews** — a song pasted into a chat shows its title, hook and a picture *(built; off until switched on)*
 - [x] **Send it** — a share link opens a listening page with your edits intact, and one tap records the hook as a vertical karaoke video
 - [x] **Hear it** — press play and a synthesized band performs your song with karaoke lyrics, mutes and WAV download ($0, in-browser)
@@ -324,7 +325,7 @@ flow, and the non-negotiables — plus the code-generated [brain-wiring diagram]
 **Next** — generated from the spine [`brain/roadmap.json`](brain/roadmap.json); the human backlog is [`TODO.md`](TODO.md), the full board is [`STATUS.md`](STATUS.md).
 
 <!-- STATUS:BEGIN generated: edit brain/roadmap.json, then GEN_DOCS=1 npx vitest run status -->
-**📊 Status board:** ✅ 103 shipped · 🔨 3 in build · 💤 11 queued (117 tracked) — full tables in [`STATUS.md`](STATUS.md), source of truth [`brain/roadmap.json`](brain/roadmap.json).
+**📊 Status board:** ✅ 104 shipped · 🔨 3 in build · 💤 11 queued (118 tracked) — full tables in [`STATUS.md`](STATUS.md), source of truth [`brain/roadmap.json`](brain/roadmap.json).
 
 | | Up next | id |
 |---|---------|----|

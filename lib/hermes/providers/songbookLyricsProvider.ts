@@ -22,7 +22,7 @@ const seedOf = (i: SongInputs, salt: string, seed: number) =>
 const upper = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const flat = (s: string) => ` ${s.toLowerCase().replace(/[^\p{L}\p{N}']+/gu, ' ').trim()} `;
 
-function hasBanned(text: string, banned: Set<string>): boolean {
+export function hasBanned(text: string, banned: Set<string>): boolean {
   const t = flat(text);
   for (const b of banned) {
     const w = flat(b).trim();

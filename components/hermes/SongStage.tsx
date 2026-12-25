@@ -21,7 +21,7 @@ const STEM_CHIPS: { id: Stem; label: string }[] = [
   { id: 'voice', label: '🎤 Guide vocal' },
 ];
 
-export default function SongStage({ pkg, variant = 'studio', autoPlay = false, animate = true, dock = false }: {
+export default function SongStage({ pkg, variant = 'studio', autoPlay = false, animate = true, dock = false, from }: {
   pkg: SongPackage;
   variant?: 'studio' | 'listener' | 'compact';
   /** Start as soon as it mounts — only pass this from a click that promised sound. */
@@ -30,6 +30,8 @@ export default function SongStage({ pkg, variant = 'studio', autoPlay = false, a
   animate?: boolean;
   /** True when the phone bottom nav is showing, so the mini-player sits above it. */
   dock?: boolean;
+  /** Play from this lyric line. Bump `n` to ask again. */
+  from?: { section: number; line: number; n: number } | null;
 }) {
   const compact = variant === 'compact';
   // Keyed on what the band reads, so picking a hook or saving to the vault (new object,
@@ -149,6 +151,16 @@ export default function SongStage({ pkg, variant = 'studio', autoPlay = false, a
     autoPlayed.current = true;
     void toggle();
   }, [autoPlay, toggle]);
+
+  const asked = useRef(from?.n);
+  useEffect(() => {
+    if (!from || asked.current === from.n) return;
+    asked.current = from.n;
+    const at = score.lines.filter((l) => l.section === from.section)[from.line];
+    playerRef.current?.seek(at?.start ?? score.sections[from.section]?.start ?? 0);
+    paint();
+    if (!playerRef.current?.playing) void toggle();
+  }, [from, score, paint, toggle]);
 
   function seek(t: number) {
     playerRef.current?.seek(t);

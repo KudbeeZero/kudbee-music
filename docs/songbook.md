@@ -22,6 +22,18 @@ a network call. This page is for anyone changing the lyrics it can write.
 In the studio the writer is also told which lines are already in the artist's vault, and reaches
 for others first.
 
+## Swapping a line afterwards
+
+Tapping a lyric in the studio (`components/hermes/SongWords.tsx`) asks `lib/hermes/swapLines.ts` for
+other couplets that fit. `swapSpot` finds what changes together: a line and the one it rhymes with
+(wherever the scheme put it), a chorus pair in every chorus, or an intro. `swapOptions` looks in the
+same story first, then the general-purpose set, and keeps the section's rhyme scheme, so a verse all
+on one rhyme can run out of options. It never offers a line the song already sings, or one with an
+avoid-word, and leaves lines from other songs in the vault until last.
+
+A swapped song is shared as edited lyrics, so which options come up isn't frozen and can change
+freely. A swap doesn't train the artist's taste either: neither wording was theirs. "Write my own" does.
+
 ## The rule: shipped lines are frozen
 
 A share link stores the brief and a seed, not the words, so opening one runs the writer again.

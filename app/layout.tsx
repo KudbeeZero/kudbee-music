@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
+import { RELOAD_ONCE } from '@/lib/staleBuild';
 import './globals.css';
 
 // Self-hosted (offline, $0 — no Google Fonts fetch at build/runtime). Space Grotesk
@@ -50,6 +51,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
+      <head><script dangerouslySetInnerHTML={{ __html: RELOAD_ONCE }} /></head>
       <body>{children}</body>
     </html>
   );

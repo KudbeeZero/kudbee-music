@@ -9,7 +9,8 @@
 **Current state:**
 - Lives in `components/hermes/ScribeEditor.tsx`
 - Calls `suggestLineRewrites()` from `lib/hermes/providers/claudeLyricsProvider.ts`
-- Requires a visitor's own Claude API key (BYOK via the Engine Rack)
+- Requires a visitor's own Claude API key (BYOK via the Engine Rack). Without one, ✨ offers fitting lines from the songbook (`lib/hermes/swapLines.ts`)
+- Calls a SCRIBE server only when `NEXT_PUBLIC_SCRIBE_REWRITE_ENDPOINT` is set at build time
 - Generates alternatives on-demand, not deterministically
 
 **Lightning goal:**

@@ -137,7 +137,7 @@ export async function runPipeline(rawInputs: SongInputs, opts: RunOptions = {}):
     `${inputs.theme.trim() || 'an untitled idea'} — delivered ${inputs.mood || 'with feeling'}, ` +
     `voiced as ${inputs.voice || 'the artist'}.`;
   const brief =
-    `Make a ${inputs.structure.replace('-', ' ')} ${inputs.genre} song titled "${inputs.title || 'Untitled'}". ` +
+    `Make a ${inputs.structure.replace('-', ' ')} ${inputs.genre} song${inputs.title ? ` titled "${inputs.title}"` : ''}. ` +
     `Center it on: ${ks.join(', ') || 'the core feeling'}. Keep it grounded and specific — not corny. ` +
     `Tempo ${inputs.tempoMin}-${inputs.tempoMax} BPM. References (feel, never copied): ${inputs.references || 'none given'}.`;
   emit({
@@ -276,7 +276,8 @@ export async function runPipeline(rawInputs: SongInputs, opts: RunOptions = {}):
 
   // 10) Rights & Release Guard
   announce('rights-release-guard');
-  const release = buildRelease(inputs, uniqueness);
+  const title = inputs.title || (writer > 1 && chosenHook && titleFromHook(chosenHook.text)) || 'Untitled';
+  const release = buildRelease(inputs, title, uniqueness);
   const guardWarnings = release.filter((r) => !r.ok).map((r) => r.label);
   emit({
     id: 'rights-release-guard', name: 'Rights & Release Guard',
@@ -291,7 +292,7 @@ export async function runPipeline(rawInputs: SongInputs, opts: RunOptions = {}):
 
   const pkg: SongPackage = {
     id: opts.id ?? genId(),
-    title: inputs.title || (writer > 1 && chosenHook && titleFromHook(chosenHook.text)) || 'Untitled',
+    title,
     createdAt: opts.now ?? new Date().toISOString(),
     version: 1,
     inputs,
@@ -335,9 +336,9 @@ export function buildClips(sections: SongSection[], hook: HookOption | null): Vi
   return clips;
 }
 
-function buildRelease(inputs: SongInputs, uniqueness: { flags: { kind: string }[]; bannedWordsHit: string[] }): ReleaseChecklistItem[] {
+function buildRelease(inputs: SongInputs, title: string, uniqueness: { flags: { kind: string }[]; bannedWordsHit: string[] }): ReleaseChecklistItem[] {
   return [
-    { label: 'Title set', ok: !!inputs.title.trim(), note: inputs.title ? undefined : 'add a title' },
+    { label: 'Title set', ok: !!title, note: title ? undefined : 'add a title' },
     { label: 'Genre + audience defined', ok: !!inputs.genre.trim() && !!inputs.audience.trim() },
     { label: 'No high-similarity matches', ok: !uniqueness.flags.some((f) => f.kind === 'too-similar'), note: 'rephrase flagged lines' },
     { label: 'Original — no copyrighted references', ok: !/sample|interpolat|cover of|lyrics from/i.test(inputs.references), note: 'describe inspiration, don\'t reuse material' },

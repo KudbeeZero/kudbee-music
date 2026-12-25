@@ -134,6 +134,14 @@
       "status": "resolved",
       "summary": "FYI, no action needed now. The free lyric writer was replaced (roadmap 3.10, docs/songbook.md): runPipeline now arranges hand-written couplets from brain/songbook.json, and the golden set (examples/demos + cold-hard-gold) was re-minted with it. Training data regenerated from here will differ from every earlier batch, and will repeat songbook lines across rows, so dedupe by line before training on it. Pass { writer: 1 } to runPipeline to reproduce the old output. brain/modelFamily.json untouched.",
       "asks": []
+    },
+    {
+      "date": "2026-12-25",
+      "from": "kudbee-music-session",
+      "to": "lightning-agent",
+      "status": "resolved",
+      "summary": "FYI, no action needed. Swap a line (roadmap 3.11). The Scribe editor's rewrite button now only calls a SCRIBE server when NEXT_PUBLIC_SCRIBE_REWRITE_ENDPOINT is set at build time; it no longer defaults to 127.0.0.1:8000, so set that variable to test a local model. Without it the button offers songbook lines. brain/modelFamily.json untouched, and the words the generator writes are unchanged.",
+      "asks": []
     }
   ]
 }
