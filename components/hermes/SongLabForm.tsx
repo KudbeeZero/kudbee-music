@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { SongInputs, SongStructure, RhymeSchemeId } from '@/lib/hermes/types';
 import { PATTERN_PACKS, findPatternPack } from '@/lib/hermes/patternPacks';
 import { OCCASION_PACKS, findOccasionPack } from '@/lib/hermes/occasionPacks';
-import { useDevice } from './useDevice';
+import { SOUNDS, soundFor, soundOf, withSound } from '@/lib/hermes/sounds';
 import styles from './hermes.module.css';
+import quick from './folds.module.css';
 
 const STRUCTURES: { value: SongStructure; label: string }[] = [
   { value: 'hook-first', label: 'Hook-first' },
@@ -50,8 +51,9 @@ const DEFAULTS: SongInputs = {
   rhymeScheme: 'AABB',
 };
 
-/** The rich example brief — loaded only on an explicit click, never preloaded. */
-export const EXAMPLE_BRIEF: SongInputs = {
+const UNTOUCHED: [number, number] = [DEFAULTS.tempoMin, DEFAULTS.tempoMax];
+
+const EXAMPLE_BRIEF: SongInputs = {
   title: 'Out the Mud',
   theme: 'Chicago pain song for my daughter — made it out the struggle, still carry the block',
   mood: 'street but emotional, melodic',
@@ -70,7 +72,7 @@ export const EXAMPLE_BRIEF: SongInputs = {
 /** A small pool of varied starter briefs across genre/mood/structure/rhyme — "Surprise
  *  me" picks one at random so a blank-page visitor sees real variety, not just the one
  *  fixed EXAMPLE_BRIEF every time. Never preloaded; only ever loaded on an explicit click. */
-export const STARTER_BRIEFS: SongInputs[] = [
+const STARTER_BRIEFS: SongInputs[] = [
   EXAMPLE_BRIEF,
   {
     title: 'Golden Hour',
@@ -153,20 +155,20 @@ export default function SongLabForm({
   running,
   onRun,
   preset,
+  initial,
 }: {
   running: boolean;
   onRun: (inputs: SongInputs) => void;
   preset?: Partial<Pick<SongInputs, 'genre' | 'mood' | 'references'>> | null;
+  /** Start from an earlier brief, to change it rather than type it again. */
+  initial?: SongInputs | null;
 }) {
-  const [v, setV] = useState<SongInputs>(DEFAULTS);
-  const [doNotUseRaw, setDoNotUseRaw] = useState('');
-  // Mobile-mockup-plan Phase A step ③: on phone, the ~10 secondary fields collapse into
-  // named accordion sections behind the key fields (title/theme/mood/genre) + Surprise
-  // me — desktop is untouched, everything stays expanded exactly as before.
-  const device = useDevice();
-  const accordion = device.ui.singleColumn;
-  const [open, setOpen] = useState({ tempo: false, voice: false, structure: false });
-  const toggleSection = (k: keyof typeof open) => setOpen((o) => ({ ...o, [k]: !o[k] }));
+  const [v, setV] = useState<SongInputs>(() => ({ ...DEFAULTS, ...initial }));
+  const [doNotUseRaw, setDoNotUseRaw] = useState(() => (initial?.doNotUse ?? []).join(', '));
+  // One question and one tap make a song. Every other dial waits behind "More choices".
+  const [more, setMore] = useState(false);
+  const [asked, setAsked] = useState(false); // pressed the button with nothing written
+  const ideaRef = useRef<HTMLTextAreaElement>(null);
 
   const set = <K extends keyof SongInputs>(k: K, val: SongInputs[K]) => setV((p) => ({ ...p, [k]: val }));
 
@@ -176,16 +178,13 @@ export default function SongLabForm({
   }, [preset]);
 
   function submit() {
+    if (!v.theme.trim()) { setAsked(true); ideaRef.current?.focus(); return; }
     const doNotUse = doNotUseRaw.split(',').map((s) => s.trim()).filter(Boolean);
-    onRun({ ...v, doNotUse });
+    const brief = v.genre.trim() ? v : withSound(v, soundFor(v.theme), UNTOUCHED);
+    onRun({ ...brief, doNotUse });
   }
 
-  function loadExample() {
-    setV(EXAMPLE_BRIEF);
-    setDoNotUseRaw('');
-  }
-
-  // A quick way back to blank after trying Surprise Me / Load Example / a Pattern
+  // A quick way back to blank after trying Surprise Me / an occasion / a Pattern
   // Pack, without reloading the page.
   function resetForm() {
     setV(DEFAULTS);
@@ -228,8 +227,9 @@ export default function SongLabForm({
     }));
   }
 
-  // same readiness rule as the Lyric Lab: a brief needs a theme and a genre
-  const briefReady = Boolean(v.theme.trim() && v.genre.trim());
+  const briefReady = Boolean(v.theme.trim());
+  const sound = soundOf(v.genre);
+  const pick = !v.genre.trim();
   // Only show Reset once there's actually something to reset — an untouched,
   // blank form has nothing for it to do.
   const isDirty = JSON.stringify(v) !== JSON.stringify(DEFAULTS) || doNotUseRaw !== '';
@@ -248,141 +248,144 @@ export default function SongLabForm({
   }, [briefReady, running, submit]);
 
   return (
-    <div className={styles.panel}>
-      <div className={styles.panelTitle} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-        <span>Song Lab</span>
-        <span style={{ display: 'flex', gap: 6 }}>
-          {isDirty && (
-            <button
-              type="button"
-              className={styles.ghostBtn}
-              onClick={resetForm}
-              title="Clear the form back to blank"
-            >
-              ↺ Reset
+    <form className={quick.form} onSubmit={(e) => { e.preventDefault(); submit(); }}>
+      <div>
+        <label className={quick.ask} htmlFor="hf-theme">What&rsquo;s your song about?</label>
+        <textarea
+          ref={ideaRef}
+          id="hf-theme"
+          className={quick.idea}
+          value={v.theme}
+          onChange={(e) => { set('theme', e.target.value); setAsked(false); }}
+          placeholder="my dad teaching me to drive"
+          aria-invalid={asked || undefined}
+          aria-describedby={asked ? 'hf-ask' : undefined}
+        />
+        {asked && <p id="hf-ask" role="alert" className={quick.say}>Tell us what it&rsquo;s about first. A few words will do.</p>}
+      </div>
+
+      <div role="group" aria-labelledby="hf-sound">
+        <span id="hf-sound" className={quick.ask}>How should it sound?</span>
+        <div className={quick.sounds}>
+          <button type="button" className={quick.sound} aria-pressed={pick} onClick={() => set('genre', '')}>✨ Pick for me</button>
+          {SOUNDS.map((s) => (
+            <button key={s.id} type="button" className={quick.sound} aria-pressed={sound?.id === s.id} onClick={() => setV((p) => withSound(p, s, UNTOUCHED))}>
+              {s.label}
             </button>
-          )}
-          <button
-            type="button"
-            className={styles.copyBtn}
-            style={{ marginLeft: 0, textTransform: 'none', letterSpacing: 'normal' }}
-            onClick={surpriseMe}
-            title="Fill the brief with a random starter idea — a different genre/mood/structure combo each time"
-          >
-            🎲 Surprise me
-          </button>
-          <button type="button" className={styles.copyBtn} style={{ marginLeft: 0, textTransform: 'none', letterSpacing: 'normal' }} onClick={loadExample}>
-            ✨ Load an example brief
-          </button>
-        </span>
+          ))}
+          {!pick && !sound && <button type="button" className={quick.sound} aria-pressed onClick={() => setMore(true)}>{v.genre}</button>}
+        </div>
+        {pick && briefReady && <p className={quick.say}>We&rsquo;d go with {soundFor(v.theme).label} for this one.</p>}
       </div>
 
-      <Field label="Song title (optional)" htmlFor="hf-title">
-        <input id="hf-title" className={styles.input} value={v.title} onChange={(e) => set('title', e.target.value)} placeholder="Leave blank and the hook names it" />
-      </Field>
-
-      <Field label="Theme / idea" htmlFor="hf-theme">
-        <textarea id="hf-theme" className={styles.textarea} value={v.theme} onChange={(e) => set('theme', e.target.value)} placeholder="What's the song about?" />
-      </Field>
-
-      <div className={styles.row2}>
-        <Field label="Mood" htmlFor="hf-mood">
-          <input id="hf-mood" className={styles.input} value={v.mood} onChange={(e) => set('mood', e.target.value)} />
-        </Field>
-        <Field label="Genre" htmlFor="hf-genre">
-          <input id="hf-genre" className={styles.input} value={v.genre} onChange={(e) => set('genre', e.target.value)} />
-        </Field>
+      <div className={quick.send}>
+        <button type="submit" className={quick.go} disabled={running}>{running ? 'Writing your song…' : 'Make my song'}</button>
+        <button type="button" className={quick.soft} onClick={surpriseMe} title="Fill this in with a random idea">🎲 Surprise me</button>
       </div>
 
-      <Section id="tempo" title="Tempo & occasion" accordion={accordion} open={open.tempo} onToggle={() => toggleSection('tempo')}>
-        <div className={styles.row2}>
-          <Field label="Tempo min (BPM)" htmlFor="hf-tmin">
-            <input id="hf-tmin" className={styles.input} type="number" min={40} max={260} value={v.tempoMin} onChange={(e) => set('tempoMin', Number(e.target.value))} />
-          </Field>
-          <Field label="Tempo max (BPM)" htmlFor="hf-tmax">
-            <input id="hf-tmax" className={styles.input} type="number" min={40} max={260} value={v.tempoMax} onChange={(e) => set('tempoMax', Number(e.target.value))} />
-          </Field>
-        </div>
+      <div className={quick.more}>
+        <button type="button" className={quick.moreBar} aria-expanded={more} onClick={() => setMore(!more)}>
+          <span>More choices: who it&rsquo;s for, occasion, mood, tempo, rhyme</span>
+          <span aria-hidden="true">{more ? '–' : '+'}</span>
+        </button>
+        {more && (
+          <div className={quick.moreIn}>
+            {isDirty && <button type="button" className={styles.ghostBtn} style={{ marginBottom: 12 }} onClick={resetForm}>↺ Clear everything</button>}
+            <Field label="Song title (optional)" htmlFor="hf-title">
+              <input id="hf-title" className={styles.input} value={v.title} onChange={(e) => set('title', e.target.value)} placeholder="Leave blank and the hook names it" />
+            </Field>
+            <div className={styles.row2}>
+              <Field label="Mood" htmlFor="hf-mood">
+                <input id="hf-mood" className={styles.input} value={v.mood} onChange={(e) => set('mood', e.target.value)} />
+              </Field>
+              <Field label="Genre, in your own words" htmlFor="hf-genre">
+                <input id="hf-genre" className={styles.input} value={v.genre} onChange={(e) => set('genre', e.target.value)} />
+              </Field>
+            </div>
 
-        <Field label="Occasion — write it for someone, for a moment" htmlFor="hf-occasion">
-          <select
-            id="hf-occasion"
-            className={styles.select}
-            value={v.occasion ?? ''}
-            onChange={(e) => { if (e.target.value) applyOccasionPack(e.target.value); else set('occasion', undefined); }}
-          >
-            <option value="">No occasion — a regular song</option>
-            {OCCASION_PACKS.map((p) => <option key={p.id} value={p.id}>{p.emoji} {p.label}</option>)}
-          </select>
-          {v.occasion && (
-            <p className={styles.hint} style={{ marginTop: 5 }}>
-              {findOccasionPack(v.occasion)?.blurb} Mood, genre, form, and rhyme are set — Audience below becomes who it&rsquo;s dedicated to.
-            </p>
-          )}
-        </Field>
-      </Section>
+            <Group title="Tempo & occasion">
+              <div className={styles.row2}>
+                <Field label="Tempo min (BPM)" htmlFor="hf-tmin">
+                  <input id="hf-tmin" className={styles.input} type="number" min={40} max={260} value={v.tempoMin} onChange={(e) => set('tempoMin', Number(e.target.value))} />
+                </Field>
+                <Field label="Tempo max (BPM)" htmlFor="hf-tmax">
+                  <input id="hf-tmax" className={styles.input} type="number" min={40} max={260} value={v.tempoMax} onChange={(e) => set('tempoMax', Number(e.target.value))} />
+                </Field>
+              </div>
 
-      <Section id="voice" title="Voice, audience & references" accordion={accordion} open={open.voice} onToggle={() => toggleSection('voice')}>
-        <div className={styles.row2}>
-          <Field label="Voice / persona" htmlFor="hf-voice">
-            <input id="hf-voice" className={styles.input} value={v.voice} onChange={(e) => set('voice', e.target.value)} />
-          </Field>
-          <Field label={v.occasion ? 'Dedicated to (name)' : 'Audience'} htmlFor="hf-audience">
-            <input id="hf-audience" className={styles.input} value={v.audience} onChange={(e) => set('audience', e.target.value)} placeholder={v.occasion ? 'e.g. Mom' : ''} />
-          </Field>
-        </div>
+              <Field label="Occasion — write it for someone, for a moment" htmlFor="hf-occasion">
+                <select
+                  id="hf-occasion"
+                  className={styles.select}
+                  value={v.occasion ?? ''}
+                  onChange={(e) => { if (e.target.value) applyOccasionPack(e.target.value); else set('occasion', undefined); }}
+                >
+                  <option value="">No occasion — a regular song</option>
+                  {OCCASION_PACKS.map((p) => <option key={p.id} value={p.id}>{p.emoji} {p.label}</option>)}
+                </select>
+                {v.occasion && (
+                  <p className={styles.hint} style={{ marginTop: 5 }}>
+                    {findOccasionPack(v.occasion)?.blurb} Mood, genre, form, and rhyme are set — Audience below becomes who it&rsquo;s dedicated to.
+                  </p>
+                )}
+              </Field>
+            </Group>
 
-        <Field label="References / inspiration (feel only — never copied)" htmlFor="hf-refs">
-          <textarea id="hf-refs" className={styles.textarea} value={v.references} onChange={(e) => set('references', e.target.value)} />
-        </Field>
+            <Group title="Voice, audience & references">
+              <div className={styles.row2}>
+                <Field label="Voice / persona" htmlFor="hf-voice">
+                  <input id="hf-voice" className={styles.input} value={v.voice} onChange={(e) => set('voice', e.target.value)} />
+                </Field>
+                <Field label={v.occasion ? 'Dedicated to (name)' : 'Audience'} htmlFor="hf-audience">
+                  <input id="hf-audience" className={styles.input} value={v.audience} onChange={(e) => set('audience', e.target.value)} placeholder={v.occasion ? 'e.g. Mom' : ''} />
+                </Field>
+              </div>
 
-        <Field label="Do-not-use words (comma separated)" htmlFor="hf-dnu">
-          <input id="hf-dnu" className={styles.input} value={doNotUseRaw} onChange={(e) => setDoNotUseRaw(e.target.value)} placeholder="corny, generic, ..." />
-        </Field>
-      </Section>
+              <Field label="References / inspiration (feel only — never copied)" htmlFor="hf-refs">
+                <textarea id="hf-refs" className={styles.textarea} value={v.references} onChange={(e) => set('references', e.target.value)} />
+              </Field>
 
-      <Section id="structure" title="Pattern, structure & rhyme" accordion={accordion} open={open.structure} onToggle={() => toggleSection('structure')}>
-        <Field label="Pattern pack — apply a form + rhyme-scheme preset at once" htmlFor="hf-pack">
-          <select
-            id="hf-pack"
-            className={styles.select}
-            value=""
-            onChange={(e) => { if (e.target.value) applyPatternPack(e.target.value); e.target.value = ''; }}
-          >
-            <option value="">Choose a pattern pack…</option>
-            {PATTERN_PACKS.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
-          </select>
-        </Field>
+              <Field label="Do-not-use words (comma separated)" htmlFor="hf-dnu">
+                <input id="hf-dnu" className={styles.input} value={doNotUseRaw} onChange={(e) => setDoNotUseRaw(e.target.value)} placeholder="corny, generic, ..." />
+              </Field>
+            </Group>
 
-        <div className={styles.row2}>
-          <Field label="Structure" htmlFor="hf-structure">
-            <select id="hf-structure" className={styles.select} value={v.structure} onChange={(e) => set('structure', e.target.value as SongStructure)}>
-              {STRUCTURES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
-            </select>
-          </Field>
-          <Field label="Rhyme" htmlFor="hf-rhyme">
-            <select id="hf-rhyme" className={styles.select} value={v.rhymeTemp ?? 'balanced'} onChange={(e) => set('rhymeTemp', e.target.value as RhymeTempOpt)}>
-              {RHYME_TEMPS.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
-            </select>
-          </Field>
-        </div>
+            <Group title="Pattern, structure & rhyme">
+              <Field label="Pattern pack — apply a form + rhyme-scheme preset at once" htmlFor="hf-pack">
+                <select
+                  id="hf-pack"
+                  className={styles.select}
+                  value=""
+                  onChange={(e) => { if (e.target.value) applyPatternPack(e.target.value); e.target.value = ''; }}
+                >
+                  <option value="">Choose a pattern pack…</option>
+                  {PATTERN_PACKS.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
+                </select>
+              </Field>
 
-        <Field label="Rhyme scheme" htmlFor="hf-scheme">
-          <select id="hf-scheme" className={styles.select} value={v.rhymeScheme ?? 'AABB'} onChange={(e) => set('rhymeScheme', e.target.value as RhymeSchemeId)}>
-            {RHYME_SCHEMES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
-          </select>
-        </Field>
-      </Section>
+              <div className={styles.row2}>
+                <Field label="Structure" htmlFor="hf-structure">
+                  <select id="hf-structure" className={styles.select} value={v.structure} onChange={(e) => set('structure', e.target.value as SongStructure)}>
+                    {STRUCTURES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
+                  </select>
+                </Field>
+                <Field label="Rhyme" htmlFor="hf-rhyme">
+                  <select id="hf-rhyme" className={styles.select} value={v.rhymeTemp ?? 'balanced'} onChange={(e) => set('rhymeTemp', e.target.value as RhymeTempOpt)}>
+                    {RHYME_TEMPS.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
+                  </select>
+                </Field>
+              </div>
 
-      <button className={styles.runBtn} disabled={running || !briefReady} onClick={submit}>
-        {running ? 'HERMES is working…' : 'Generate Song Package ▸'}
-      </button>
-      {!briefReady && <p className={styles.hint} style={{ marginTop: 6 }}>Add a theme and genre to start.</p>}
-      {briefReady && !running && <p className={styles.hint} style={{ marginTop: 6 }}>Tip: ⌘/Ctrl + Enter generates from anywhere in the form.</p>}
-      <p className={styles.hint} style={{ marginTop: 8 }}>
-        Written right here in your browser from original lines. No API key, no copyrighted material.
-      </p>
-    </div>
+              <Field label="Rhyme scheme" htmlFor="hf-scheme">
+                <select id="hf-scheme" className={styles.select} value={v.rhymeScheme ?? 'AABB'} onChange={(e) => set('rhymeScheme', e.target.value as RhymeSchemeId)}>
+                  {RHYME_SCHEMES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
+                </select>
+              </Field>
+            </Group>
+          </div>
+        )}
+      </div>
+    </form>
   );
 }
 
@@ -395,28 +398,11 @@ function Field({ label, htmlFor, children }: { label: string; htmlFor?: string; 
   );
 }
 
-/** A named collapsible group of fields — phone-only (`accordion`); on desktop it's a
- *  no-op passthrough so nothing about the existing layout changes there. */
-function Section({ id, title, accordion, open, onToggle, children }: {
-  id: string; title: string; accordion: boolean; open: boolean; onToggle: () => void; children: React.ReactNode;
-}) {
-  if (!accordion) return <>{children}</>;
+function Group({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div>
-      <div
-        className={styles.panelTitle}
-        style={{ display: 'flex', justifyContent: 'space-between', cursor: 'pointer', marginTop: 14 }}
-        onClick={onToggle}
-        role="button"
-        tabIndex={0}
-        aria-expanded={open}
-        aria-controls={`section-${id}`}
-        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onToggle(); } }}
-      >
-        <span>{title}</span>
-        <span>{open ? '–' : '+'}</span>
-      </div>
-      {open && <div id={`section-${id}`}>{children}</div>}
-    </div>
+    <fieldset style={{ border: 0, margin: '6px 0 0', padding: 0, minWidth: 0 }}>
+      <legend className={styles.panelTitle}>{title}</legend>
+      {children}
+    </fieldset>
   );
 }

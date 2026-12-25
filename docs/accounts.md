@@ -2,16 +2,20 @@
 
 The Hit Factory is a fully static, $0, client-only app — no server, no API routes.
 The identity layer keeps that promise: **accounts are local-first**. A profile is a
-small record in this browser's localStorage (`hermes.profile.v1`), created the
-moment you tap **Continue as guest** on the welcome gate. Nothing is sent anywhere.
+small record in this browser's localStorage (`hermes.profile.v1`), created on your
+first visit. Nothing is sent anywhere.
 
 ## What it does
 
-- **Welcome gate** (`components/auth/WelcomeGate.tsx`) — shown when no profile
-  exists. New visitors start with a blank Song Lab (no preloaded words); an
-  explicit "✨ Load an example brief" button fills the form on request.
+- **No gate on a first visit** — a new visitor is signed in as a guest and lands on
+  the song form. They can add an artist name later from the account menu.
+- **Welcome gate** (`components/auth/WelcomeGate.tsx`) — shown after signing out. It
+  lists everyone with songs saved in this browser (`lib/hermes/accounts.ts`), found by
+  the profiles remembered in `hermes.profiles.v1` and by the vaults themselves, so songs
+  left behind before profiles were remembered come back too. One tap returns to them.
+  Anyone using this browser can do that: these are local profiles, not passwords.
 - **Local-first profiles** (`lib/hermes/identity.ts`) — guest (optional name),
-  dev, or (future) oauth. Sign-out forgets the profile but **never touches the
+  dev, or (future) oauth. Sign-out steps out of the profile but **never touches the
   vault** — songs, albums, taste, and avoid-words stay on the device.
 - **Honesty rule** — OAuth buttons render only when a provider is actually
   configured at build time. Until then the gate says plainly: "Google & GitHub
@@ -144,7 +148,6 @@ the whole existing storage suite passes unchanged, which is the proof that no ex
 moved. The `hermes.scribeTourSeen.v1` UI hint stays browser-global (not per-account).
 
 This delivers the local half of the `/goal`'s "their account… information saved… their own
-memory layer." The remaining refinements are a **multi-account switcher** (re-select a saved
-local account after sign-out — today a returning guest gets a fresh identity) and **optional
-cloud sync** (the Supabase `brains` table above), which layers on top of this per-account
+memory layer." The **multi-account switcher** (roadmap 3.12) re-selects a saved local account from the gate
+or the account menu. The remaining refinement is **optional cloud sync** (the Supabase `brains` table above), which layers on top of this per-account
 layer rather than replacing it.

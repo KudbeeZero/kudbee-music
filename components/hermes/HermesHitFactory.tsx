@@ -20,6 +20,7 @@ import AgentBoard from './AgentBoard';
 import Council from './Council';
 import SongPackageView from './SongPackageView';
 import SongWords from './SongWords';
+import Fold from './Fold';
 import SongStage from './SongStage';
 import SharedSong from './SharedSong';
 import Studio from './Studio';
@@ -42,7 +43,8 @@ import { createWorkingMemory } from '@/lib/hermes/workingMemory';
 import { brainHeat } from '@/lib/hermes/heat';
 import { deriveEmotion } from '@/lib/hermes/emotion';
 import { voiceMirror } from '@/lib/hermes/becomingYou';
-import { currentProfile, signInGuest, signOut, type Profile } from '@/lib/hermes/identity';
+import { currentProfile, isDevEntryAllowed, renameProfile, signInAs, signInGuest, signOut, type Profile } from '@/lib/hermes/identity';
+import { savedAccounts } from '@/lib/hermes/accounts';
 import { decodeShare, type SharedSong as SharedLink } from '@/lib/hermes/shareLink';
 import { applyShareEdits, openShared } from '@/lib/hermes/sharedSong';
 import { findOccasionPack, type OccasionPack } from '@/lib/hermes/occasionPacks';
@@ -50,6 +52,9 @@ import { useDevice } from './useDevice';
 import WelcomeGate from '../auth/WelcomeGate';
 import authStyles from '../auth/auth.module.css';
 import styles from './hermes.module.css';
+import fold from './folds.module.css';
+
+type FoldId = 'idea' | 'review' | 'release' | 'studio' | 'brain' | 'you';
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -110,41 +115,24 @@ export default function HermesHitFactory() {
   useEffect(() => {
     if (arrival) window.scrollTo({ top: 0, behavior: 'instant' });
   }, [arrival]);
-  const stageRef = useRef<HTMLDivElement>(null);     // the brain/result column (scroll target on mobile)
-  // Measured so the sticky Studio Flow rail (phone-only) can sit flush under the sticky
-  // header instead of overlapping it — the header wraps to a different height depending
-  // on how many action buttons fit per row, so a hardcoded offset would drift.
-  const headerRef = useRef<HTMLElement>(null);
-  const [headerH, setHeaderH] = useState(0);
+  // Below the song, the studio is a set of folds: everything reachable, nothing in the way.
+  // `goTo` is a jump that waits for the page to settle around the newly opened fold.
+  const [open, setOpen] = useState<Partial<Record<FoldId, boolean>>>({});
+  const [goTo, setGoTo] = useState<string | null>(null);
+  const [place, setPlace] = useState<FoldId | null>(null); // where the bottom nav last went
   useEffect(() => {
-    if (!device.ui.singleColumn || !headerRef.current) return;
-    const el = headerRef.current;
-    const ro = new ResizeObserver(() => setHeaderH(el.getBoundingClientRect().height));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [device.ui.singleColumn]);
-  // Studio Flow: a Review -> Refine -> Keep -> Release rail over the existing studio-mode
-  // panels. A focus state, not a wall — every panel stays rendered and reachable; a tab
-  // click just scrolls to + highlights the panels for that stage of the journey.
-  const [flowStage, setFlowStage] = useState<'review' | 'refine' | 'lyrics' | 'keep' | 'release' | 'studio'>('review');
-  const FLOW_ANCHOR: Record<typeof flowStage, string> = {
-    review: 'stage-review',
-    refine: 'song-lyrics',
-    lyrics: 'stage-lyrics',
-    keep: 'stage-keep',
-    release: 'song-toolbar',
-    studio: 'stage-studio',
-  };
-  function focusFlowStage(s: typeof flowStage) {
-    setFlowStage(s);
-    document.getElementById(FLOW_ANCHOR[s])?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (!goTo) return;
+    document.getElementById(goTo)?.scrollIntoView({ behavior: 'instant', block: 'start' }); // the page is still growing, which cuts a smooth one off
+    setGoTo(null);
+  }, [goTo]);
+  function openFold(id: FoldId) {
+    setOpen((o) => ({ ...o, [id]: true }));
+    setPlace(id);
+    setGoTo(`fold-${id}`);
   }
-  // Bottom nav (phone-only) — Lab/Vault work with or without a song; Council/Studio/
-  // Package reuse the exact same Studio Flow focus mechanism the rail tabs use, so the
-  // Council is one tap away from anywhere instead of buried in the Review stage only.
-  function scrollToLab() {
-    document.getElementById('song-lab-anchor')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
+  const foldProps = (id: FoldId) => ({ id, open: !!open[id], onToggle: () => setOpen((o) => ({ ...o, [id]: !o[id] })) });
+  // The last brief that ran, so changing the idea (or a failed run) never means retyping it.
+  const [brief, setBrief] = useState<SongInputs | null>(null);
 
   // how much of the current song is the artist's learned voice (feeds heat + the artist card)
   const becomingYou = useMemo(
@@ -171,14 +159,28 @@ export default function HermesHitFactory() {
 
   // hydrate from local storage on mount (client only — avoids SSR mismatch)
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).has('s')) setShared('opening');
-    setProfile(currentProfile());
+    const linked = new URLSearchParams(window.location.search).has('s');
+    if (linked) setShared('opening');
+    // Nobody has to sign in to write a song. The gate is only for coming back to an account
+    // (or for the developer door).
+    const arriving = currentProfile() ?? (linked || savedAccounts().length || isDevEntryAllowed() ? null : signInGuest());
+    enter(arriving);
     setIdentityReady(true);
+  }, []);
+
+  /** Load everything that belongs to whoever this is. */
+  function enter(who: Profile | null) {
+    setProfile(who);
     setVault(listSongs());
     setAlbums(listAlbums());
     setBanned(loadBannedWords(allAvoidWords()));
     setTaste(loadTaste());
-  }, []);
+  }
+
+  function switchAccount(to: Profile) {
+    newSong();
+    enter(signInAs(to));
+  }
 
   // "HERMES Live" share link: a ?s= token rebuilds the exact song it encodes and opens it
   // on the listening page — no gate, one play button. `&studio=1` (the landing playground's
@@ -216,27 +218,25 @@ export default function HermesHitFactory() {
 
   function makeYourOwn() {
     leaveShared();
-    if (!currentProfile()) setProfile(signInGuest());
+    if (!currentProfile() && !savedAccounts().length) enter(signInGuest());
     setArrival((n) => n + 1);
   }
 
   function openSharedInStudio(link: SharedLink) {
     leaveShared();
-    if (!currentProfile()) setProfile(signInGuest());
+    if (!currentProfile()) enter(signInGuest());
     const giftPack = findOccasionPack(link.inputs.occasion);
     const who = link.inputs.audience.trim();
     if (giftPack && who) setGiftReveal({ pack: giftPack, who });
     void run(link.inputs, { seed: link.seed, edits: link.edits, writer: link.writer });
   }
 
-  // On mobile/tablet the deck stacks (form/tools above the brain), so when a run
-  // starts, bring the brain-scan + result into view — the generation "moment"
-  // shouldn't happen off-screen below the form. No-op on desktop (side-by-side).
+  // The run button is below the brief (or deep in a fold), so when a run
+  // starts, bring the brain scan into view: the generation "moment" shouldn't happen
+  // off-screen.
   useEffect(() => {
     if (!running || typeof window === 'undefined') return;
-    if (window.matchMedia('(max-width: 1180px)').matches) {
-      stageRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, [running]);
 
   // learn-from-edits: diff the rewrite into taste signals, update the song + vault
@@ -287,10 +287,15 @@ export default function HermesHitFactory() {
 
   function applyPack(pack: ExpansionPack) {
     setPreset({ genre: pack.style.split(',')[0].trim(), mood: pack.description, references: `${pack.title} expansion — ${pack.hookGuidance}` });
+    if (mode === 'studio') openFold('idea');
   }
 
   async function run(inputs: SongInputs, runOpts?: { forcedHook?: string; cognitionFeedback?: CritiqueKey[]; seed?: number; edits?: SharedLink['edits']; writer?: SharedLink['writer'] }) {
     setRunning(true);
+    setBrief(inputs);
+    setPreset(null);
+    setOpen({});
+    setPlace(null);
     setDemoPlay(false);
     setPkg(null);
     setOutputs({});
@@ -487,7 +492,7 @@ export default function HermesHitFactory() {
   // analytical deck) once a run is under way or a package exists.
   const mode: 'compose' | 'studio' = running || pkg ? 'studio' : 'compose';
 
-  function newSong() { setPkg(null); setOutputs({}); setError(null); setEngineNotice(null); }
+  function newSong() { setPkg(null); setOutputs({}); setError(null); setEngineNotice(null); setBrief(null); setOpen({}); setPlace(null); }
 
   // sign-out returns to the gate; the vault deliberately stays on this device
   function handleSignOut() {
@@ -505,9 +510,8 @@ export default function HermesHitFactory() {
       data-anim={device.ui.animation}
       data-bottomnav={(profile && device.ui.singleColumn) || undefined}
       data-sticky-header={(profile && device.ui.singleColumn) || undefined}
-      data-sticky-rail={(profile && device.ui.singleColumn) || undefined}
     >
-      <header className={styles.header} ref={headerRef}>
+      <header className={styles.header}>
         <div className={styles.brandMark}>H</div>
         <div className={styles.brandText}>
           <span className={styles.kicker}>HERMES</span>
@@ -548,13 +552,13 @@ export default function HermesHitFactory() {
           profile={profile}
           albumCount={albums.length}
           onClose={() => setMenuOpen(false)}
-          onAgent={() => {
-            if (mode === 'studio') focusFlowStage('keep');
-            document.getElementById('your-agent')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }}
+          onAgent={() => openFold('you')}
           onLyricLab={() => setLabOpen(true)}
           onAlbums={() => setAlbumOpen(true)}
           onSignOut={handleSignOut}
+          onRename={(name) => setProfile(renameProfile(name))}
+          others={savedAccounts().filter((a) => a.profile.id !== profile.id)}
+          onSwitch={switchAccount}
         />
       )}
 
@@ -566,7 +570,7 @@ export default function HermesHitFactory() {
           onStudio={() => openSharedInStudio(shared.link)}
         />
       ) : !profile ? (
-        <WelcomeGate onEnter={setProfile} />
+        <WelcomeGate onEnter={enter} />
       ) : (
       <>
       {error && mode === 'compose' && (
@@ -580,20 +584,20 @@ export default function HermesHitFactory() {
         <div className={styles.composeStage}>
           <div className={styles.composeHero}>
             <div className={styles.composeEyebrow}>Lyrical Combinator · {AGENT_DEFINITIONS.length} agents · $0 local</div>
-            <h2 className={styles.composeTitle}>What do you want to make?</h2>
+            <h2 className={styles.composeTitle}>One line in. A whole song out.</h2>
             <p className={styles.composeSub}>
-              Describe a song — a feeling, a story, a genre. {AGENT_DEFINITIONS.length} cross-checking
-              agents turn it into a complete original package: hooks, lyrics, production, and a Suno prompt.
+              Say what it&rsquo;s about, and {AGENT_DEFINITIONS.length} agents write you a song to play,
+              change and send. Free, right here in your browser.
             </p>
+            <div id="song-lab-anchor"><SongLabForm running={running} onRun={run} preset={preset} initial={brief} /></div>
+            <div className={styles.composeDivider}>or listen first</div>
             <div className={styles.composeDemo}>
               <button className={styles.navPrimary} onClick={loadDemo}>▶ Hear a finished song: “Cold Hard Gold”</button>
             </div>
-            <div className={styles.composeDivider}>or write your own</div>
-            <div id="song-lab-anchor" style={{ marginTop: 18 }}><SongLabForm running={running} onRun={run} preset={preset} /></div>
-            {/* Bring-your-own-Claude-key up front — enter it here and your very first
-                song generates with your own Claude brain, no throwaway song first. */}
-            <div style={{ marginTop: 18, textAlign: 'left' }}>
-              <YourAgent songs={vault} taste={taste} becomingYou={becomingYou} id="your-agent" />
+            <div style={{ marginTop: 28, textAlign: 'left' }}>
+              <Fold {...foldProps('you')} icon="🚀" title="Your agent" note="Bring your own Claude key, save your brain, put this on your phone">
+                <YourAgent songs={vault} taste={taste} becomingYou={becomingYou} />
+              </Fold>
             </div>
           </div>
         </div>
@@ -615,7 +619,6 @@ export default function HermesHitFactory() {
           pkg={pkg}
           bannedWords={banned}
           heard={heardLines}
-          active={flowStage === 'refine'}
           onSwap={swapLyrics}
           onSaveEdit={saveLyricEdit}
           onChooseHook={chooseHook}
@@ -633,36 +636,6 @@ export default function HermesHitFactory() {
         ))}
         <span className={styles.railDot}>{doneCount}/{AGENT_DEFINITIONS.length}</span>
       </div>}
-
-      {pkg && (
-        <div
-          className={styles.flowRail}
-          role="tablist"
-          aria-label="Song workflow stage"
-          style={device.ui.singleColumn ? { top: headerH || undefined } : undefined}
-        >
-          {([
-            { id: 'review', label: '① Review', title: 'Hooks, scores, and the Council verdict' },
-            { id: 'refine', label: '② Refine', title: 'Edit the lyrics, regenerate from critiques' },
-            { id: 'lyrics', label: '⏱️ Lyrics', title: 'Sync lyrics to audio with time markers' },
-            { id: 'keep', label: '③ Keep', title: 'Artist profile, the crate, recommendations — save what you like' },
-            { id: 'release', label: '④ Release', title: 'Share link, PNG card, Suno prompt, exports' },
-            { id: 'studio', label: '🎚️ Studio', title: 'The arrangement timeline, the Engine Rack, and the Brain Scan as one workspace' },
-          ] as const).map((s) => (
-            <button
-              key={s.id}
-              role="tab"
-              aria-selected={flowStage === s.id}
-              className={styles.flowTab}
-              data-active={flowStage === s.id}
-              title={s.title}
-              onClick={() => focusFlowStage(s.id)}
-            >
-              {s.label}
-            </button>
-          ))}
-        </div>
-      )}
 
       {error && (
         <div
@@ -737,88 +710,38 @@ export default function HermesHitFactory() {
         </div>
       ))}
 
-      <div className={styles.deck}>
-        {/* left column — input + avoid words */}
+      {!pkg && running && (
         <div className={styles.col}>
-          <div id="song-lab-anchor"><SongLabForm running={running} onRun={run} preset={preset} /></div>
-
-          <div className={styles.panel}>
-            <div className={styles.panelTitle} style={{ display: 'flex', justifyContent: 'space-between', cursor: 'pointer' }} onClick={() => setShowAvoid((s) => !s)}>
-              <span>Avoid-words ({banned.length})</span>
-              <span>{showAvoid ? '–' : '+'}</span>
-            </div>
-            {showAvoid && (
-              <>
-                <p className={styles.hint}>Warned, never blocked. Edit freely — saved locally.</p>
-                <textarea
-                  key={banned.join('|')}
-                  className={styles.textarea}
-                  style={{ minHeight: 110 }}
-                  defaultValue={banned.join(', ')}
-                  onBlur={(e) => saveAvoid(e.target.value)}
-                  aria-label="Avoid-words, comma separated"
-                />
-                {learnedToRemember.length > 0 && (
-                  <button className={styles.copyBtn} style={{ marginLeft: 0, marginTop: 7 }} onClick={copyLearnedExclusions}>
-                    📋 copy {learnedToRemember.length} new word{learnedToRemember.length > 1 ? 's' : ''} to remember permanently
-                  </button>
-                )}
-                {banned.length > 0 && (
-                  <button className={styles.copyBtn} style={{ marginLeft: 0, marginTop: 7 }} onClick={clearAvoidWords}>
-                    🗑 clear all
-                  </button>
-                )}
-              </>
-            )}
-          </div>
-
-          <div id="stage-keep" className={`${styles.col} ${styles.flowFocus}`} style={{ gap: 16, padding: 0 }} data-active={pkg != null && (flowStage === 'keep' || flowStage === 'studio')}>
-            <YourAgent songs={vault} taste={taste} becomingYou={becomingYou} id="your-agent" />
-            <ArtistCard songs={vault} taste={taste} becomingYou={becomingYou} />
-            <Rack />
-            <RecommendationsPanel songs={vault} taste={taste} banned={banned} onAddExclusion={addExclusion} onApplyPack={applyPack} />
-          </div>
-        </div>
-
-        {/* center column — brain scan + agent board + package */}
-        <div className={styles.col} ref={stageRef}>
-          <div className={styles.flowFocus} data-active={flowStage === 'studio'}>
-            <BrainScan outputs={outputs} running={running} workingMemory={wmSize} heat={heat} />
-          </div>
-          <Studio key={pkg?.id ?? 'no-song'} pkg={pkg} outputs={outputs} id="stage-studio" active={flowStage === 'studio'} />
+          <BrainScan outputs={outputs} running={running} workingMemory={wmSize} heat={heat} />
           <AgentBoard outputs={outputs} signalLog={signalLog} />
-          {pkg && (
-            <div id="stage-review" className={styles.flowFocus} data-active={flowStage === 'review'}>
-              <Council outputs={outputs} pkg={pkg} taste={taste} />
-            </div>
-          )}
-          {pkg ? (
-            <SongPackageView pkg={pkg} onChooseHook={chooseHook}
-              onRegenerateFromCritiques={(keys) => run(pkg.inputs, { cognitionFeedback: keys })}
-              flowStage={flowStage} />
-          ) : (
-            <div className={styles.panel}>
-              <div className={styles.emptyState}>
-                The brain is composing — routing your idea through all {AGENT_DEFINITIONS.length} agents.
-                Your full song package will assemble here.
-              </div>
-            </div>
-          )}
         </div>
+      )}
 
-        {/* right column — scores + release */}
-        <div className={styles.col}>
-          {pkg ? (
-            <>
-              <div className={styles.flowFocus} data-active={flowStage === 'review'}>
-                <BangerScoreCard score={pkg.score} />
-              </div>
-              <div id="stage-lyrics" className={styles.flowFocus} data-active={flowStage === 'lyrics'}>
-                <LyricTimingEditor pkg={pkg} />
-              </div>
+      {pkg && !running && (
+        <>
+          <div className={fold.next}>
+            <button type="button" className={fold.go} onClick={() => void run(pkg.inputs)}>🎲 Write another take</button>
+            <button type="button" className={fold.soft} onClick={() => openFold('idea')}>✏️ Change the idea</button>
+            <p>This song stays in your Vault either way.</p>
+          </div>
+
+          <div className={fold.folds}>
+            <Fold {...foldProps('idea')} icon="✏️" title="Change the idea" note={pkg.inputs.theme || 'Same song, different story, sound or rhyme'}>
+              <SongLabForm key={pkg.id} running={running} onRun={run} preset={preset} initial={pkg.inputs} />
+            </Fold>
+
+            <Fold {...foldProps('review')} icon="⚖️" title="Scores and second opinions" note={`${pkg.score.total}/100. ${pkg.score.verdict}`}>
+              <BangerScoreCard score={pkg.score} />
+              <Council outputs={outputs} pkg={pkg} taste={taste} />
+              <SongPackageView pkg={pkg} part="hooks" onChooseHook={chooseHook}
+                onRegenerateFromCritiques={(keys) => run(pkg.inputs, { cognitionFeedback: keys })} />
               <VoiceMirror pkg={pkg} taste={taste} priorSongs={vault.filter((s) => s.id !== pkg.id)} />
               <UniquenessReportView report={pkg.uniqueness} />
-              <div className={`${styles.panel} ${styles.flowFocus}`} data-active={flowStage === 'release'}>
+            </Fold>
+
+            <Fold {...foldProps('release')} icon="📦" title="Share and release" note="Song card, captions, Suno prompt, exports, release checklist">
+              <SongPackageView pkg={pkg} part="release" />
+              <div className={styles.panel}>
                 <div className={styles.panelTitle}>Release Readiness</div>
                 {pkg.release.map((r, i) => (
                   <div key={i} className={styles.check}>
@@ -830,15 +753,57 @@ export default function HermesHitFactory() {
                   </div>
                 ))}
               </div>
-            </>
-          ) : (
-            <div className={styles.panel}>
-              <div className={styles.panelTitle}>Release Readiness</div>
-              <div className={styles.emptyState}>Scores appear after generation.</div>
-            </div>
-          )}
-        </div>
-      </div>
+            </Fold>
+
+            <Fold {...foldProps('studio')} icon="🎚️" title="Studio" note="Record your own take, time the lyrics, production notes">
+              <div className={fold.wide}><Studio key={pkg.id} pkg={pkg} outputs={outputs} id="stage-studio" /></div>
+              <LyricTimingEditor pkg={pkg} />
+              <SongPackageView pkg={pkg} part="production" />
+            </Fold>
+
+            <Fold {...foldProps('brain')} icon="🧠" title="How the brain wrote it" note={`${doneCount} of ${AGENT_DEFINITIONS.length} agents weighed in. See what each one said`}>
+              <BrainScan outputs={outputs} running={running} workingMemory={wmSize} heat={heat} />
+              <AgentBoard outputs={outputs} signalLog={signalLog} />
+            </Fold>
+
+            <Fold {...foldProps('you')} icon="🚀" title="You and your engines" note={`${vault.length === 1 ? '1 song' : `${vault.length} songs`} so far. Your voice, engines, words to avoid`}>
+              <YourAgent songs={vault} taste={taste} becomingYou={becomingYou} />
+              <ArtistCard songs={vault} taste={taste} becomingYou={becomingYou} />
+              <Rack />
+              <RecommendationsPanel songs={vault} taste={taste} banned={banned} onAddExclusion={addExclusion} onApplyPack={applyPack} />
+              <div className={styles.panel}>
+                <div className={styles.panelTitle} style={{ display: 'flex', justifyContent: 'space-between', cursor: 'pointer' }} onClick={() => setShowAvoid((s) => !s)}>
+                  <span>Avoid-words ({banned.length})</span>
+                  <span>{showAvoid ? '–' : '+'}</span>
+                </div>
+                {showAvoid && (
+                  <>
+                    <p className={styles.hint}>Warned, never blocked. Edit freely — saved locally.</p>
+                    <textarea
+                      key={banned.join('|')}
+                      className={styles.textarea}
+                      style={{ minHeight: 110 }}
+                      defaultValue={banned.join(', ')}
+                      onBlur={(e) => saveAvoid(e.target.value)}
+                      aria-label="Avoid-words, comma separated"
+                    />
+                    {learnedToRemember.length > 0 && (
+                      <button className={styles.copyBtn} style={{ marginLeft: 0, marginTop: 7 }} onClick={copyLearnedExclusions}>
+                        📋 copy {learnedToRemember.length} new word{learnedToRemember.length > 1 ? 's' : ''} to remember permanently
+                      </button>
+                    )}
+                    {banned.length > 0 && (
+                      <button className={styles.copyBtn} style={{ marginLeft: 0, marginTop: 7 }} onClick={clearAvoidWords}>
+                        🗑 clear all
+                      </button>
+                    )}
+                  </>
+                )}
+              </div>
+            </Fold>
+          </div>
+        </>
+      )}
       </>
       )}
 
@@ -879,14 +844,16 @@ export default function HermesHitFactory() {
         active={
           vaultOpen ? 'vault'
           : mode === 'compose' ? 'lab'
-          : flowStage === 'studio' ? 'studio'
-          : flowStage === 'release' ? 'package'
-          : 'council'
+          : place === 'studio' ? 'studio'
+          : place === 'release' ? 'package'
+          : place === 'review' ? 'council'
+          : place === 'idea' ? 'lab'
+          : undefined
         }
-        onLab={scrollToLab}
-        onCouncil={() => focusFlowStage('review')}
-        onStudio={() => focusFlowStage('studio')}
-        onPackage={() => focusFlowStage('release')}
+        onLab={() => (pkg ? openFold('idea') : setGoTo('song-lab-anchor'))}
+        onCouncil={() => openFold('review')}
+        onStudio={() => openFold('studio')}
+        onPackage={() => openFold('release')}
         onVault={() => setVaultOpen(true)}
       />
       </>

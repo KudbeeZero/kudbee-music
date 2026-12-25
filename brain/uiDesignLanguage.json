@@ -140,6 +140,10 @@
     {
       "entry": "The Stage (2026-12-25, components/hermes/SongStage.tsx + its own stage.module.css). New rules learned: (1) position:fixed UI vanishes on phones when anything overflows horizontally, because the layout viewport grows with it — measure against the DEVICE width, never window.innerWidth, and audit with a song open, not just the welcome gate. (2) Horizontal chip scrollers clip their own glow into a visible box; pad the scroller and pull it back with a negative margin. (3) Arriving at a result means scrolling to it.",
       "date": "2026-12-25"
+    },
+    {
+      "entry": "The folded studio (2026-12-25, components/hermes/Fold.tsx + folds.module.css). New rules learned: (1) ask one question first and put every other dial behind one 'More choices' bar. (2) A primary button is never disabled for a missing field: let it be tapped, then focus the field and say what's needed. (3) Panels under a finished song go in a Fold with a one-line note of what's inside; it mounts on first open and stays mounted, so work in it survives closing. (4) Jump to a fold with an instant scroll to the fold itself, not a panel in it, which may not have drawn yet. (5) Drawers sit above the bottom nav and the pinned player (z-index 70), or a phone can't reach their last row.",
+      "date": "2026-12-25"
     }
   ]
 }

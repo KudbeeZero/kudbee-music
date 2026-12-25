@@ -16,12 +16,11 @@ import styles from './words.module.css';
 /** A line someone typed: one line, and never mistaken for a [Section] marker. */
 const tidy = (s: string) => s.replace(/\s+/g, ' ').trim().replace(/^\[+|\]+$/g, '').trim();
 
-export default function SongWords({ pkg, bannedWords, heard, active, onSwap, onSaveEdit, onChooseHook, onHear }: {
+export default function SongWords({ pkg, bannedWords, heard, onSwap, onSaveEdit, onChooseHook, onHear }: {
   pkg: SongPackage;
   bannedWords: string[];
   /** Lines from the artist's other songs, kept out of the suggestions. */
   heard: string[];
-  active?: boolean;
   /** A line taken from the songbook. */
   onSwap: (lyrics: string) => void;
   /** Words the artist wrote, which also teach the brain their voice. */
@@ -138,7 +137,7 @@ export default function SongWords({ pkg, bannedWords, heard, active, onSwap, onS
   );
 
   return (
-    <section id="song-lyrics" className={styles.words} data-active={active || undefined} aria-label="The words">
+    <section id="song-lyrics" className={styles.words} aria-label="The words">
       <div className={styles.head}>
         <div>
           <h3>The words</h3>

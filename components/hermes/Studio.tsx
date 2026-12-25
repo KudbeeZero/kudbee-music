@@ -32,17 +32,16 @@ const REGION_DOT: Record<RegionState, string> = {
  * timeline; the Studio Flow rail's "studio" tab highlights it alongside the real
  * Rack + Brain Scan panels already elsewhere in the deck.
  */
-export default function Studio({ pkg, outputs, id, active }: {
+export default function Studio({ pkg, outputs, id }: {
   pkg: SongPackage | null;
   outputs: Record<string, AgentOutput>;
   id?: string;
-  active?: boolean;
 }) {
   const [selected, setSelected] = useState(0);
   const score = useMemo(() => (pkg ? arrangeSong(pkg) : null), [pkg]);
 
   return (
-    <div id={id} className={`${styles.panel} ${styles.flowFocus}`} data-active={active}>
+    <div id={id} className={styles.panel}>
       <div className={styles.panelTitle}>🎚️ HERMES Studio — Arrangement Timeline</div>
       {!pkg ? (
         <div className={styles.emptyState}>The timeline fills in once a song exists — each section becomes a clip.</div>
@@ -102,8 +101,8 @@ export default function Studio({ pkg, outputs, id, active }: {
             })}
           </div>
           <p className={styles.hint} style={{ marginTop: 10 }}>
-            The full 🎛️ Engine Rack and the animated Brain Scan are part of this same workspace —
-            they ring-highlight alongside this panel while the Studio tab is active.
+            The full Engine Rack is under “You and your engines”, and the Brain Scan under
+            “How the brain wrote it”.
           </p>
         </>
       )}

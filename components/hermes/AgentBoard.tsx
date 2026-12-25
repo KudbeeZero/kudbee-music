@@ -8,6 +8,7 @@ import { outgoingPathways, type Signal } from '@/lib/hermes/nervousSystem';
 import { useDevice } from './useDevice';
 import SignalTicker from './SignalTicker';
 import styles from './hermes.module.css';
+import chips from './folds.module.css';
 
 type Bucket = 'propose' | 'challenge' | 'judge';
 const JUDGE_IDS: AgentId[] = ['ar-judge', 'rights-release-guard'];
@@ -83,14 +84,13 @@ export default function AgentBoard({ outputs, signalLog = [] }: { outputs: Recor
     <div className={styles.panel}>
       <div className={styles.panelTitle}>HERMES Agent Board · {AGENT_DEFINITIONS.length} agents cross-checking</div>
       {tabbed && (
-        <div className={styles.flowRail} role="tablist" aria-label="Agent board group">
+        <div className={chips.sounds} style={{ marginBottom: 14 }} role="tablist" aria-label="Agent board group">
           {TABS.map((t) => (
             <button
               key={t.id}
               role="tab"
               aria-selected={activeTab === t.id}
-              className={styles.flowTab}
-              data-active={activeTab === t.id}
+              className={chips.sound}
               onClick={() => setActiveTab(t.id)}
             >
               {t.label}

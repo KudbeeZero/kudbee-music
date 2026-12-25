@@ -114,6 +114,21 @@
   outline-offset: 2px;
 }
 
+/* everyone with songs saved on this device (gate + account menu) */
+.accounts { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+.accounts p { margin: 4px 0 0; font-size: 13px; color: var(--ink-dim); }
+.accountBtn {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px;
+  padding: 10px 16px; border: 0; border-radius: 12px; cursor: pointer; font: inherit; font-size: 14px; color: #0a0d12;
+  background: linear-gradient(135deg, var(--cyan), rgba(54, 224, 212, 0.72)); box-shadow: 0 0 16px -5px rgba(54, 224, 212, 0.95);
+}
+.accountBtn span { font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.accountBtn:hover { filter: brightness(1.1); }
+.accountBtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.renameRow { display: flex; gap: 8px; margin-bottom: 12px; }
+.renameRow input { flex: 1; min-width: 0; margin: 0; }
+.renameRow button { width: auto; min-height: 44px; }
+
 .honest {
   color: var(--ink-faint);
   font-size: 11.5px;

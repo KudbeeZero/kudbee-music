@@ -9,8 +9,8 @@
 //   · horizontal overflow (scrollWidth > viewport — the classic mobile bug)
 //   · tap targets smaller than 40px on touch devices (Apple HIG floor is 44px;
 //     40 keeps borderless icon-buttons honest without false alarms)
-// /hermes is audited three times: at the welcome gate, as a shared link, and with a finished
-// song open — the screen people actually spend their time on (its overflow bug once hid the bottom
+// /hermes is audited five times: writing a song, with a finished song open, with every fold
+// open, as a shared link, and at the sign-in gate. The finished song is the screen people actually spend their time on (its overflow bug once hid the bottom
 // nav on every phone while this script, gate-only, stayed green).
 // Screenshots land in out/mobile-matrix/ (gitignored) for eyeballing.
 //
@@ -108,11 +108,17 @@ async function auditPage(context, base, path, dev, slug) {
   const problems = await inspect(page, dev, slug, consoleErrors);
   if (path === '/hermes') {
     consoleErrors.length = 0; // already reported above; collect the song view's own
-    await page.getByRole('button', { name: /guest/i }).first().click();
     await page.getByRole('button', { name: /Hear a finished song/ }).click();
     await page.waitForTimeout(900);
     const withSong = await inspect(page, dev, `${slug}-song`, consoleErrors);
     problems.push(...withSong.map((p) => `[song open] ${p}`));
+    // …with everything under the song unfolded, since each panel can overflow on its own
+    consoleErrors.length = 0;
+    // (clicked in the page: on short screens the pinned player can sit over a bar mid-scroll)
+    await page.evaluate(() => document.querySelectorAll('[id^="fold-"] h3 button[aria-expanded="false"]').forEach((b) => b.click()));
+    await page.waitForTimeout(500);
+    const unfolded = await inspect(page, dev, `${slug}-unfolded`, consoleErrors);
+    problems.push(...unfolded.map((p) => `[everything open] ${p}`));
     // …and the page a shared link opens, which is most visitors' first sight of the app
     consoleErrors.length = 0;
     await page.goto(`${base}/hermes?s=${SHARED}`, { waitUntil: 'load' });
@@ -120,6 +126,13 @@ async function auditPage(context, base, path, dev, slug) {
     await page.waitForTimeout(400);
     const listening = await inspect(page, dev, `${slug}-shared`, consoleErrors);
     problems.push(...listening.map((p) => `[shared link] ${p}`));
+    // …and the gate, which only someone who signed out and left songs behind ever sees
+    consoleErrors.length = 0;
+    await page.evaluate(() => localStorage.removeItem('hermes.profile.v1'));
+    await page.goto(`${base}/hermes`, { waitUntil: 'load' });
+    await page.getByText('Pick up where you left off').waitFor();
+    const gate = await inspect(page, dev, `${slug}-gate`, consoleErrors);
+    problems.push(...gate.map((p) => `[gate] ${p}`));
   }
   await page.close();
   return problems;
