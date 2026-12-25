@@ -134,7 +134,7 @@ describe('the band — how it plays', () => {
     expect(prints).toEqual({
       demo: '4864124289ffbd87', pop: 'e882241a038f6475', acoustic: 'a892ae9080c333e3', soul: 'b525a853ed60e4cf', rock: '33495b1fb0d4c3b1',
       trap: '256d87ff63d3dc7f', 'boom-bap': '78311c3ebcc21509', dance: '5ec38a87ed7db9be', afrobeats: 'b4ba48c876cae1a5',
-      synthwave: '5c2880c3449a9e0f', drill: 'a103cb15484641ab',
+      synthwave: '5c2880c3449a9e0f', drill: 'a103cb15484641ab', rnb: 'b7e89a37e7d0a5d4',
     });
   });
 
@@ -144,6 +144,25 @@ describe('the band — how it plays', () => {
     expect(folk.has('guitar') && folk.has('ebass') && !folk.has('808')).toBe(true); // its notes ask for a sliding 808
     expect(rock.has('power') && rock.has('mute')).toBe(true);
     expect(trap.has('808') && !trap.has('ebass')).toBe(true);
+  });
+
+  it('plays hip-hop R&B as rapped verses, sung hooks, snaps and ad-libs', async () => {
+    const s = await played('rnb');
+    expect(s.groove).toBe('rnb');
+    const verse = s.sections.findIndex((x) => x.kind === 'verse'), hook = s.sections.findIndex((x) => x.kind === 'hook');
+    const pitches = (i: number) => new Set(inSection(s, i).filter((e) => e.inst === 'vox').map((e) => e.midi));
+    expect(pitches(verse).size).toBeLessThanOrEqual(3); // a flow sits on a few low notes
+    expect(pitches(hook).size).toBeGreaterThan(3);
+    expect(inSection(s, verse).some((e) => e.inst === 'snap')).toBe(true);
+    expect(inSection(s, hook).some((e) => e.inst === 'voxDouble' && e.pan !== undefined)).toBe(true);
+    expect(s.events.some((e) => e.inst === '808')).toBe(true);
+  });
+
+  it('leaves other R&B and hip-hop genre words with the feel they had', () => {
+    expect(grooveFor('R&B love song')).toBe('soul');
+    expect(grooveFor('soulful boom-bap')).toBe('boom-bap');
+    expect(grooveFor('hip-hop')).toBe('boom-bap');
+    expect(grooveFor('Hip-hop / R&B')).toBe('rnb');
   });
 
   it('moves between chords smoothly instead of jumping', async () => {

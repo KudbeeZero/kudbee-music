@@ -234,6 +234,13 @@ A second-opinion review flagged real risks worth acting on (truth-first):
 
 ## 🌱 Fresh captures
 
+- ✅ **"Let's make some really amazing hip-hop R&B" (founder, 2026-12-25)** — shipped as a style (roadmap 3.15).
+- 💭 **Real recordings for drums and piano (founder asked to try, 2026-12-25):** CC0 sets exist
+  (Virtuosity Drums, VCSL on GitHub). Tried in listening clips only; not in the app. Shipping them means
+  serving a few MB of audio, loaded only when a song plays, with the computed sounds as the fallback.
+- 💭 **After hip-hop R&B (agent-captured):** (a) R&B and rap couplets written for this style, since the
+  words still come from the general songbook; (b) more than one flow for the rapped verses.
+
 - ✅ **"Let's really upgrade the sound" (founder, 2026-12-25)** — shipped as a real band (roadmap 3.14).
 - 💭 **After that (2026-12-25, agent-captured while shipping roadmap 3.14):** (a) a "band feel" knob:
   stripped back / full / huge; (b) swap a player (piano for guitar) per song; (c) let the riff be

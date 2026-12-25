@@ -648,7 +648,7 @@ export function arrangeSong(pkg: SongPackage): SongScore {
           const stress = step % 8 === 0 || syllables[i - 1]?.wi !== syl.wi && step % 4 === 2;
           midi = isLast ? (li % 2 ? home - 2 : home) : stress ? neighbour(home, 1) : home;
         }
-        const vel = kind === 'hook' ? 0.8 : rapped ? (step % 4 === 0 ? 0.72 : 0.52) : 0.6;
+        const vel = kind === 'hook' ? 0.8 : rapped ? (step % 4 === 0 ? 1 : 0.8) : 0.6;
         const at = firstBar + Math.floor(step / STEPS);
         const sing = (inst: Instrument, m: number, v: number, extra: Partial<BandEvent> = {}) =>
           play('voice', inst, at, step % STEPS, len * 0.94, m, v, { vowel: syl.vowel, onset: syl.onset, ...extra });
