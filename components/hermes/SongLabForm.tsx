@@ -228,8 +228,8 @@ export default function SongLabForm({
     }));
   }
 
-  // same readiness rule as the Lyric Lab: a brief needs a title, theme, and genre
-  const briefReady = Boolean(v.title.trim() && v.theme.trim() && v.genre.trim());
+  // same readiness rule as the Lyric Lab: a brief needs a theme and a genre
+  const briefReady = Boolean(v.theme.trim() && v.genre.trim());
   // Only show Reset once there's actually something to reset — an untouched,
   // blank form has nothing for it to do.
   const isDirty = JSON.stringify(v) !== JSON.stringify(DEFAULTS) || doNotUseRaw !== '';
@@ -277,8 +277,8 @@ export default function SongLabForm({
         </span>
       </div>
 
-      <Field label="Song title" htmlFor="hf-title">
-        <input id="hf-title" className={styles.input} value={v.title} onChange={(e) => set('title', e.target.value)} placeholder="Working title" />
+      <Field label="Song title (optional)" htmlFor="hf-title">
+        <input id="hf-title" className={styles.input} value={v.title} onChange={(e) => set('title', e.target.value)} placeholder="Leave blank and the hook names it" />
       </Field>
 
       <Field label="Theme / idea" htmlFor="hf-theme">
@@ -377,10 +377,10 @@ export default function SongLabForm({
       <button className={styles.runBtn} disabled={running || !briefReady} onClick={submit}>
         {running ? 'HERMES is working…' : 'Generate Song Package ▸'}
       </button>
-      {!briefReady && <p className={styles.hint} style={{ marginTop: 6 }}>Add a title, theme, and genre to start.</p>}
+      {!briefReady && <p className={styles.hint} style={{ marginTop: 6 }}>Add a theme and genre to start.</p>}
       {briefReady && !running && <p className={styles.hint} style={{ marginTop: 6 }}>Tip: ⌘/Ctrl + Enter generates from anywhere in the form.</p>}
       <p className={styles.hint} style={{ marginTop: 8 }}>
-        V1 uses local mock generation — original combinator output, no API key, no copyrighted material.
+        Written right here in your browser from original lines. No API key, no copyrighted material.
       </p>
     </div>
   );

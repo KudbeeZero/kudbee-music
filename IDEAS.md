@@ -234,6 +234,13 @@ A second-opinion review flagged real risks worth acting on (truth-first):
 
 ## 🌱 Fresh captures
 
+- ✅ **"Make the music app better" (founder, 2026-12-25)** — read the songs themselves and found the
+  weak link was the words. Shipped as the songbook (roadmap 3.10).
+- 💭 **Where the words go next (2026-12-25, agent-captured while shipping roadmap 3.10):**
+  (a) more couplets for the thinnest stories (pets, the general-purpose set), as writer 3;
+  (b) let an artist add their own couplets to a private songbook in their vault; (c) genre
+  flavour, so trap and folk tell the same story in different words; (d) briefs in Spanish.
+
 - 💭 **Where sending goes next (2026-12-25, agent-captured while shipping roadmap 3.8):**
   (a) ✅ per-song previews, so a pasted link shows the title and hook (roadmap 3.9, waiting on
   the founder's `OG_UNFURL` switch); next step there: the song's own words drawn in the picture;

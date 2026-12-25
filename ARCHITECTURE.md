@@ -59,9 +59,12 @@ a real module or vault file. See the generated wiring diagram + atlas tables:
 - `nervousSystem.ts`, `brainMap.ts` — region/pathway anatomy + live "which region is firing."
 
 **Generation (right hemisphere — generative)**
-- `providers/` — the `LyricsProvider` seam. `mockLyricsProvider.ts` is the $0 default;
+- `providers/` — the `LyricsProvider` seam. `songbookLyricsProvider.ts` is the $0 default
+  (`docs/songbook.md`), `mockLyricsProvider.ts` the first writer, kept for old share links;
   a real provider drops in behind the same interface (opt-in, behind a key).
-- `text.ts`, `lexicon.ts`, `rhyme.ts` — the deterministic lyric combinator + rhyme/meter.
+- `text.ts`, `lexicon.ts`, `rhyme.ts` — shared word tools + rhyme/meter.
+- `briefReader.ts`, `songbook.ts`, `writers.ts` — what the brief says, the couplets that fit it, and
+  which writer a share link needs.
 - `defaultMode.ts` — divergent angles (the "what if" wandering mind).
 - `language.ts`, `emotion.ts` — register/diction + emotion→word-choice coloring.
 

@@ -10,7 +10,7 @@ Because generation is a hard determinism contract — same inputs + same seed �
 byte-identical song — a whole song fits in a URL:
 
 ```
-/hermes?s=<base64url token of { inputs, seed, edits? }>
+/hermes?s=<base64url token of { inputs, seed, writer, edits? }>
 ```
 
 Open it and you land on a **listening page** (`SharedSong.tsx`): the song ready to play, its
@@ -22,6 +22,9 @@ Inputs + seed only reproduce the *first draft*, so anything changed since (lyric
 title) travels in the token as `edits`. `shareTokenFor()` in `sharedSong.ts` rebuilds the
 draft, carries only the differences, then opens its own token to check the result matches. If
 it can't (no seed, or lyrics too long for a URL) there is no link, never a wrong one.
+
+`writer` says which version of the free writer made the song, so improving the writer never
+changes a song that's already been sent ([the songbook](songbook.md)).
 
 The token is untrusted
 input, so `decodeShare` caps its length, rejects unknown versions, strips

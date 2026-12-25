@@ -4,6 +4,7 @@
 // zero API calls, forever. It powers the rhyme/meter engine and emotion-colored word
 // choice. Grow it by adding words to the JSON — the file system IS the dictionary.
 import core from '../../brain/lexicon/core.json';
+import sounds from '../../brain/lexicon/sounds.json';
 
 export type Pos = 'n' | 'v' | 'adj' | 'adv';
 export interface LexEntry {
@@ -26,8 +27,23 @@ export function syllableCount(word: string): number {
   return Math.max(1, n);
 }
 
-/** Heuristic rhyme signature: last vowel group + trailing consonants, normalized. */
+// English spelling lies about sound ("door / more" rhyme, "love / move" don't), so spelling
+// patterns are looked up by how they sound, with a list of the words that break the pattern.
+const unfold = (o: Record<string, string>) =>
+  new Map(Object.entries(o).flatMap(([sound, list]) => list.split(' ').map((k) => [k, sound] as const)));
+const ENDINGS = unfold(sounds.endings);
+const ODD_WORDS = unfold(sounds.words);
+
+/** Rhyme signature: how the word actually ends when sung, falling back to its spelling. */
 export function rhymeKey(word: string): string {
+  const spelled = spellingRhymeKey(word);
+  return ODD_WORDS.get(word.toLowerCase()) ?? ENDINGS.get(spelled) ?? spelled;
+}
+
+/** Spelling-only signature: last vowel group + trailing consonants, normalized. The first
+ *  lyric writer picked its rhymes with this, so it must not change (see firstWriter in
+ *  pipeline.ts: links already sent are rebuilt with it). */
+export function spellingRhymeKey(word: string): string {
   let w = word.toLowerCase().replace(/[^a-z]/g, '');
   if (!w) return '';
   if (w.endsWith('e') && w.length > 2 && !/[aeiou]e$/.test(w)) w = w.slice(0, -1); // drop silent e
@@ -47,16 +63,16 @@ export function rhymeKey(word: string): string {
  * "temperature" up (perfect → slant).
  */
 export function slantKey(word: string): string {
-  const k = rhymeKey(word);
+  const k = spellingRhymeKey(word);
   if (!k) return '';
   const m = k.match(/[aeiouy]+/);   // the vowel sound, dropping trailing consonants
   return m ? m[0] : k;
 }
 
 /** True if two words rhyme (share a rhyme key), and aren't the same word. */
-export function doesRhyme(a: string, b: string): boolean {
+export function doesRhyme(a: string, b: string, key: (w: string) => string = rhymeKey): boolean {
   const x = a.toLowerCase(), y = b.toLowerCase();
-  return x !== y && !!rhymeKey(x) && rhymeKey(x) === rhymeKey(y);
+  return x !== y && !!key(x) && key(x) === key(y);
 }
 
 /** Lexicon words that rhyme with the given word (optionally same syllable count). */

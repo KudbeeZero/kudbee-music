@@ -20,7 +20,7 @@
 | &nbsp;&nbsp;↳ Wernicke’s area | Read the brief → register mixed, diction lean mix plain talk with one or two vivid images per verse. |
 | &nbsp;&nbsp;↳ Broca’s area | Write in your own everyday voice — the way you actually talk is the part no one can copy… |
 | &nbsp;&nbsp;↳ Temporal lexicon | 110-word offline vocabulary consulted. |
-| &nbsp;&nbsp;↳ Auditory cortex | Rhyme scheme AAAA, density 100%. |
+| &nbsp;&nbsp;↳ Auditory cortex | Rhyme scheme AABB, density 100%. |
 | &nbsp;&nbsp;↳ Angular gyrus | Imagery seeds bound: refusing, fake, status. |
 | **Limbic (emotion)** | Primary feeling: desolation (valence -0.80, intensity 0.50); contrast: a flicker of hope. Colored word choice; arc: setup → tension → problem → tension → tension → payoff → tension. |
 | &nbsp;&nbsp;↳ Amygdala | Primary desolation — valence -0.80, intensity 0.50. |
@@ -30,21 +30,21 @@
 | **Default-Mode Network** | Considered 3 divergent angles, incl. “Tell "refusing" through a letter you'll never send”. |
 | &nbsp;&nbsp;↳ mPFC drift | Wandered 3 divergent angles before focusing. |
 | &nbsp;&nbsp;↳ Thermal signature | Colors the live scan by the kind of artist you are. |
-| **Generative (right hemisphere)** | Wrote the hook from 5 candidates → “This one's for the yourself that raised me”. |
-| &nbsp;&nbsp;↳ Hook furnace | Forged 5 candidates → “This one's for the yourself that raised me”. |
+| **Generative (right hemisphere)** | Wrote the hook from 5 candidates → “Refusing the fake status games and crowning myself”. |
+| &nbsp;&nbsp;↳ Hook furnace | Forged 5 candidates → “Refusing the fake status games and crowning myself”. |
 | &nbsp;&nbsp;↳ Persona overlay | 6 anonymized craft-DNA archetypes on tap. |
 | &nbsp;&nbsp;↳ Voice mirror | Compares each song to your learned voice (in the studio, from your vault). |
 | &nbsp;&nbsp;↳ Imagery studio | Cover prompt drafted: “Album cover, square 1:1. Cinematic, cold, co…”. |
-| **Analytical (left hemisphere)** | Rhyme scheme AAAA, density 100% across the verse; beat/BPM sanity checks. |
+| **Analytical (left hemisphere)** | Rhyme scheme AABB, density 100% across the verse; beat/BPM sanity checks. |
 | &nbsp;&nbsp;↳ Pattern auditor | Vault fingerprint check → 100/100 unique. |
-| &nbsp;&nbsp;↳ Scorekeeper | Banger score 93/100 — Certified banger — ship it.. |
+| &nbsp;&nbsp;↳ Scorekeeper | Banger score 99/100 — Certified banger — ship it.. |
 | &nbsp;&nbsp;↳ Safety screen | 0 famous-phrase flags on the lead hook. |
 | &nbsp;&nbsp;↳ Hook council | Ranked 5 hooks across challenge · crave · confidence. |
 | &nbsp;&nbsp;↳ Semantic auditor _(CLI lane)_ | Meaning-level paraphrase check — runs in the CLI eval lane. |
-| **Reward circuit** | Crave-ability 76/100 (returns 1, mutation 0.5, brevity 0.75, singability 0.73) — Compulsive — you'll want it again. |
-| &nbsp;&nbsp;↳ VTA spark | Crave-ability 76/100 — Compulsive — you'll want it again. |
+| **Reward circuit** | Crave-ability 87/100 (returns 1, mutation 1, brevity 0.75, singability 0.66) — Compulsive — you'll want it again. |
+| &nbsp;&nbsp;↳ VTA spark | Crave-ability 87/100 — Compulsive — you'll want it again. |
 | &nbsp;&nbsp;↳ OFC valuation | Turns your profile into reward-guided next moves (studio). |
-| **Decision (corpus callosum)** | A&R verdict: Certified banger — ship it. (93/100). The artist gets the final choice. |
+| **Decision (corpus callosum)** | A&R verdict: Certified banger — ship it. (99/100). The artist gets the final choice. |
 | &nbsp;&nbsp;↳ dlPFC writers-room | 9-step craft process on call. |
 | &nbsp;&nbsp;↳ ACC | Second thought: 3/3 critiques passed. |
 | &nbsp;&nbsp;↳ Corpus callosum | Fast instinct + slow deliberation → keep. |
@@ -61,10 +61,10 @@
 
 ## 🎯 The result
 
-- **Lead hook:** “This one's for the yourself that raised me” _(chosen from 5 candidates)_
-- **Rhyme:** scheme AAAA, 100% density
-- **Crave-ability:** 76/100
+- **Lead hook:** “Refusing the fake status games and crowning myself” _(chosen from 5 candidates)_
+- **Rhyme:** scheme AABB, 100% density
+- **Crave-ability:** 87/100
 - **Originality:** 100/100
-- **Banger score:** **93/100** — _Certified banger — ship it._
+- **Banger score:** **99/100** — _Certified banger — ship it._
 
 _Full package: [`song.json`](song.json). Load it in the app (`/hermes`) to see the whole deck._

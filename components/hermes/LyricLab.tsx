@@ -98,7 +98,7 @@ export default function LyricLab({
     onGenerate({ inputs: finalInputs, persona, forcedHook, craftLog });
   }
 
-  const briefReady = inputs.title.trim() && inputs.theme.trim() && inputs.genre.trim();
+  const briefReady = inputs.theme.trim() && inputs.genre.trim();
   const committedCount = LYRIC_PROCESS.filter((s) => log[s.id]).length;
 
   return (
@@ -115,7 +115,7 @@ export default function LyricLab({
           /* ---- brief + persona ---- */
           <div>
             <div className={styles.field}>
-              <label className={styles.label} htmlFor="lab-title">Working title</label>
+              <label className={styles.label} htmlFor="lab-title">Working title (optional)</label>
               <input id="lab-title" className={styles.input} value={inputs.title} onChange={(e) => set('title', e.target.value)} placeholder="Cold Hard Gold" />
             </div>
             <div className={styles.field}>
@@ -166,7 +166,7 @@ export default function LyricLab({
             <button className={styles.runBtn} disabled={!briefReady} onClick={() => setStarted(true)}>
               Enter the writers-room →
             </button>
-            {!briefReady && <div className={styles.hint} style={{ marginTop: 6 }}>Add a title, theme, and genre to start.</div>}
+            {!briefReady && <div className={styles.hint} style={{ marginTop: 6 }}>Add a theme and genre to start.</div>}
           </div>
         ) : (
           /* ---- the 9-step writers-room ---- */

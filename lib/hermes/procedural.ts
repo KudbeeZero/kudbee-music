@@ -5,7 +5,7 @@
 // recommender uses it to say "this is your move — lean in, or break it on purpose."
 // Local + deterministic (built on the vault + the rhyme engine).
 import type { SongPackage } from './types';
-import { rhymeKey } from './lexicon';
+import { spellingRhymeKey } from './lexicon';
 import { endWord } from './rhyme';
 
 export interface ProceduralProfile {
@@ -36,7 +36,7 @@ export function proceduralMemory(songs: SongPackage[]): ProceduralProfile {
     const lines = s.sections.flatMap((x) => x.lines);
     totalLines += lines.length;
     for (const l of lines) {
-      const k = rhymeKey(endWord(l));
+      const k = spellingRhymeKey(endWord(l));
       if (k) sounds.set(k, (sounds.get(k) ?? 0) + 1);
     }
   }

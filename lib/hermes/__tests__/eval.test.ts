@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { evaluateSong, evaluateGolden, renderEvalTable } from '../eval';
+import { runPipeline } from '../pipeline';
 import type { SongPackage } from '../types';
 
 // The GOLDEN SET — the committed demo songs + the flagship. If a change regresses
@@ -48,5 +49,13 @@ describe('eval harness (golden regression guard)', () => {
       sections: [{ label: 'Verse 1', lines: ['the same flat line here', 'the same flat line here', 'the same flat line here', 'the same flat line here'] }],
     };
     expect(evaluateSong(bad).pass).toBe(false);
+  });
+
+  it('flags a well-made song about the wrong thing', async () => {
+    const inputs = { ...golden[0].inputs, title: '', theme: 'dancing in the kitchen at 2am' };
+    const { pkg } = await runPipeline(inputs, { id: 'e', now: '2026-01-01T00:00:00Z', seed: 5 });
+    const coherence = (p: SongPackage) => evaluateSong(p).metrics.find((m) => m.name === 'thematic coherence')!;
+    expect(coherence(pkg).pass).toBe(true);
+    expect(coherence({ ...pkg, inputs: { ...inputs, theme: 'burying my father' } }).pass).toBe(false);
   });
 });

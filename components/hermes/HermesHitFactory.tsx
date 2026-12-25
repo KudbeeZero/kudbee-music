@@ -7,7 +7,7 @@ import { runPipeline } from '@/lib/hermes/pipeline';
 import { mockProviders } from '@/lib/hermes/providers/mockProviders';
 import { createClaudeLyricsProvider, ClaudeProviderError } from '@/lib/hermes/providers/claudeLyricsProvider';
 import { getClaudeKey, claudeEngineReady } from '@/lib/hermes/claudeKey';
-import { withChosenHook, withLyrics } from '@/lib/hermes/rescore';
+import { singHook, withLyrics } from '@/lib/hermes/rescore';
 import { keywords } from '@/lib/hermes/text';
 import { listSongs, saveSong, getSong, deleteSong, duplicateSong, renameSong, recordRecentlyViewed, priorSongsForOriginality, loadBannedWords, saveBannedWords, listAlbums, saveAlbum, deleteAlbum, loadTaste, recordTaste, type Taste } from '@/lib/hermes/storage';
 import { allAvoidWords, newLearnedExclusions } from '@/lib/hermes/memory';
@@ -219,7 +219,7 @@ export default function HermesHitFactory() {
     const giftPack = findOccasionPack(link.inputs.occasion);
     const who = link.inputs.audience.trim();
     if (giftPack && who) setGiftReveal({ pack: giftPack, who });
-    void run(link.inputs, { seed: link.seed, edits: link.edits });
+    void run(link.inputs, { seed: link.seed, edits: link.edits, writer: link.writer });
   }
 
   // On mobile/tablet the deck stacks (form/tools above the brain), so when a run
@@ -260,7 +260,7 @@ export default function HermesHitFactory() {
   // choose-your-lead-hook: re-pick the hook, re-score honestly, learn the pick as voice
   function chooseHook(h: HookOption) {
     if (!pkg || pkg.chosenHook?.text === h.text) return;
-    const updated = withChosenHook(pkg, h);
+    const updated = singHook(pkg, h, { bannedWords: banned, priorSongs: priorSongsForOriginality(pkg.id) });
     setTaste(recordTaste(keywords(h.text), []));
     setVaultWriteFailed(!saveSong(updated).persisted);
     setVault(listSongs());
@@ -271,7 +271,7 @@ export default function HermesHitFactory() {
     setPreset({ genre: pack.style.split(',')[0].trim(), mood: pack.description, references: `${pack.title} expansion — ${pack.hookGuidance}` });
   }
 
-  async function run(inputs: SongInputs, runOpts?: { forcedHook?: string; cognitionFeedback?: CritiqueKey[]; seed?: number; edits?: SharedLink['edits'] }) {
+  async function run(inputs: SongInputs, runOpts?: { forcedHook?: string; cognitionFeedback?: CritiqueKey[]; seed?: number; edits?: SharedLink['edits']; writer?: SharedLink['writer'] }) {
     setRunning(true);
     setDemoPlay(false);
     setPkg(null);
@@ -287,12 +287,14 @@ export default function HermesHitFactory() {
       const reproduce = runOpts?.seed !== undefined;
       // Compare against the vault, but never against earlier versions of THIS
       // song — regenerating the same title shouldn't read as copying itself.
-      const priorSongs = reproduce ? [] : priorSongsForOriginality().filter(
-        (s) => s.title.trim().toLowerCase() !== inputs.title.trim().toLowerCase(),
-      );
+      const vaultSongs = reproduce ? [] : priorSongsForOriginality();
+      const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+      const priorSongs = vaultSongs.filter((s) => !same(s.title, inputs.title) && !same(s.theme, inputs.theme));
+      // The writer does look at every version, so another take brings lines they haven't seen.
+      const usedLines = vaultSongs.flatMap((s) => s.finalLyrics.split('\n'));
       const seed = runOpts?.seed ?? ((Date.now() ^ (regenRef.current++ * 0x9e3779b1)) >>> 0);
       const bannedForRun = reproduce ? allAvoidWords(inputs.doNotUse ?? []) : banned;
-      const runOptions = { priorSongs, bannedWords: bannedForRun, seed, forcedHook: runOpts?.forcedHook, cognitionFeedback: runOpts?.cognitionFeedback };
+      const runOptions = { priorSongs, usedLines, writer: runOpts?.writer, bannedWords: bannedForRun, seed, forcedHook: runOpts?.forcedHook, cognitionFeedback: runOpts?.cognitionFeedback };
 
       // Claude Engine (bring-your-own-key): opt-in per visitor, per browser. Never
       // used to reproduce a shared song — a permalink must render identically for

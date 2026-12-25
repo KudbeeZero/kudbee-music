@@ -5,8 +5,8 @@ A complete **Hit Factory song package**, minted by the real pipeline
 anthem. This is the flagship example: it seeds the web app's empty state so a
 first-time visitor sees a finished, high-scoring package immediately.
 
-- **Banger score:** 99/100 · **Uniqueness:** 100/100
-- **Lead hook:** *"Every step a promise that I build"*
+- **Banger score:** 93/100 · **Uniqueness:** 100/100
+- **Lead hook:** *"I'm proving my worth the hard way"*
 
 ## See it in the app
 Open `/hermes` and click **"▶ See a finished example — Cold Hard Gold"**. The full

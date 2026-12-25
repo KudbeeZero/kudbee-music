@@ -51,7 +51,7 @@ describe('sharedSong — the recipient gets the song as it stands, not the first
   });
 
   it('refuses rather than sending a different song', async () => {
-    expect(await shareTokenFor(demoSong())).toBeNull(); // no seed
+    expect(await shareTokenFor({ ...demoSong(), seed: undefined })).toBeNull(); // hand-written or imported
     const pkg = await make();
     const huge = `[Verse]\n${'a very long line of words\n'.repeat(900)}`;
     expect(await shareTokenFor(withLyrics(pkg, huge, { bannedWords: [], priorSongs: [] }))).toBeNull();

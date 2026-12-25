@@ -20,112 +20,112 @@
   "conceptSummary": "Lo-Fi Soul Hip-Hop record for everyone grinding in the dark: working the graveyard shift to build a future nobody sees yet — delivered tired but relentless, quietly proud, voiced as weathered.",
   "hookOptions": [
     {
-      "text": "Still standing where the iron used to be",
-      "angle": "confessional one-liner",
-      "cadence": "on-beat and punchy",
-      "score": 94
-    },
-    {
-      "text": "For everyone, I grind through the nobody",
-      "angle": "anthem declaration",
+      "text": "I'm working the graveyard shift",
+      "angle": "your line, sung plain",
       "cadence": "floating melodic",
-      "score": 95
-    },
-    {
-      "text": "Ember, that's the only thing I kept",
-      "angle": "call-and-response chant",
-      "cadence": "bouncy triplets",
       "score": 93
     },
     {
-      "text": "I been steady but I never let it show",
-      "angle": "anthem declaration",
+      "text": "Working the graveyard shift",
+      "angle": "your words, straight",
       "cadence": "half-time, laid back",
-      "score": 81
+      "score": 97
     },
     {
-      "text": "This one's for the bridge that raised me",
-      "angle": "call-and-response chant",
+      "text": "Still working the graveyard shift",
+      "angle": "your words, straight",
       "cadence": "half-time, laid back",
-      "score": 92
+      "score": 96
+    },
+    {
+      "text": "Nobody sees the night shift",
+      "angle": "what you’d say after",
+      "cadence": "bouncy triplets",
+      "score": 70
+    },
+    {
+      "text": "Somebody's gotta keep the lights on",
+      "angle": "what you’d say after",
+      "cadence": "bouncy triplets",
+      "score": 74
     }
   ],
   "chosenHook": {
-    "text": "For everyone, I grind through the nobody",
-    "angle": "anthem declaration",
-    "cadence": "floating melodic",
-    "score": 95
+    "text": "Working the graveyard shift",
+    "angle": "your words, straight",
+    "cadence": "half-time, laid back",
+    "score": 97
   },
   "sections": [
     {
       "label": "Intro",
       "lines": [
-        "Everyone, this one's for you"
+        "This one's for everyone grinding in the dark"
       ]
     },
     {
       "label": "Hook",
       "lines": [
-        "For everyone, I grind through the nobody",
-        "For everyone, I grind through the nobody",
-        "All this ember, I earned it slow",
-        "For everyone, I grind through the nobody"
+        "Working the graveyard shift",
+        "Clock me in and then clock me out",
+        "Working the graveyard shift",
+        "This is what love is really about"
       ]
     },
     {
       "label": "Verse 1",
       "lines": [
-        "All I had was graveyard and the day",
-        "They handed me iron instead of the way",
-        "Grew up on shift, chasing the name",
-        "Nothing in my hands but future and the frame"
+        "The vending machine ate my last dollar bill",
+        "I ate a cold sandwich against the sill",
+        "They sleep upstairs while I'm hauling the freight",
+        "I read them a story by phone around eight"
       ]
     },
     {
       "label": "Hook",
       "lines": [
-        "For everyone, I grind through the nobody",
-        "For everyone, I grind through the nobody",
-        "All this ember, I earned it slow",
-        "For everyone, I grind through the nobody"
+        "Working the graveyard shift",
+        "Clock me in and then clock me out",
+        "Working the graveyard shift",
+        "This is what love is really about"
       ]
     },
     {
       "label": "Verse 2",
       "lines": [
-        "Took that shift and turned it to a frame",
-        "Everything changed, traded nobody for the name",
-        "Put the future down, reaching for the glow",
-        "Now I survive the graveyard into the flow"
+        "I sleep in the day with a sheet on the pane",
+        "I dream about nothing, I dream about rain",
+        "They don't know my name, but they'd know if I quit",
+        "The whole thing would stop and they'd notice it"
       ]
     },
     {
       "label": "Bridge",
       "lines": [
-        "Made my peace with future and the day",
-        "Looking back, the future was always the way"
+        "I don't need a statue, I don't need a prize",
+        "I need eight hours and two closed eyes"
       ]
     },
     {
       "label": "Hook",
       "lines": [
-        "For everyone, I grind through the nobody",
-        "For everyone, I grind through the nobody",
-        "All this ember, I earned it slow",
-        "For everyone, I grind through the nobody"
+        "Working the graveyard shift",
+        "Clock me in and then clock me out",
+        "Working the graveyard shift",
+        "This is what love is really about"
       ]
     },
     {
       "label": "Hook",
       "lines": [
-        "For everyone, I grind through the nobody",
-        "And everyone know I hold on for it",
-        "For everyone, I grind through the nobody",
-        "For everyone, I grind through the nobody"
+        "Working the graveyard shift",
+        "I'm not on the poster, I'm not on the sign",
+        "Working the graveyard shift",
+        "Look at the work and you'll see that it's mine"
       ]
     }
   ],
-  "finalLyrics": "[Intro]\nEveryone, this one's for you\n\n[Hook]\nFor everyone, I grind through the nobody\nFor everyone, I grind through the nobody\nAll this ember, I earned it slow\nFor everyone, I grind through the nobody\n\n[Verse 1]\nAll I had was graveyard and the day\nThey handed me iron instead of the way\nGrew up on shift, chasing the name\nNothing in my hands but future and the frame\n\n[Hook]\nFor everyone, I grind through the nobody\nFor everyone, I grind through the nobody\nAll this ember, I earned it slow\nFor everyone, I grind through the nobody\n\n[Verse 2]\nTook that shift and turned it to a frame\nEverything changed, traded nobody for the name\nPut the future down, reaching for the glow\nNow I survive the graveyard into the flow\n\n[Bridge]\nMade my peace with future and the day\nLooking back, the future was always the way\n\n[Hook]\nFor everyone, I grind through the nobody\nFor everyone, I grind through the nobody\nAll this ember, I earned it slow\nFor everyone, I grind through the nobody\n\n[Hook]\nFor everyone, I grind through the nobody\nAnd everyone know I hold on for it\nFor everyone, I grind through the nobody\nFor everyone, I grind through the nobody",
+  "finalLyrics": "[Intro]\nThis one's for everyone grinding in the dark\n\n[Hook]\nWorking the graveyard shift\nClock me in and then clock me out\nWorking the graveyard shift\nThis is what love is really about\n\n[Verse 1]\nThe vending machine ate my last dollar bill\nI ate a cold sandwich against the sill\nThey sleep upstairs while I'm hauling the freight\nI read them a story by phone around eight\n\n[Hook]\nWorking the graveyard shift\nClock me in and then clock me out\nWorking the graveyard shift\nThis is what love is really about\n\n[Verse 2]\nI sleep in the day with a sheet on the pane\nI dream about nothing, I dream about rain\nThey don't know my name, but they'd know if I quit\nThe whole thing would stop and they'd notice it\n\n[Bridge]\nI don't need a statue, I don't need a prize\nI need eight hours and two closed eyes\n\n[Hook]\nWorking the graveyard shift\nClock me in and then clock me out\nWorking the graveyard shift\nThis is what love is really about\n\n[Hook]\nWorking the graveyard shift\nI'm not on the poster, I'm not on the sign\nWorking the graveyard shift\nLook at the work and you'll see that it's mine",
   "production": {
     "tempoBpm": 82,
     "drums": "boom-bap with dusty snares",
@@ -176,62 +176,62 @@
       "label": "Hook hit",
       "startHint": "first chorus",
       "durationSec": 15,
-      "caption": "“For everyone, I grind through the nobody” 🎧 #newmusic",
-      "hookLine": "For everyone, I grind through the nobody"
+      "caption": "“Working the graveyard shift” 🎧 #newmusic",
+      "hookLine": "Working the graveyard shift"
     },
     {
       "label": "Verse opener",
       "startHint": "verse 1, bar 1",
       "durationSec": 12,
       "caption": "the story starts here 👀",
-      "hookLine": "All I had was graveyard and the day"
+      "hookLine": "The vending machine ate my last dollar bill"
     },
     {
       "label": "Bridge turn",
       "startHint": "bridge",
       "durationSec": 18,
       "caption": "wait for it…",
-      "hookLine": "Made my peace with future and the day"
+      "hookLine": "I don't need a statue, I don't need a prize"
     }
   ],
-  "promoCaption": "“For everyone, I grind through the nobody” — new one for everyone grinding in the dark. #working #graveyard #lo-fisoulhip-hop",
+  "promoCaption": "“Working the graveyard shift” — new one for everyone grinding in the dark. #working #graveyard #lo-fisoulhip-hop",
   "uniqueness": {
     "score": 100,
     "flags": [
       {
         "kind": "repeated-hook",
-        "detail": "hook line repeats 12× — consider varying one word",
-        "line": "For everyone, I grind through the nobody"
+        "detail": "hook line repeats 8× — consider varying one word",
+        "line": "Working the graveyard shift"
       }
     ],
     "fingerprints": [
-      "4e5eaf26",
-      "d3f64919",
-      "d3f64919",
-      "b38e4ab1",
-      "d3f64919",
-      "3d87fe62",
-      "71e0902c",
-      "c8493cab",
-      "ba995488",
-      "d3f64919",
-      "d3f64919",
-      "b38e4ab1",
-      "d3f64919",
-      "40555138",
-      "c2146e24",
-      "e8772b22",
-      "952d5043",
-      "a301c7a7",
-      "740ab79d",
-      "d3f64919",
-      "d3f64919",
-      "b38e4ab1",
-      "d3f64919",
-      "d3f64919",
-      "bd82375d",
-      "d3f64919",
-      "d3f64919"
+      "51428a71",
+      "23239f86",
+      "e749238c",
+      "23239f86",
+      "27e8029b",
+      "16917dd",
+      "3c012ee4",
+      "37608bf3",
+      "9f0ca6d",
+      "23239f86",
+      "e749238c",
+      "23239f86",
+      "27e8029b",
+      "7d98f409",
+      "8e11c534",
+      "7d0ddde1",
+      "e2b71711",
+      "16e5b47d",
+      "d361db05",
+      "23239f86",
+      "e749238c",
+      "23239f86",
+      "27e8029b",
+      "23239f86",
+      "689e555b",
+      "23239f86",
+      "ff409f06"
     ],
     "bannedWordsHit": [],
     "rewriteSuggestions": []
@@ -308,48 +308,48 @@
       "id": "hooksmith",
       "name": "Hooksmith",
       "status": "done",
-      "finding": "Lead hook: \"For everyone, I grind through the nobody\"",
+      "finding": "Lead hook: \"Working the graveyard shift\"",
       "confidence": 95,
       "warnings": [],
       "suggestedNextAction": "Build verses from the lead hook.",
       "data": {
         "hookOptions": [
           {
-            "text": "Still standing where the iron used to be",
-            "angle": "confessional one-liner",
-            "cadence": "on-beat and punchy",
-            "score": 94
-          },
-          {
-            "text": "For everyone, I grind through the nobody",
-            "angle": "anthem declaration",
+            "text": "I'm working the graveyard shift",
+            "angle": "your line, sung plain",
             "cadence": "floating melodic",
-            "score": 95
-          },
-          {
-            "text": "Ember, that's the only thing I kept",
-            "angle": "call-and-response chant",
-            "cadence": "bouncy triplets",
             "score": 93
           },
           {
-            "text": "I been steady but I never let it show",
-            "angle": "anthem declaration",
+            "text": "Working the graveyard shift",
+            "angle": "your words, straight",
             "cadence": "half-time, laid back",
-            "score": 81
+            "score": 97
           },
           {
-            "text": "This one's for the bridge that raised me",
-            "angle": "call-and-response chant",
+            "text": "Still working the graveyard shift",
+            "angle": "your words, straight",
             "cadence": "half-time, laid back",
-            "score": 92
+            "score": 96
+          },
+          {
+            "text": "Nobody sees the night shift",
+            "angle": "what you’d say after",
+            "cadence": "bouncy triplets",
+            "score": 70
+          },
+          {
+            "text": "Somebody's gotta keep the lights on",
+            "angle": "what you’d say after",
+            "cadence": "bouncy triplets",
+            "score": 74
           }
         ],
         "chosenHook": {
-          "text": "For everyone, I grind through the nobody",
-          "angle": "anthem declaration",
-          "cadence": "floating melodic",
-          "score": 95
+          "text": "Working the graveyard shift",
+          "angle": "your words, straight",
+          "cadence": "half-time, laid back",
+          "score": 97
         }
       }
     },
@@ -366,68 +366,68 @@
           {
             "label": "Intro",
             "lines": [
-              "Everyone, this one's for you"
+              "This one's for everyone grinding in the dark"
             ]
           },
           {
             "label": "Hook",
             "lines": [
-              "For everyone, I grind through the nobody",
-              "For everyone, I grind through the nobody",
-              "All this ember, I earned it slow",
-              "For everyone, I grind through the nobody"
+              "Working the graveyard shift",
+              "Clock me in and then clock me out",
+              "Working the graveyard shift",
+              "This is what love is really about"
             ]
           },
           {
             "label": "Verse 1",
             "lines": [
-              "All I had was graveyard and the day",
-              "They handed me iron instead of the way",
-              "Grew up on shift, chasing the name",
-              "Nothing in my hands but future and the frame"
+              "The vending machine ate my last dollar bill",
+              "I ate a cold sandwich against the sill",
+              "They sleep upstairs while I'm hauling the freight",
+              "I read them a story by phone around eight"
             ]
           },
           {
             "label": "Hook",
             "lines": [
-              "For everyone, I grind through the nobody",
-              "For everyone, I grind through the nobody",
-              "All this ember, I earned it slow",
-              "For everyone, I grind through the nobody"
+              "Working the graveyard shift",
+              "Clock me in and then clock me out",
+              "Working the graveyard shift",
+              "This is what love is really about"
             ]
           },
           {
             "label": "Verse 2",
             "lines": [
-              "Took that shift and turned it to a frame",
-              "Everything changed, traded nobody for the name",
-              "Put the future down, reaching for the glow",
-              "Now I survive the graveyard into the flow"
+              "I sleep in the day with a sheet on the pane",
+              "I dream about nothing, I dream about rain",
+              "They don't know my name, but they'd know if I quit",
+              "The whole thing would stop and they'd notice it"
             ]
           },
           {
             "label": "Bridge",
             "lines": [
-              "Made my peace with future and the day",
-              "Looking back, the future was always the way"
+              "I don't need a statue, I don't need a prize",
+              "I need eight hours and two closed eyes"
             ]
           },
           {
             "label": "Hook",
             "lines": [
-              "For everyone, I grind through the nobody",
-              "For everyone, I grind through the nobody",
-              "All this ember, I earned it slow",
-              "For everyone, I grind through the nobody"
+              "Working the graveyard shift",
+              "Clock me in and then clock me out",
+              "Working the graveyard shift",
+              "This is what love is really about"
             ]
           },
           {
             "label": "Hook",
             "lines": [
-              "For everyone, I grind through the nobody",
-              "And everyone know I hold on for it",
-              "For everyone, I grind through the nobody",
-              "For everyone, I grind through the nobody"
+              "Working the graveyard shift",
+              "I'm not on the poster, I'm not on the sign",
+              "Working the graveyard shift",
+              "Look at the work and you'll see that it's mine"
             ]
           }
         ]
@@ -523,7 +523,7 @@
       "finding": "Uniqueness 100/100 · 1 flag(s).",
       "confidence": 90,
       "warnings": [
-        "hook line repeats 12× — consider varying one word"
+        "hook line repeats 8× — consider varying one word"
       ],
       "suggestedNextAction": "Clean — proceed.",
       "data": {
@@ -532,38 +532,38 @@
           "flags": [
             {
               "kind": "repeated-hook",
-              "detail": "hook line repeats 12× — consider varying one word",
-              "line": "For everyone, I grind through the nobody"
+              "detail": "hook line repeats 8× — consider varying one word",
+              "line": "Working the graveyard shift"
             }
           ],
           "fingerprints": [
-            "4e5eaf26",
-            "d3f64919",
-            "d3f64919",
-            "b38e4ab1",
-            "d3f64919",
-            "3d87fe62",
-            "71e0902c",
-            "c8493cab",
-            "ba995488",
-            "d3f64919",
-            "d3f64919",
-            "b38e4ab1",
-            "d3f64919",
-            "40555138",
-            "c2146e24",
-            "e8772b22",
-            "952d5043",
-            "a301c7a7",
-            "740ab79d",
-            "d3f64919",
-            "d3f64919",
-            "b38e4ab1",
-            "d3f64919",
-            "d3f64919",
-            "bd82375d",
-            "d3f64919",
-            "d3f64919"
+            "51428a71",
+            "23239f86",
+            "e749238c",
+            "23239f86",
+            "27e8029b",
+            "16917dd",
+            "3c012ee4",
+            "37608bf3",
+            "9f0ca6d",
+            "23239f86",
+            "e749238c",
+            "23239f86",
+            "27e8029b",
+            "7d98f409",
+            "8e11c534",
+            "7d0ddde1",
+            "e2b71711",
+            "16e5b47d",
+            "d361db05",
+            "23239f86",
+            "e749238c",
+            "23239f86",
+            "27e8029b",
+            "23239f86",
+            "689e555b",
+            "23239f86",
+            "ff409f06"
           ],
           "bannedWordsHit": [],
           "rewriteSuggestions": []
@@ -611,22 +611,22 @@
             "label": "Hook hit",
             "startHint": "first chorus",
             "durationSec": 15,
-            "caption": "“For everyone, I grind through the nobody” 🎧 #newmusic",
-            "hookLine": "For everyone, I grind through the nobody"
+            "caption": "“Working the graveyard shift” 🎧 #newmusic",
+            "hookLine": "Working the graveyard shift"
           },
           {
             "label": "Verse opener",
             "startHint": "verse 1, bar 1",
             "durationSec": 12,
             "caption": "the story starts here 👀",
-            "hookLine": "All I had was graveyard and the day"
+            "hookLine": "The vending machine ate my last dollar bill"
           },
           {
             "label": "Bridge turn",
             "startHint": "bridge",
             "durationSec": 18,
             "caption": "wait for it…",
-            "hookLine": "Made my peace with future and the day"
+            "hookLine": "I don't need a statue, I don't need a prize"
           }
         ]
       }
@@ -635,7 +635,7 @@
       "id": "ar-judge",
       "name": "A&R Judge",
       "status": "done",
-      "finding": "Banger 93/100 · crave-ability 75/100 — Certified banger — ship it.",
+      "finding": "Banger 93/100 · crave-ability 93/100 — Certified banger — ship it.",
       "confidence": 82,
       "warnings": [],
       "suggestedNextAction": "Green-light.",
@@ -652,12 +652,12 @@
           "verdict": "Certified banger — ship it."
         },
         "crave": {
-          "score": 75,
+          "score": 93,
           "factors": {
             "returns": 1,
-            "mutation": 0.5,
-            "brevity": 0.75,
-            "singability": 0.71
+            "mutation": 1,
+            "brevity": 1,
+            "singability": 0.63
           },
           "note": "Compulsive — you'll want it again."
         }
@@ -705,7 +705,7 @@
     }
   ],
   "cognition": {
-    "firstThought": "For everyone, I grind through the nobody",
+    "firstThought": "Working the graveyard shift",
     "secondThought": [
       {
         "key": "true",

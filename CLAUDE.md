@@ -197,7 +197,7 @@ This lets Claude generate the right command upfront instead of learning via tria
 ## Status board
 
 <!-- STATUS:BEGIN generated: edit brain/roadmap.json, then GEN_DOCS=1 npx vitest run status -->
-**📊 Status board:** ✅ 102 shipped · 🔨 3 in build · 💤 11 queued (116 tracked) — full tables in [`STATUS.md`](STATUS.md), source of truth [`brain/roadmap.json`](brain/roadmap.json).
+**📊 Status board:** ✅ 103 shipped · 🔨 3 in build · 💤 11 queued (117 tracked) — full tables in [`STATUS.md`](STATUS.md), source of truth [`brain/roadmap.json`](brain/roadmap.json).
 <!-- STATUS:END -->
 
 ## Memory layers — where the brain keeps things
@@ -219,7 +219,8 @@ table is the top-level index across *all* memory tiers, folder pages included.
 | Long-term semantic taste | `brain/memory.json` → `lib/hermes/memory.ts` |
 | Craft-DNA archetypes | `brain/personas.json` → `lib/hermes/personas.ts` |
 | Community steering | `brain/crossroads.json` → `lib/hermes/crossroads.ts` |
-| Vocabulary cortex | `brain/lexicon/core.json` → `lib/hermes/lexicon.ts` |
+| Vocabulary cortex | `brain/lexicon/core.json` (word bank) + `brain/lexicon/sounds.json` (how words rhyme) → `lib/hermes/lexicon.ts` |
+| Songbook (the free writer's hand-written couplets; **shipped lines are frozen**, share links are rebuilt from them) | `brain/songbook.json` → `lib/hermes/songbook.ts` — see `docs/songbook.md` |
 | Pattern packs (form + rhyme-scheme presets) | `brain/patternPacks.json` → `lib/hermes/patternPacks.ts` — see `docs/pattern-packs.md` |
 | Occasion packs (holiday/life-moment lexicon + dedication) | `brain/occasionPacks.json` → `lib/hermes/occasionPacks.ts` |
 | WIFI DJ UI design language (Hit Factory web-UI visual rules, gaps backlog, agent learnings log) | `brain/uiDesignLanguage.json` → read/updated by the `hermes-ui` agent (`.claude/agents/hermes-ui.md`) |
@@ -238,7 +239,7 @@ table is the top-level index across *all* memory tiers, folder pages included.
 | Lightning Engine BYOK endpoint (browser, visitor's own) | localStorage `hermes.lightningEndpoint.v1`, `hermes.lightningApiKey.v1` via `lib/hermes/lightningKey.ts` — same shape as Claude's slot, never sent to any server we control |
 | Rack first-visit explainer flag (browser) | localStorage `hermes.rackTourSeen.v1` via `lib/hermes/rackTour.ts` — a plain one-time "seen it" flag, same idiom as `storage.ts`'s `scribeTourSeen` |
 | Session RAM | `lib/hermes/workingMemory.ts` (decays + consolidates, in-memory) |
-| Docs index | `docs/` — hit-factory, brain-wiring (generated from brainMap — regen `GEN_DOCS=1 npx vitest run wiring`), mobile, share, og-unfurl, accounts, nft-standard, claude-engine, runway-plan, lightning-plan, pattern-packs, watchdog |
+| Docs index | `docs/` — hit-factory, brain-wiring (generated from brainMap — regen `GEN_DOCS=1 npx vitest run wiring`), mobile, share, og-unfurl, accounts, nft-standard, songbook, claude-engine, runway-plan, lightning-plan, pattern-packs, watchdog |
 
 ## Maintenance
 

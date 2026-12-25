@@ -30,8 +30,8 @@
 | **Default-Mode Network** | Considered 3 divergent angles, incl. “Tell "loving" through a letter you'll never send”. |
 | &nbsp;&nbsp;↳ mPFC drift | Wandered 3 divergent angles before focusing. |
 | &nbsp;&nbsp;↳ Thermal signature | Colors the live scan by the kind of artist you are. |
-| **Generative (right hemisphere)** | Wrote the hook from 5 candidates → “Tell ones I made it out the distance”. |
-| &nbsp;&nbsp;↳ Hook furnace | Forged 5 candidates → “Tell ones I made it out the distance”. |
+| **Generative (right hemisphere)** | Wrote the hook from 5 candidates → “I'm loving someone across distance”. |
+| &nbsp;&nbsp;↳ Hook furnace | Forged 5 candidates → “I'm loving someone across distance”. |
 | &nbsp;&nbsp;↳ Persona overlay | 6 anonymized craft-DNA archetypes on tap. |
 | &nbsp;&nbsp;↳ Voice mirror | Compares each song to your learned voice (in the studio, from your vault). |
 | &nbsp;&nbsp;↳ Imagery studio | Cover prompt drafted: “Album cover, square 1:1. Cinematic, aching,…”. |
@@ -41,8 +41,8 @@
 | &nbsp;&nbsp;↳ Safety screen | 0 famous-phrase flags on the lead hook. |
 | &nbsp;&nbsp;↳ Hook council | Ranked 5 hooks across challenge · crave · confidence. |
 | &nbsp;&nbsp;↳ Semantic auditor _(CLI lane)_ | Meaning-level paraphrase check — runs in the CLI eval lane. |
-| **Reward circuit** | Crave-ability 77/100 (returns 1, mutation 0.5, brevity 0.75, singability 0.8) — Compulsive — you'll want it again. |
-| &nbsp;&nbsp;↳ VTA spark | Crave-ability 77/100 — Compulsive — you'll want it again. |
+| **Reward circuit** | Crave-ability 95/100 (returns 1, mutation 1, brevity 1, singability 0.76) — Compulsive — you'll want it again. |
+| &nbsp;&nbsp;↳ VTA spark | Crave-ability 95/100 — Compulsive — you'll want it again. |
 | &nbsp;&nbsp;↳ OFC valuation | Turns your profile into reward-guided next moves (studio). |
 | **Decision (corpus callosum)** | A&R verdict: Certified banger — ship it. (93/100). The artist gets the final choice. |
 | &nbsp;&nbsp;↳ dlPFC writers-room | 9-step craft process on call. |
@@ -61,9 +61,9 @@
 
 ## 🎯 The result
 
-- **Lead hook:** “Tell ones I made it out the distance” _(chosen from 5 candidates)_
+- **Lead hook:** “I'm loving someone across distance” _(chosen from 5 candidates)_
 - **Rhyme:** scheme AABB, 100% density
-- **Crave-ability:** 77/100
+- **Crave-ability:** 95/100
 - **Originality:** 100/100
 - **Banger score:** **93/100** — _Certified banger — ship it._
 

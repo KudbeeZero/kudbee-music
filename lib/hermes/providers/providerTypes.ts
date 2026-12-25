@@ -10,7 +10,8 @@ export interface LyricsProvider {
   readonly id: string;
   readonly live: boolean; // false = mock/local
   generateHooks(inputs: SongInputs, count: number, seed?: number, bannedWords?: string[]): Promise<HookOption[]>;
-  generateSections(inputs: SongInputs, hook: HookOption, seed?: number, bannedWords?: string[]): Promise<SongSection[]>;
+  /** `usedLines`: lyrics this artist already has, so a local writer can avoid repeating itself. */
+  generateSections(inputs: SongInputs, hook: HookOption, seed?: number, bannedWords?: string[], usedLines?: string[]): Promise<SongSection[]>;
 }
 
 export interface AudioProvider {

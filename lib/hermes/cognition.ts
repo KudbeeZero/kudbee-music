@@ -7,6 +7,7 @@ import type { SongInputs, HookOption, Critique, Deliberation, CritiqueKey } from
 import { keywords } from './text';
 import { isClear } from './safety';
 import { hasInternalRhyme } from './rhyme';
+import { spellingRhymeKey } from './lexicon';
 
 // Types live in types.ts so the SongPackage can carry a Deliberation without an import
 // cycle. Re-exported here for existing call sites.
@@ -25,7 +26,8 @@ export function deliberate(proposal: string, inputs: SongInputs): Deliberation {
   const isTrue = themeKw.some((k) => text.toLowerCase().includes(k));
   const isOriginal = isClear(text);
   // "earns it" — carries craft: some length + internal rhyme or a concrete image
-  const earnsIt = words.length >= 4 && (hasInternalRhyme(text) || themeKw.some((k) => text.toLowerCase().includes(k)));
+  // By spelling, as it always has: this picks the hook, and sent links must pick the same one.
+  const earnsIt = words.length >= 4 && (hasInternalRhyme(text, spellingRhymeKey) || themeKw.some((k) => text.toLowerCase().includes(k)));
 
   const secondThought: Critique[] = [
     { key: 'true', question: 'Is it true to the brief?', passes: isTrue, note: isTrue ? 'references the theme' : 'feels generic — tie it to the story' },
