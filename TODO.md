@@ -559,6 +559,22 @@ Board** governance / Solana / token / NFT layer integrates with this engine via 
 later (kept out of this repo's core so it stays free + local).
 
 ## ✅ Shipped (newest first)
+- [x] **🎧 The Band + the Stage — press play and hear the song (roadmap 3.7)** — about 100
+      features in, the song factory had never made a sound. `lib/hermes/band.ts` reads a
+      finished package like a session player reads a chart: key, chords, one of 10 genre
+      grooves, bassline, and a guide melody that sings the real lyrics syllable by syllable
+      (pure, seeded, derived — never stored on the package). `lib/hermes/bandPlayer.ts`
+      synthesizes it with Web Audio only ($0, no deps, no samples). `SongStage.tsx` tops the
+      studio: karaoke words, seekable waveform, section jumps, stem mutes, WAV download, a
+      mini-player once you scroll away, and a compact cut in the landing playground. Opening
+      or generating a song now lands you on it instead of mid-page; stacked layouts show the
+      song's panels before the empty form. **Bugs found on the way:** the export toolbar
+      stretched phones to 549px and pushed the bottom nav off-screen whenever a song was open
+      — `mobile-matrix` missed it because it never opened a song and compared against
+      `innerWidth` (which grows with the overflow), both fixed; hooks could carry the brief's
+      punctuation ("For yourself,, I pray…"); songs with no audience opened with "Mine, this
+      one's for you" (now "My people, …"). Mix levels were set by measurement (LUFS per stem,
+      spectrum), **not by ear — a human listen is still worth doing.** _(this PR)_
 - [x] **🎛️ Rack visual overhaul + public "What's Coming" page (roadmap 11.3–11.5)** —
       founder ask: teach-the-rack onboarding, a "made of metal" rack-mount look with a
       decorative power unit, clean up the duplicated Claude/Lightning key-entry flow, and a

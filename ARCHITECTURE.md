@@ -98,6 +98,9 @@ a real module or vault file. See the generated wiring diagram + atlas tables:
   artist is becoming; the Brain-Scan thermal signature; the dNFT-ready signature.
 - `trace.ts`, `traceHtml.ts` — "show your work": per-region generation trace →
   committable markdown **and** a self-contained interactive HTML explorer.
+- `band.ts`, `bandPlayer.ts` — the Band: `arrangeSong(pkg)` derives a deterministic score (key,
+  chords, groove, bass, a guide melody sung from the real lyrics) and the player synthesizes it
+  with Web Audio. Derived, never stored on the `SongPackage`. UI: `SongStage.tsx`.
 - `suno.ts`, `album.ts`, `expansionPacks.ts`, `engines.ts` — Suno export, albums,
   production presets, the upgradeable engine "rack."
 - `recommend.ts`, `crossroads.ts`, `personas.ts` — recommendations, community steering, personas.

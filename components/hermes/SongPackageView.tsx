@@ -1,10 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { HookOption, SongPackage, CritiqueKey } from '@/lib/hermes/types';
 import { deliberationForHook } from '@/lib/hermes/cognition';
 import { buildTrace } from '@/lib/hermes/trace';
 import { renderTraceHtml } from '@/lib/hermes/traceHtml';
+import { arrangeSong, clockTime } from '@/lib/hermes/band';
 import { sunoStyle, sunoLyrics, sunoTrack } from '@/lib/hermes/suno';
 import { songMarkdown } from '@/lib/hermes/markdownExport';
 import { encodeShare, shareUrl, giftMessage } from '@/lib/hermes/shareLink';
@@ -39,15 +40,13 @@ export default function SongPackageView({ pkg, onSaveEdit, onChooseHook, onRegen
   // lead hook, sitting alongside the existing flat list rather than replacing it.
   const [battleMode, setBattleMode] = useState(false);
 
-  // A rough length estimate, not a claim of precision — 2 bars/line in 4/4 time at
-  // the production tempo is a common songwriting rule of thumb, not a measurement.
   const lineCount = pkg.sections.reduce((n, s) => n + s.lines.length, 0);
   const wordCount = pkg.sections.reduce(
     (n, s) => n + s.lines.reduce((m, l) => m + (l.trim() ? l.trim().split(/\s+/).length : 0), 0),
     0,
   );
-  const estSeconds = Math.round(lineCount * 2 * (240 / pkg.production.tempoBpm));
-  const estRuntime = `${Math.floor(estSeconds / 60)}:${String(estSeconds % 60).padStart(2, '0')}`;
+  // The length of the band's actual arrangement — the same number the Stage's clock shows.
+  const estRuntime = useMemo(() => clockTime(arrangeSong(pkg).duration), [pkg]);
 
   function saveText(text: string) {
     onSaveEdit?.(text);
@@ -195,10 +194,10 @@ export default function SongPackageView({ pkg, onSaveEdit, onChooseHook, onRegen
         id="song-toolbar"
         className={`${styles.panelTitle} ${styles.flowFocus}`}
         data-active={flowStage === 'release'}
-        style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
+        style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'space-between', alignItems: 'center' }}
       >
         <span>Song Package · “{pkg.title}” · v{pkg.version}</span>
-        <span style={{ display: 'flex', gap: 6 }}>
+        <span style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
           {shareable && (
             <button
               className={styles.copyBtn}
@@ -288,7 +287,7 @@ export default function SongPackageView({ pkg, onSaveEdit, onChooseHook, onRegen
         <div className={styles.pkgLabel}>
           Final lyrics
           <span className={styles.hint} style={{ marginLeft: 8, textTransform: 'none', letterSpacing: 'normal', fontWeight: 400 }}>
-            {wordCount} words · {lineCount} lines · ~{estRuntime} <span title="Rough estimate: 2 bars/line at the production tempo, not a measurement">(est.)</span>
+            {wordCount} words · {lineCount} lines · <span title="How long the band's arrangement runs">{estRuntime}</span>
           </span>
           {onSaveEdit && !editing && (
             <button className={styles.copyBtn} onClick={() => { setDraft(rawLyrics); setRawMode(false); setEditing(true); }}>edit</button>

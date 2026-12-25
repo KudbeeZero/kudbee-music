@@ -19,6 +19,7 @@ import SongLabForm from './SongLabForm';
 import AgentBoard from './AgentBoard';
 import Council from './Council';
 import SongPackageView from './SongPackageView';
+import SongStage from './SongStage';
 import Studio from './Studio';
 import BottomNav from './BottomNav';
 import YourAgent from './YourAgent';
@@ -97,6 +98,14 @@ export default function HermesHitFactory() {
     return unsub;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  // Bumped whenever a finished song is put on screen (generated, opened, demoed). The Stage
+  // sits at the top of the page, so arriving means going there — not wherever the previous
+  // view happened to be scrolled to. Edits don't bump it, so saving never moves the page.
+  const [arrival, setArrival] = useState(0);
+  const [demoPlay, setDemoPlay] = useState(false);
+  useEffect(() => {
+    if (arrival) window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [arrival]);
   const stageRef = useRef<HTMLDivElement>(null);     // the brain/result column (scroll target on mobile)
   // Measured so the sticky Studio Flow rail (phone-only) can sit flush under the sticky
   // header instead of overlapping it — the header wraps to a different height depending
@@ -247,6 +256,7 @@ export default function HermesHitFactory() {
 
   async function run(inputs: SongInputs, runOpts?: { forcedHook?: string; cognitionFeedback?: CritiqueKey[]; seed?: number }) {
     setRunning(true);
+    setDemoPlay(false);
     setPkg(null);
     setOutputs({});
     setError(null);
@@ -305,6 +315,7 @@ export default function HermesHitFactory() {
       const { song: saved, persisted } = saveSong(result);
       setVaultWriteFailed(!persisted);
       setPkg(saved);
+      setArrival((n) => n + 1);
       setVault(listSongs());
       // consolidate short-term → long-term: the session's salient words become voice
       const { keep } = wm.consolidate();
@@ -331,6 +342,8 @@ export default function HermesHitFactory() {
     setVault(listSongs());
     setError(null);
     setPkg(s);
+    setDemoPlay(true);
+    setArrival((n) => n + 1);
     const map: Record<string, AgentOutput> = {};
     for (const o of s.agentOutputs) map[o.id] = o;
     setOutputs(map);
@@ -351,6 +364,8 @@ export default function HermesHitFactory() {
     if (!s) return;
     recordRecentlyViewed(id);
     setPkg(s);
+    setDemoPlay(false);
+    setArrival((n) => n + 1);
     const map: Record<string, AgentOutput> = {};
     for (const o of s.agentOutputs) map[o.id] = o;
     setOutputs(map);
@@ -523,11 +538,11 @@ export default function HermesHitFactory() {
               Describe a song — a feeling, a story, a genre. {AGENT_DEFINITIONS.length} cross-checking
               agents turn it into a complete original package: hooks, lyrics, production, and a Suno prompt.
             </p>
-            <div id="song-lab-anchor"><SongLabForm running={running} onRun={run} preset={preset} /></div>
-            <div className={styles.composeDivider}>or</div>
             <div className={styles.composeDemo}>
-              <button className={styles.ghostBtn} onClick={loadDemo}>▶ See a finished example — “Cold Hard Gold” (99/100)</button>
+              <button className={styles.navPrimary} onClick={loadDemo}>▶ Hear a finished song: “Cold Hard Gold”</button>
             </div>
+            <div className={styles.composeDivider}>or write your own</div>
+            <div id="song-lab-anchor" style={{ marginTop: 18 }}><SongLabForm running={running} onRun={run} preset={preset} /></div>
             {/* Bring-your-own-Claude-key up front — enter it here and your very first
                 song generates with your own Claude brain, no throwaway song first. */}
             <div style={{ marginTop: 18, textAlign: 'left' }}>
@@ -537,16 +552,26 @@ export default function HermesHitFactory() {
         </div>
       ) : (
       <>
-      {/* pipeline rail */}
-      <div className={styles.rail}>
+      {pkg && (
+        <SongStage
+          key={pkg.id}
+          pkg={pkg}
+          autoPlay={demoPlay}
+          animate={device.ui.animation === 'full'}
+          dock={device.ui.singleColumn}
+        />
+      )}
+
+      {/* pipeline rail — live progress only; once a song exists the Agent Board carries it */}
+      {running && <div className={styles.rail}>
         {AGENT_DEFINITIONS.map((d) => (
           <span key={d.id} className={styles.railDot} data-on={outputs[d.id]?.status ?? 'idle'}>
             <span className={styles.statusPip} data-status={outputs[d.id]?.status ?? 'idle'} />
             {d.name.replace('HERMES ', '')}
           </span>
         ))}
-        {running && <span className={styles.railDot}>{doneCount}/{AGENT_DEFINITIONS.length}</span>}
-      </div>
+        <span className={styles.railDot}>{doneCount}/{AGENT_DEFINITIONS.length}</span>
+      </div>}
 
       {pkg && (
         <div

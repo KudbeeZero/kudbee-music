@@ -80,3 +80,29 @@ describe('pipeline', () => {
     expect(seen).toContain('rights-release-guard');
   });
 });
+
+describe('audience wording in lyrics', () => {
+  const lyricsFor = async (audience: string) => {
+    const out: string[] = [];
+    for (let seed = 0; seed < 12; seed++) {
+      const { pkg } = await runPipeline(
+        { title: 'T', theme: 'letting the past go', mood: 'hopeful', genre: 'soul', tempoMin: 80, tempoMax: 90, voice: '', audience, doNotUse: [], references: '', structure: 'full-song' },
+        { seed, id: 'x', now: '2026-01-01T00:00:00.000Z' },
+      );
+      out.push(pkg.finalLyrics, ...pkg.hookOptions.map((h) => h.text));
+    }
+    return out.join('\n');
+  };
+
+  it('never carries the brief’s punctuation into a line', async () => {
+    const text = await lyricsFor('yourself, a year from now');
+    expect(text).toMatch(/yourself/i);
+    expect(text).not.toMatch(/,,/);
+  });
+
+  it('dedicates to "my people", not "mine", when no audience is given', async () => {
+    const text = await lyricsFor('');
+    expect(text).toContain('My people, this one\'s for you');
+    expect(text).not.toMatch(/\bmine, /i);
+  });
+});
