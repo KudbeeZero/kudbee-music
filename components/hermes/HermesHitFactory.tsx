@@ -45,6 +45,9 @@ import { deriveEmotion } from '@/lib/hermes/emotion';
 import { voiceMirror } from '@/lib/hermes/becomingYou';
 import { currentProfile, isDevEntryAllowed, renameProfile, signInAs, signInGuest, signOut, type Profile } from '@/lib/hermes/identity';
 import { savedAccounts } from '@/lib/hermes/accounts';
+import { takeIdea } from '@/lib/hermes/firstIdea';
+import { soundIsReady, warmUpSound } from '@/lib/hermes/soundGate';
+import { BLANK_BRIEF, readyBrief, takesOf } from '@/lib/hermes/sounds';
 import { decodeShare, type SharedSong as SharedLink } from '@/lib/hermes/shareLink';
 import { applyShareEdits, openShared } from '@/lib/hermes/sharedSong';
 import { findOccasionPack, type OccasionPack } from '@/lib/hermes/occasionPacks';
@@ -111,7 +114,7 @@ export default function HermesHitFactory() {
   // sits at the top of the page, so arriving means going there — not wherever the previous
   // view happened to be scrolled to. Edits don't bump it, so saving never moves the page.
   const [arrival, setArrival] = useState(0);
-  const [demoPlay, setDemoPlay] = useState(false);
+  const [autoPlay, setAutoPlay] = useState(false); // the song on screen starts by itself
   useEffect(() => {
     if (arrival) window.scrollTo({ top: 0, behavior: 'instant' });
   }, [arrival]);
@@ -139,6 +142,7 @@ export default function HermesHitFactory() {
     () => (pkg ? voiceMirror(pkg, taste, vault.filter((s) => s.id !== pkg.id)).youPercent : 0),
     [pkg, vault, taste],
   );
+  const takes = useMemo(() => (pkg ? takesOf(pkg, vault) : []), [pkg, vault]);
   // "Hear it from here" on a lyric line, and what other songs already say (so swaps don't).
   const [hearFrom, setHearFrom] = useState<{ section: number; line: number; n: number } | null>(null);
   const heardLines = useMemo(
@@ -183,7 +187,7 @@ export default function HermesHitFactory() {
   }
 
   // "HERMES Live" share link: a ?s= token rebuilds the exact song it encodes and opens it
-  // on the listening page — no gate, one play button. `&studio=1` (the landing playground's
+  // on the listening page — no gate, one play button. `&studio=1` (the old landing playground's
   // own "open in the studio") skips straight to the full deck. The token stays in the URL
   // while listening, so a reload or a re-share still has the song. Runs once.
   const sharedRef = useRef(false);
@@ -205,6 +209,16 @@ export default function HermesHitFactory() {
       .catch((e) => { console.error('shared song failed to open', e); leaveShared(); });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [identityReady]);
+
+  // An idea typed on the front page: write it (or play the example) as soon as we know who
+  // this is. After signing out that waits for the gate.
+  useEffect(() => {
+    if (!identityReady || !profile || shared) return;
+    const idea = takeIdea();
+    if (idea === 'demo') void soundIsReady().then(loadDemo);
+    else if (idea) void run(readyBrief({ ...BLANK_BRIEF, theme: idea.theme }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [identityReady, profile, shared]);
 
   const pageTitle = useRef('');
   function leaveShared() {
@@ -291,12 +305,13 @@ export default function HermesHitFactory() {
   }
 
   async function run(inputs: SongInputs, runOpts?: { forcedHook?: string; cognitionFeedback?: CritiqueKey[]; seed?: number; edits?: SharedLink['edits']; writer?: SharedLink['writer'] }) {
+    if (navigator.userActivation?.isActive ?? true) warmUpSound(); // still inside the tap, so the song may play itself
     setRunning(true);
     setBrief(inputs);
     setPreset(null);
     setOpen({});
     setPlace(null);
-    setDemoPlay(false);
+    setAutoPlay(false);
     setPkg(null);
     setOutputs({});
     setError(null);
@@ -358,6 +373,7 @@ export default function HermesHitFactory() {
 
       const { song: saved, persisted } = saveSong(result);
       setVaultWriteFailed(!persisted);
+      setAutoPlay(await soundIsReady());
       setPkg(saved);
       setArrival((n) => n + 1);
       setVault(listSongs());
@@ -376,7 +392,7 @@ export default function HermesHitFactory() {
 
   // Seed the deck with the flagship example so a first-time visitor sees a real,
   // finished package (scores, agents, lyrics) before generating their own.
-  function loadDemo() {
+  function loadDemo(play = true) {
     const existing = getSong('example-cold-hard-gold');
     let s = existing;
     if (!s) {
@@ -387,7 +403,7 @@ export default function HermesHitFactory() {
     setVault(listSongs());
     setError(null);
     setPkg(s);
-    setDemoPlay(true);
+    setAutoPlay(play);
     setArrival((n) => n + 1);
     const map: Record<string, AgentOutput> = {};
     for (const o of s.agentOutputs) map[o.id] = o;
@@ -404,12 +420,12 @@ export default function HermesHitFactory() {
     }
   }
 
-  function openFromVault(id: string) {
+  function openFromVault(id: string, play = false) {
     const s = getSong(id);
     if (!s) return;
     recordRecentlyViewed(id);
     setPkg(s);
-    setDemoPlay(false);
+    setAutoPlay(play);
     setArrival((n) => n + 1);
     const map: Record<string, AgentOutput> = {};
     for (const o of s.agentOutputs) map[o.id] = o;
@@ -592,7 +608,7 @@ export default function HermesHitFactory() {
             <div id="song-lab-anchor"><SongLabForm running={running} onRun={run} preset={preset} initial={brief} /></div>
             <div className={styles.composeDivider}>or listen first</div>
             <div className={styles.composeDemo}>
-              <button className={styles.navPrimary} onClick={loadDemo}>▶ Hear a finished song: “Cold Hard Gold”</button>
+              <button className={styles.navPrimary} onClick={() => loadDemo()}>▶ Hear a finished song: “Cold Hard Gold”</button>
             </div>
             <div style={{ marginTop: 28, textAlign: 'left' }}>
               <Fold {...foldProps('you')} icon="🚀" title="Your agent" note="Bring your own Claude key, save your brain, put this on your phone">
@@ -603,11 +619,22 @@ export default function HermesHitFactory() {
         </div>
       ) : (
       <>
+      {pkg && takes.length > 1 && (
+        <div className={fold.takes} role="group" aria-label="Your takes of this idea">
+          <span>Your takes</span>
+          {takes.map((t) => (
+            <button key={t.song.id} type="button" className={fold.sound} aria-pressed={t.song.id === pkg.id}
+              onClick={() => { if (t.song.id !== pkg.id) openFromVault(t.song.id, true); }}>
+              {t.label}
+            </button>
+          ))}
+        </div>
+      )}
       {pkg && (
         <SongStage
           key={pkg.id}
           pkg={pkg}
-          autoPlay={demoPlay}
+          autoPlay={autoPlay}
           animate={device.ui.animation === 'full'}
           dock={device.ui.singleColumn}
           from={hearFrom}
@@ -810,7 +837,7 @@ export default function HermesHitFactory() {
       {vaultOpen && (
         <VaultDrawer
           songs={vault}
-          onOpen={openFromVault}
+          onOpen={(id) => openFromVault(id)}
           onClose={() => setVaultOpen(false)}
           onDelete={removeFromVault}
           onDuplicate={duplicateInVault}

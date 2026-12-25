@@ -9,7 +9,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { AGENT_DEFINITIONS } from '@/lib/hermes/agents';
 import { useDevice } from '@/components/hermes/useDevice';
-import LivePlayground from './LivePlayground';
+import HeroAsk from './HeroAsk';
 import styles from './landing.module.css';
 
 const POSTER = '/landing/social-preview.png';
@@ -30,7 +30,7 @@ const STEPS = [
   {
     n: '01',
     title: 'Drop a rough idea',
-    body: 'A theme, a mood, a genre — that is the whole input. No account, no key, no upload.',
+    body: 'Say what it’s about. That is the whole input. No account, no key, no upload.',
   },
   {
     n: '02',
@@ -244,23 +244,10 @@ export default function Landing() {
               you can <span className={styles.heroAccent}>watch think</span>.
             </h1>
             <p className={styles.heroSub}>
-              10 specialized agents cross-check each other to turn a rough idea into a
-              complete, original song package — and show you exactly how they decided.
+              Give it one line. Ten agents write you an original song, a band plays it, and
+              every word is yours to change.
             </p>
-            <ul className={styles.badges} aria-label="What it costs to run">
-              <li>$0</li>
-              <li>local</li>
-              <li>deterministic</li>
-              <li>no API key</li>
-            </ul>
-            <div className={styles.ctaRow}>
-              <Link href="/hermes" className={styles.ctaPrimary}>
-                Open the Hit Factory →
-              </Link>
-              <a href="#proof" className={styles.ctaGhost}>
-                See a finished example
-              </a>
-            </div>
+            <HeroAsk prefetch={mounted && !lite} />
             <p className={styles.heroFootnote}>
               Footage: the flagship music video, rendered by this repo&apos;s own studio
               {lite || heroVideoFailed ? '.' : ' — keep scrolling to scrub it.'}
@@ -277,23 +264,6 @@ export default function Landing() {
       </div>
 
       <main className={styles.main}>
-        {/* ================= LIVE PLAYGROUND — "try it right here" ================= */}
-        <section className={`${styles.section} ${styles.playSection}`} aria-labelledby="try-title">
-          <div data-reveal>
-            <p className={styles.sectionKicker}>Try it now</p>
-            <h2 id="try-title" className={styles.sectionTitle}>
-              Type a line. Watch it think.
-            </h2>
-            <p className={styles.sectionLede}>
-              No signup, no key — the real brain runs right here in your browser. Give it one
-              line and watch all 10 agents turn it into a hook and a scored song.
-            </p>
-          </div>
-          <div data-reveal>
-            <LivePlayground />
-          </div>
-        </section>
-
         {/* ================= HEMISPHERES ================= */}
         <section className={styles.section} aria-labelledby="brain-title">
           <div data-reveal>

@@ -1,7 +1,7 @@
 // "How should it sound?" — one tap that sets genre, mood and tempo together, each a groove
 // the band can really play. Leave it to us and the story in the brief decides.
 import { worldFor } from './songbook';
-import type { SongInputs } from './types';
+import type { SongInputs, SongPackage } from './types';
 
 export interface Sound { id: string; label: string; genre: string; mood: string; tempo: [number, number] }
 
@@ -36,4 +36,25 @@ export function withSound(v: SongInputs, sound: Sound, untouched: [number, numbe
   const [tempoMin, tempoMax] = preset(v.tempoMin, v.tempoMax) ? sound.tempo : [v.tempoMin, v.tempoMax];
   const mood = !v.mood.trim() || SOUNDS.some((s) => s.mood === v.mood) ? sound.mood : v.mood;
   return { ...v, genre: sound.genre, mood, tempoMin, tempoMax };
+}
+
+/** A blank page: no preloaded words, only neutral craft settings. */
+export const BLANK_BRIEF: SongInputs = {
+  title: '', theme: '', mood: '', genre: '', tempoMin: 130, tempoMax: 145, voice: '', audience: '',
+  doNotUse: [], references: '', structure: 'hook-first', rhymeTemp: 'balanced', rhymeScheme: 'AABB',
+};
+
+/** Fill in the sound when the artist left it to us. */
+export function readyBrief(v: SongInputs): SongInputs {
+  return v.genre.trim() ? v : withSound(v, soundFor(v.theme), [BLANK_BRIEF.tempoMin, BLANK_BRIEF.tempoMax]);
+}
+
+/** Every take of the same idea, oldest first, labelled by how it sounds. */
+export function takesOf(song: SongPackage, songs: SongPackage[]): { song: SongPackage; label: string }[] {
+  const idea = song.inputs.theme.trim().toLowerCase();
+  if (!idea) return [];
+  return songs
+    .filter((s) => s.inputs.theme.trim().toLowerCase() === idea)
+    .sort((a, b) => a.createdAt.localeCompare(b.createdAt))
+    .map((s, i) => ({ song: s, label: `${i + 1} · ${soundOf(s.inputs.genre)?.label ?? (s.inputs.genre || 'Take')}` }));
 }

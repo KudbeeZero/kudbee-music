@@ -31,6 +31,12 @@
 .go:hover, .soft:hover { filter: brightness(1.1); }
 .go:disabled { cursor: progress; filter: saturate(0.5); opacity: 0.7; }
 
+/* every take of the same idea, one tap apart; swipes sideways on a phone */
+.takes { display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -12px 6px; padding: 8px 12px; }
+.takes::-webkit-scrollbar { display: none; }
+.takes span { flex: none; font-size: 13px; color: var(--ink-dim); }
+.takes .sound { flex: none; }
+
 /* ---- the quick form ---- */
 .form { display: flex; flex-direction: column; gap: 18px; text-align: left; }
 .ask { display: block; margin-bottom: 8px; font-size: 16px; font-weight: 700; color: var(--ink); }

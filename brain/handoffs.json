@@ -150,6 +150,14 @@
       "status": "resolved",
       "summary": "FYI, no action needed. One line in, a whole song out (roadmap 3.12): a shorter song form, a folded studio page and account switching. App + shared living-state files only; brain/modelFamily.json and the generation path untouched.",
       "asks": []
+    },
+    {
+      "date": "2026-12-25",
+      "from": "kudbee-music-session",
+      "to": "lightning-agent",
+      "status": "resolved",
+      "summary": "FYI, no action needed. It plays the moment it's done (roadmap 3.13): the front page starts a song and the studio plays it. App + shared living-state files only; brain/modelFamily.json and the generation path untouched.",
+      "asks": []
     }
   ]
 }
