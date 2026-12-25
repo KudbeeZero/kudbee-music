@@ -559,6 +559,18 @@ Board** governance / Solana / token / NFT layer integrates with this engine via 
 later (kept out of this repo's core so it stays free + local).
 
 ## ✅ Shipped (newest first)
+- [x] **✍️ The songbook — lyrics that make sense (roadmap 3.10)** — the free writer used to drop
+      loose nouns into a dozen fixed sentences ("Nothing in my hands but daughter and the
+      dream"). It now reads the brief (`briefReader.ts`), makes the visitor's own words the hook
+      ("You're leaving for college"), finds the kind of story it is, and tells it in whole
+      couplets from `brain/songbook.json` (700+, all original, all checked for rhyme). Every
+      dial still works: 7 rhyme schemes, tight/loose, syllables, avoid-words, occasion packs.
+      The studio also steers it away from lines already in your vault. **Links already sent
+      still open the same song:** they carry which writer made them, pinned by hash in
+      `writerVersions.test.ts`. Also: rhyme detection goes by sound ("door / more"), picking a
+      different hook now changes what's sung, untitled songs are named after their hook so the
+      title is optional, and the flagship + five demo songs were re-minted. How to add lines:
+      `docs/songbook.md`. _(this PR)_
 - [x] **🔗 Link previews — a shared song looks like a song in the chat (roadmap 3.9)** — title,
       hook and a "Press play" picture (one per occasion for gifts), added to `/hermes?s=` by
       `functions/hermes.ts`. **Off until the founder sets `OG_UNFURL=1`** (steps in
@@ -566,7 +578,7 @@ later (kept out of this repo's core so it stays free + local).
       picture wouldn't show in most apps, and their link format would have broken every share
       link while the switch was off. Links now always carry their hook. Also fixed: gifts read
       "A Anniversary song". Verified in Cloudflare's local emulator, on and off; not yet seen in
-      a real chat app. _(this PR)_
+      a real chat app. _(#255)_
 - [x] **💌 Send it — a listening page, honest links, and a hook video (roadmap 3.8)** — a shared
       link used to scroll a stranger past a brain diagram into the full pro studio. It now opens
       a listening page: the song, a play button, the lyrics, and "Make your own song"

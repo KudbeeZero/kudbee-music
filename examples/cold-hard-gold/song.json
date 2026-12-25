@@ -20,103 +20,112 @@
   "conceptSummary": "Aggressive Boom-Bap Hip-Hop record for my brother: the come-up from nothing, proving my worth the hard way, loyalty over flash, scars as receipts — delivered hard, defiant, triumphant, voiced as gritty.",
   "hookOptions": [
     {
-      "text": "Proving, that's the only thing I kept",
-      "angle": "confessional one-liner",
-      "cadence": "bouncy triplets",
+      "text": "I'm proving my worth the hard way",
+      "angle": "the brief, out loud",
+      "cadence": "on-beat and punchy",
       "score": 95
     },
     {
-      "text": "For brother, I keep moving through the come",
-      "angle": "anthem declaration",
-      "cadence": "half-time, laid back",
-      "score": 91
+      "text": "Here I am, proving my worth the hard way",
+      "angle": "the brief, out loud",
+      "cadence": "on-beat and punchy",
+      "score": 92
     },
     {
-      "text": "Every step a promise that I build",
-      "angle": "melodic question",
+      "text": "Proving my worth the hard way",
+      "angle": "your words, straight",
       "cadence": "bouncy triplets",
-      "score": 98
-    },
-    {
-      "text": "I been cold but I never let it show",
-      "angle": "confessional one-liner",
-      "cadence": "half-time, laid back",
-      "score": 79
-    },
-    {
-      "text": "This one's for the worth that raised me",
-      "angle": "call-and-response chant",
-      "cadence": "half-time, laid back",
       "score": 93
+    },
+    {
+      "text": "I didn't come this far to sit down",
+      "angle": "the line underneath it",
+      "cadence": "on-beat and punchy",
+      "score": 71
+    },
+    {
+      "text": "Ask me how I got here",
+      "angle": "the quiet version",
+      "cadence": "floating melodic",
+      "score": 70
     }
   ],
   "chosenHook": {
-    "text": "Every step a promise that I build",
-    "angle": "melodic question",
-    "cadence": "bouncy triplets",
-    "score": 98
+    "text": "I'm proving my worth the hard way",
+    "angle": "the brief, out loud",
+    "cadence": "on-beat and punchy",
+    "score": 95
   },
   "sections": [
     {
       "label": "Intro",
       "lines": [
-        "Brother, this one's for you"
+        "This one's for my brother"
       ]
     },
     {
       "label": "Hook",
       "lines": [
-        "Every step a promise that I build",
-        "Every step a promise that I build",
-        "All this proving, I earned it slow",
-        "Every step a promise that I build"
+        "I'm proving my worth the hard way",
+        "I took the long way, I took the stairs",
+        "I'm proving my worth the hard way",
+        "I got here on work and my grandmother's prayers"
       ]
     },
     {
       "label": "Verse 1",
       "lines": [
-        "Carry the name like it weighs a ton",
-        "No shortcuts, just the hard and the long road",
-        "I count the worth like I count the days gone by",
-        "Wrote it down so brother would always know"
+        "I had one shirt and I kept it pressed",
+        "I shook their hands like I'd been a guest",
+        "I ate off the dollar menu for a year",
+        "I slept in a car, now look who's here"
       ]
     },
     {
       "label": "Hook",
       "lines": [
-        "Every step a promise that I build",
-        "Every step a promise that I build",
-        "All this proving, I earned it slow",
-        "Every step a promise that I build"
+        "I'm proving my worth the hard way",
+        "I took the long way, I took the stairs",
+        "I'm proving my worth the hard way",
+        "I got here on work and my grandmother's prayers"
       ]
     },
     {
       "label": "Verse 2",
       "lines": [
-        "Made a way where the map said there was none",
-        "I keep the receipts of everything I lost",
-        "Turned the quiet mornings into something I could hold",
-        "They ask me how I survive and I just point to the sky"
+        "I moved in quiet, I moved in slow",
+        "I let the work tell them all they should know",
+        "I bought my mother a door that locks",
+        "I still keep my old shoes in the box"
       ]
     },
     {
       "label": "Bridge",
       "lines": [
-        "The distant streets taught me patience and the cost",
-        "Brother on my mind every time the beat drop"
+        "If it all went away I'd be all right",
+        "I know how to eat, I know how to fight"
       ]
     },
     {
       "label": "Hook",
       "lines": [
-        "Every step a promise that I build",
-        "Every step a promise that I build",
-        "All this proving, I earned it slow",
-        "Every step a promise that I build"
+        "I'm proving my worth the hard way",
+        "I took the long way, I took the stairs",
+        "I'm proving my worth the hard way",
+        "I got here on work and my grandmother's prayers"
+      ]
+    },
+    {
+      "label": "Hook",
+      "lines": [
+        "I'm proving my worth the hard way",
+        "I kept my head down, I kept my pace",
+        "I'm proving my worth the hard way",
+        "Now they pull out a chair and they save me a space"
       ]
     }
   ],
-  "finalLyrics": "[Intro]\nBrother, this one's for you\n\n[Hook]\nEvery step a promise that I build\nEvery step a promise that I build\nAll this proving, I earned it slow\nEvery step a promise that I build\n\n[Verse 1]\nCarry the name like it weighs a ton\nNo shortcuts, just the hard and the long road\nI count the worth like I count the days gone by\nWrote it down so brother would always know\n\n[Hook]\nEvery step a promise that I build\nEvery step a promise that I build\nAll this proving, I earned it slow\nEvery step a promise that I build\n\n[Verse 2]\nMade a way where the map said there was none\nI keep the receipts of everything I lost\nTurned the quiet mornings into something I could hold\nThey ask me how I survive and I just point to the sky\n\n[Bridge]\nThe distant streets taught me patience and the cost\nBrother on my mind every time the beat drop\n\n[Hook]\nEvery step a promise that I build\nEvery step a promise that I build\nAll this proving, I earned it slow\nEvery step a promise that I build",
+  "finalLyrics": "[Intro]\nThis one's for my brother\n\n[Hook]\nI'm proving my worth the hard way\nI took the long way, I took the stairs\nI'm proving my worth the hard way\nI got here on work and my grandmother's prayers\n\n[Verse 1]\nI had one shirt and I kept it pressed\nI shook their hands like I'd been a guest\nI ate off the dollar menu for a year\nI slept in a car, now look who's here\n\n[Hook]\nI'm proving my worth the hard way\nI took the long way, I took the stairs\nI'm proving my worth the hard way\nI got here on work and my grandmother's prayers\n\n[Verse 2]\nI moved in quiet, I moved in slow\nI let the work tell them all they should know\nI bought my mother a door that locks\nI still keep my old shoes in the box\n\n[Bridge]\nIf it all went away I'd be all right\nI know how to eat, I know how to fight\n\n[Hook]\nI'm proving my worth the hard way\nI took the long way, I took the stairs\nI'm proving my worth the hard way\nI got here on work and my grandmother's prayers\n\n[Hook]\nI'm proving my worth the hard way\nI kept my head down, I kept my pace\nI'm proving my worth the hard way\nNow they pull out a chair and they save me a space",
   "production": {
     "tempoBpm": 92,
     "drums": "boom-bap with dusty snares",
@@ -167,78 +176,75 @@
       "label": "Hook hit",
       "startHint": "first chorus",
       "durationSec": 15,
-      "caption": "“Every step a promise that I build” 🎧 #newmusic",
-      "hookLine": "Every step a promise that I build"
+      "caption": "“I'm proving my worth the hard way” 🎧 #newmusic",
+      "hookLine": "I'm proving my worth the hard way"
     },
     {
       "label": "Verse opener",
       "startHint": "verse 1, bar 1",
       "durationSec": 12,
       "caption": "the story starts here 👀",
-      "hookLine": "Carry the name like it weighs a ton"
+      "hookLine": "I had one shirt and I kept it pressed"
     },
     {
       "label": "Bridge turn",
       "startHint": "bridge",
       "durationSec": 18,
       "caption": "wait for it…",
-      "hookLine": "The distant streets taught me patience and the cost"
+      "hookLine": "If it all went away I'd be all right"
     }
   ],
-  "promoCaption": "“Every step a promise that I build” — new one for my brother. #come #from #aggressiveboom-baphip-hop",
+  "promoCaption": "“I'm proving my worth the hard way” — new one for my brother. #come #from #aggressiveboom-baphip-hop",
   "uniqueness": {
     "score": 100,
     "flags": [
       {
-        "kind": "banned-word",
-        "detail": "avoid-word \"every\"",
-        "line": "Every step a promise that I build"
-      },
-      {
         "kind": "repeated-hook",
-        "detail": "hook line repeats 9× — consider varying one word",
-        "line": "Every step a promise that I build"
+        "detail": "hook line repeats 8× — consider varying one word",
+        "line": "I'm proving my worth the hard way"
       }
     ],
     "fingerprints": [
-      "a385dca5",
-      "96397caa",
-      "96397caa",
-      "d8cd7b17",
-      "96397caa",
-      "994b0d69",
-      "b21ec555",
-      "4424200b",
-      "9bef7c56",
-      "96397caa",
-      "96397caa",
-      "d8cd7b17",
-      "96397caa",
-      "360718e",
-      "7dacddb0",
-      "63f3dbb0",
-      "629bd242",
-      "8d28d46c",
-      "e8800922",
-      "96397caa",
-      "96397caa",
-      "d8cd7b17",
-      "96397caa"
+      "ac5bced4",
+      "a36dcaa0",
+      "2290c450",
+      "a36dcaa0",
+      "6bbb2a64",
+      "5b5b05ac",
+      "858c8244",
+      "d4e092f8",
+      "809657c9",
+      "a36dcaa0",
+      "2290c450",
+      "a36dcaa0",
+      "6bbb2a64",
+      "b29a4a5a",
+      "c4be0ced",
+      "898469dc",
+      "85e5c01b",
+      "1835c868",
+      "1cece623",
+      "a36dcaa0",
+      "2290c450",
+      "a36dcaa0",
+      "6bbb2a64",
+      "a36dcaa0",
+      "70a0c108",
+      "a36dcaa0",
+      "2479659"
     ],
-    "bannedWordsHit": [
-      "every"
-    ],
+    "bannedWordsHit": [],
     "rewriteSuggestions": []
   },
   "score": {
-    "hookStrength": 20,
+    "hookStrength": 15,
     "emotionalClarity": 20,
     "originality": 20,
-    "replayValue": 14,
+    "replayValue": 13,
     "visualIdentity": 10,
     "shortFormPotential": 10,
     "releaseReadiness": 5,
-    "total": 99,
+    "total": 93,
     "verdict": "Certified banger — ship it."
   },
   "release": [
@@ -262,8 +268,7 @@
     },
     {
       "label": "Avoid-words reviewed",
-      "ok": false,
-      "note": "1 avoid-word(s) present (warning only)"
+      "ok": true
     },
     {
       "label": "Ownership clear",
@@ -282,55 +287,69 @@
       "suggestedNextAction": "Hand the brief to Hooksmith.",
       "data": {
         "brief": "Make a full song aggressive boom-bap hip-hop song titled \"Cold Hard Gold\". Center it on: come, from, nothing, proving, worth, hard, way, loyalty. Keep it grounded and specific — not corny. Tempo 88-96 BPM. References (feel, never copied): 90s boom-bap, soul-sample grit, modern lyricism — feel only, never copied.",
-        "concept": "Aggressive Boom-Bap Hip-Hop record for my brother: the come-up from nothing, proving my worth the hard way, loyalty over flash, scars as receipts — delivered hard, defiant, triumphant, voiced as gritty."
+        "concept": "Aggressive Boom-Bap Hip-Hop record for my brother: the come-up from nothing, proving my worth the hard way, loyalty over flash, scars as receipts — delivered hard, defiant, triumphant, voiced as gritty.",
+        "angles": [
+          {
+            "angle": "Tell \"come\" through the version of you that gave up",
+            "why": "An oblique frame forces fresh, specific images instead of the obvious ones."
+          },
+          {
+            "angle": "Anchor the whole song to one image: \"bold\"",
+            "why": "A single concrete anchor from an unrelated domain (hope) gives the song a spine and a surprise."
+          },
+          {
+            "angle": "Flip the perspective — write it as what the neighbors got wrong about you",
+            "why": "Re-narrating from an unexpected vantage is the DMN move that lifts originality."
+          }
+        ]
       }
     },
     {
       "id": "hooksmith",
       "name": "Hooksmith",
       "status": "done",
-      "finding": "Lead hook: \"Every step a promise that I build\"",
+      "finding": "Lead hook: \"I'm proving my worth the hard way\"",
       "confidence": 95,
       "warnings": [],
       "suggestedNextAction": "Build verses from the lead hook.",
       "data": {
         "hookOptions": [
           {
-            "text": "Proving, that's the only thing I kept",
-            "angle": "confessional one-liner",
-            "cadence": "bouncy triplets",
+            "text": "I'm proving my worth the hard way",
+            "angle": "the brief, out loud",
+            "cadence": "on-beat and punchy",
             "score": 95
           },
           {
-            "text": "For brother, I keep moving through the come",
-            "angle": "anthem declaration",
-            "cadence": "half-time, laid back",
-            "score": 91
+            "text": "Here I am, proving my worth the hard way",
+            "angle": "the brief, out loud",
+            "cadence": "on-beat and punchy",
+            "score": 92
           },
           {
-            "text": "Every step a promise that I build",
-            "angle": "melodic question",
+            "text": "Proving my worth the hard way",
+            "angle": "your words, straight",
             "cadence": "bouncy triplets",
-            "score": 98
-          },
-          {
-            "text": "I been cold but I never let it show",
-            "angle": "confessional one-liner",
-            "cadence": "half-time, laid back",
-            "score": 79
-          },
-          {
-            "text": "This one's for the worth that raised me",
-            "angle": "call-and-response chant",
-            "cadence": "half-time, laid back",
             "score": 93
+          },
+          {
+            "text": "I didn't come this far to sit down",
+            "angle": "the line underneath it",
+            "cadence": "on-beat and punchy",
+            "score": 71
+          },
+          {
+            "text": "Ask me how I got here",
+            "angle": "the quiet version",
+            "cadence": "floating melodic",
+            "score": 70
           }
         ],
         "chosenHook": {
-          "text": "Every step a promise that I build",
-          "angle": "melodic question",
-          "cadence": "bouncy triplets",
-          "score": 98
+          "text": "I'm proving my worth the hard way",
+          "angle": "the brief, out loud",
+          "cadence": "on-beat and punchy",
+          "score": 95
         }
       }
     },
@@ -338,7 +357,7 @@
       "id": "lyric-chemist",
       "name": "Lyric Chemist",
       "status": "done",
-      "finding": "7 sections, 23 lines.",
+      "finding": "8 sections, 27 lines.",
       "confidence": 84,
       "warnings": [],
       "suggestedNextAction": "Send lyrics to Emotion Scanner + Originality Auditor.",
@@ -347,59 +366,68 @@
           {
             "label": "Intro",
             "lines": [
-              "Brother, this one's for you"
+              "This one's for my brother"
             ]
           },
           {
             "label": "Hook",
             "lines": [
-              "Every step a promise that I build",
-              "Every step a promise that I build",
-              "All this proving, I earned it slow",
-              "Every step a promise that I build"
+              "I'm proving my worth the hard way",
+              "I took the long way, I took the stairs",
+              "I'm proving my worth the hard way",
+              "I got here on work and my grandmother's prayers"
             ]
           },
           {
             "label": "Verse 1",
             "lines": [
-              "Carry the name like it weighs a ton",
-              "No shortcuts, just the hard and the long road",
-              "I count the worth like I count the days gone by",
-              "Wrote it down so brother would always know"
+              "I had one shirt and I kept it pressed",
+              "I shook their hands like I'd been a guest",
+              "I ate off the dollar menu for a year",
+              "I slept in a car, now look who's here"
             ]
           },
           {
             "label": "Hook",
             "lines": [
-              "Every step a promise that I build",
-              "Every step a promise that I build",
-              "All this proving, I earned it slow",
-              "Every step a promise that I build"
+              "I'm proving my worth the hard way",
+              "I took the long way, I took the stairs",
+              "I'm proving my worth the hard way",
+              "I got here on work and my grandmother's prayers"
             ]
           },
           {
             "label": "Verse 2",
             "lines": [
-              "Made a way where the map said there was none",
-              "I keep the receipts of everything I lost",
-              "Turned the quiet mornings into something I could hold",
-              "They ask me how I survive and I just point to the sky"
+              "I moved in quiet, I moved in slow",
+              "I let the work tell them all they should know",
+              "I bought my mother a door that locks",
+              "I still keep my old shoes in the box"
             ]
           },
           {
             "label": "Bridge",
             "lines": [
-              "The distant streets taught me patience and the cost",
-              "Brother on my mind every time the beat drop"
+              "If it all went away I'd be all right",
+              "I know how to eat, I know how to fight"
             ]
           },
           {
             "label": "Hook",
             "lines": [
-              "Every step a promise that I build",
-              "Every step a promise that I build",
-              "All this proving, I earned it slow",
-              "Every step a promise that I build"
+              "I'm proving my worth the hard way",
+              "I took the long way, I took the stairs",
+              "I'm proving my worth the hard way",
+              "I got here on work and my grandmother's prayers"
+            ]
+          },
+          {
+            "label": "Hook",
+            "lines": [
+              "I'm proving my worth the hard way",
+              "I kept my head down, I kept my pace",
+              "I'm proving my worth the hard way",
+              "Now they pull out a chair and they save me a space"
             ]
           }
         ]
@@ -439,16 +467,52 @@
       "id": "emotion-scanner",
       "name": "Emotion Scanner",
       "status": "done",
-      "finding": "Emotional clarity 100/100 (problem → tension → payoff).",
+      "finding": "defiance · clarity 100/100 → turn toward the tenderness underneath it.",
       "confidence": 76,
       "warnings": [],
       "suggestedNextAction": "Proceed to scoring.",
       "data": {
         "clarity": 1,
+        "emotion": {
+          "valence": 0.05,
+          "intensity": 0.95,
+          "primary": "defiance",
+          "contrast": "the tenderness underneath it",
+          "guidance": "Lead with defiance (bright, high-intensity), then turn toward the tenderness underneath it for depth. Render the feeling in a concrete image, don't name it."
+        },
         "arc": [
-          "problem",
-          "tension",
-          "payoff"
+          {
+            "label": "Intro",
+            "beat": "setup"
+          },
+          {
+            "label": "Hook",
+            "beat": "tension"
+          },
+          {
+            "label": "Verse 1",
+            "beat": "problem"
+          },
+          {
+            "label": "Hook",
+            "beat": "tension"
+          },
+          {
+            "label": "Verse 2",
+            "beat": "tension"
+          },
+          {
+            "label": "Bridge",
+            "beat": "payoff"
+          },
+          {
+            "label": "Hook",
+            "beat": "tension"
+          },
+          {
+            "label": "Hook",
+            "beat": "tension"
+          }
         ]
       }
     },
@@ -456,11 +520,10 @@
       "id": "originality-auditor",
       "name": "Originality Auditor",
       "status": "done",
-      "finding": "Uniqueness 100/100 · 2 flag(s).",
+      "finding": "Uniqueness 100/100 · 1 flag(s).",
       "confidence": 90,
       "warnings": [
-        "avoid-word \"every\"",
-        "hook line repeats 9× — consider varying one word"
+        "hook line repeats 8× — consider varying one word"
       ],
       "suggestedNextAction": "Clean — proceed.",
       "data": {
@@ -468,44 +531,41 @@
           "score": 100,
           "flags": [
             {
-              "kind": "banned-word",
-              "detail": "avoid-word \"every\"",
-              "line": "Every step a promise that I build"
-            },
-            {
               "kind": "repeated-hook",
-              "detail": "hook line repeats 9× — consider varying one word",
-              "line": "Every step a promise that I build"
+              "detail": "hook line repeats 8× — consider varying one word",
+              "line": "I'm proving my worth the hard way"
             }
           ],
           "fingerprints": [
-            "a385dca5",
-            "96397caa",
-            "96397caa",
-            "d8cd7b17",
-            "96397caa",
-            "994b0d69",
-            "b21ec555",
-            "4424200b",
-            "9bef7c56",
-            "96397caa",
-            "96397caa",
-            "d8cd7b17",
-            "96397caa",
-            "360718e",
-            "7dacddb0",
-            "63f3dbb0",
-            "629bd242",
-            "8d28d46c",
-            "e8800922",
-            "96397caa",
-            "96397caa",
-            "d8cd7b17",
-            "96397caa"
+            "ac5bced4",
+            "a36dcaa0",
+            "2290c450",
+            "a36dcaa0",
+            "6bbb2a64",
+            "5b5b05ac",
+            "858c8244",
+            "d4e092f8",
+            "809657c9",
+            "a36dcaa0",
+            "2290c450",
+            "a36dcaa0",
+            "6bbb2a64",
+            "b29a4a5a",
+            "c4be0ced",
+            "898469dc",
+            "85e5c01b",
+            "1835c868",
+            "1cece623",
+            "a36dcaa0",
+            "2290c450",
+            "a36dcaa0",
+            "6bbb2a64",
+            "a36dcaa0",
+            "70a0c108",
+            "a36dcaa0",
+            "2479659"
           ],
-          "bannedWordsHit": [
-            "every"
-          ],
+          "bannedWordsHit": [],
           "rewriteSuggestions": []
         }
       }
@@ -551,22 +611,22 @@
             "label": "Hook hit",
             "startHint": "first chorus",
             "durationSec": 15,
-            "caption": "“Every step a promise that I build” 🎧 #newmusic",
-            "hookLine": "Every step a promise that I build"
+            "caption": "“I'm proving my worth the hard way” 🎧 #newmusic",
+            "hookLine": "I'm proving my worth the hard way"
           },
           {
             "label": "Verse opener",
             "startHint": "verse 1, bar 1",
             "durationSec": 12,
             "caption": "the story starts here 👀",
-            "hookLine": "Carry the name like it weighs a ton"
+            "hookLine": "I had one shirt and I kept it pressed"
           },
           {
             "label": "Bridge turn",
             "startHint": "bridge",
             "durationSec": 18,
             "caption": "wait for it…",
-            "hookLine": "The distant streets taught me patience and the cost"
+            "hookLine": "If it all went away I'd be all right"
           }
         ]
       }
@@ -575,21 +635,31 @@
       "id": "ar-judge",
       "name": "A&R Judge",
       "status": "done",
-      "finding": "Banger score 99/100 — Certified banger — ship it.",
+      "finding": "Banger 93/100 · crave-ability 86/100 — Certified banger — ship it.",
       "confidence": 82,
       "warnings": [],
       "suggestedNextAction": "Green-light.",
       "data": {
         "score": {
-          "hookStrength": 20,
+          "hookStrength": 15,
           "emotionalClarity": 20,
           "originality": 20,
-          "replayValue": 14,
+          "replayValue": 13,
           "visualIdentity": 10,
           "shortFormPotential": 10,
           "releaseReadiness": 5,
-          "total": 99,
+          "total": 93,
           "verdict": "Certified banger — ship it."
+        },
+        "crave": {
+          "score": 86,
+          "factors": {
+            "returns": 1,
+            "mutation": 1,
+            "brevity": 0.75,
+            "singability": 0.6
+          },
+          "note": "Compulsive — you'll want it again."
         }
       }
     },
@@ -597,11 +667,10 @@
       "id": "rights-release-guard",
       "name": "Rights & Release Guard",
       "status": "warning",
-      "finding": "4/6 release checks passing.",
+      "finding": "5/6 release checks passing.",
       "confidence": 86,
       "warnings": [
-        "Original — no copyrighted references",
-        "Avoid-words reviewed"
+        "Original — no copyrighted references"
       ],
       "suggestedNextAction": "Resolve open items before publishing.",
       "data": {
@@ -626,8 +695,7 @@
           },
           {
             "label": "Avoid-words reviewed",
-            "ok": false,
-            "note": "1 avoid-word(s) present (warning only)"
+            "ok": true
           },
           {
             "label": "Ownership clear",
@@ -637,5 +705,32 @@
         ]
       }
     }
-  ]
+  ],
+  "cognition": {
+    "firstThought": "I'm proving my worth the hard way",
+    "secondThought": [
+      {
+        "key": "true",
+        "question": "Is it true to the brief?",
+        "passes": true,
+        "note": "references the theme"
+      },
+      {
+        "key": "original",
+        "question": "Is it original?",
+        "passes": true,
+        "note": "no famous-phrase echo"
+      },
+      {
+        "key": "earns-it",
+        "question": "Does it earn it?",
+        "passes": true,
+        "note": "carries craft (image/rhyme)"
+      }
+    ],
+    "verdict": "keep",
+    "decision": "Keep it — survives 3/3 challenges. Yours to accept or push further.",
+    "confidence": 1
+  },
+  "seed": 12
 }

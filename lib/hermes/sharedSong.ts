@@ -19,13 +19,13 @@ export function applyShareEdits(pkg: SongPackage, edits: ShareEdits): SongPackag
   if (edits.lyrics) {
     out = withLyrics(out, edits.lyrics, { bannedWords: allAvoidWords(out.inputs.doNotUse ?? []), priorSongs: [] });
   }
-  return { ...out, title: edits.title ?? out.title, version: pkg.version };
+  return { ...out, title: edits.title ?? pkg.title, version: pkg.version };
 }
 
 /** Rebuild the song a decoded link describes. */
 export async function openShared(song: SharedSong, opts: { id?: string; now?: string } = {}): Promise<SongPackage> {
   const { pkg } = await runPipeline(song.inputs, {
-    ...opts, seed: song.seed, priorSongs: [], bannedWords: allAvoidWords(song.inputs.doNotUse ?? []),
+    ...opts, seed: song.seed, writer: song.writer, priorSongs: [], bannedWords: allAvoidWords(song.inputs.doNotUse ?? []),
   });
   return song.edits ? applyShareEdits(pkg, song.edits) : pkg;
 }

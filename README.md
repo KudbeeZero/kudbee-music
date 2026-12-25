@@ -125,7 +125,7 @@ npm run web:dev          # http://localhost:3000/hermes  (or /hit-factory)
 ```
 
 > **No setup? Click _"▶ Hear a finished song: Cold Hard Gold"_** on the empty
-> deck to load and play a real, 99/100 package (hooks, lyrics, production, scores) the
+> deck to load and play a real, 93/100 package (hooks, lyrics, production, scores) the
 > engine actually produced — then run it through the video studio with one command. See
 > [`examples/cold-hard-gold/`](examples/cold-hard-gold/).
 
@@ -145,11 +145,11 @@ scheme + density, the originality check, the A&R verdict. Reproduce them yoursel
 
 | Song | Genre | Score | Lead hook |
 |------|-------|-------|-----------|
-| [Paper Crowns](examples/demos/paper-crowns/trace.md) | drill trap | 98 | *"This one's for the games that raised me"* |
-| [Signal Fade](examples/demos/signal-fade/trace.md) | synthwave pop | 98 | *"Still standing where the loving used to be"* |
-| [Concrete Garden](examples/demos/concrete-garden/trace.md) | boom-bap | 97 | *"Still standing where the growing used to be"* |
-| [Hometown Ghosts](examples/demos/hometown-ghosts/trace.md) | folk-rap | 93 | *"Tell people I made it out the back"* |
-| [Midnight Shift](examples/demos/midnight-shift/trace.md) | lo-fi soul | 92 | *"Every step a promise that I rebuild"* |
+| [Paper Crowns](examples/demos/paper-crowns/trace.md) | drill trap | 99 | *"Refusing the fake status games and crowning myself"* |
+| [Signal Fade](examples/demos/signal-fade/trace.md) | synthwave pop | 93 | *"I'm loving someone across distance"* |
+| [Concrete Garden](examples/demos/concrete-garden/trace.md) | boom-bap | 99 | *"Here I am, growing something beautiful"* |
+| [Hometown Ghosts](examples/demos/hometown-ghosts/trace.md) | folk-rap | 94 | *"Coming back to the town that raised me"* |
+| [Midnight Shift](examples/demos/midnight-shift/trace.md) | lo-fi soul | 93 | *"Working the graveyard shift"* |
 
 **The 10 agents (right proposes, left disposes):**
 
@@ -271,6 +271,7 @@ flow, and the non-negotiables — plus the code-generated [brain-wiring diagram]
 - [x] Code-only, vocal-synced 1080p music videos (the flagship)
 - [x] Two-hemisphere **brain** + `--brain` dominance dial + `hermes-qa` eval gate (CI-gated)
 - [x] 4 **scene packs** · project-targeted builds · 9:16/1:1/4:5 · `−14 LUFS` mastering
+- [x] **Songs that make sense** — the free writer reads what you typed, sings your own words as the hook, and tells the story in hand-written rhymes
 - [x] **Link previews** — a song pasted into a chat shows its title, hook and a picture *(built; off until switched on)*
 - [x] **Send it** — a share link opens a listening page with your edits intact, and one tap records the hook as a vertical karaoke video
 - [x] **Hear it** — press play and a synthesized band performs your song with karaoke lyrics, mutes and WAV download ($0, in-browser)
@@ -323,7 +324,7 @@ flow, and the non-negotiables — plus the code-generated [brain-wiring diagram]
 **Next** — generated from the spine [`brain/roadmap.json`](brain/roadmap.json); the human backlog is [`TODO.md`](TODO.md), the full board is [`STATUS.md`](STATUS.md).
 
 <!-- STATUS:BEGIN generated: edit brain/roadmap.json, then GEN_DOCS=1 npx vitest run status -->
-**📊 Status board:** ✅ 102 shipped · 🔨 3 in build · 💤 11 queued (116 tracked) — full tables in [`STATUS.md`](STATUS.md), source of truth [`brain/roadmap.json`](brain/roadmap.json).
+**📊 Status board:** ✅ 103 shipped · 🔨 3 in build · 💤 11 queued (117 tracked) — full tables in [`STATUS.md`](STATUS.md), source of truth [`brain/roadmap.json`](brain/roadmap.json).
 
 | | Up next | id |
 |---|---------|----|

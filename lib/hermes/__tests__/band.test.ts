@@ -81,13 +81,14 @@ describe('the band — arrangeSong', () => {
   });
 
   it('gives a repeated hook the same tune every time', () => {
+    const hook = demoSong().chosenHook!.text;
     const s = arrangeSong(demoSong());
     const tuneOf = (i: number) => {
       const l = s.lines[i];
       return s.events.filter((e) => e.inst === 'vox' && e.time >= l.start - 1e-6 && e.time < l.end - 1e-6).map((e) => e.midi);
     };
-    const first = s.lines.findIndex((l) => l.text.startsWith('Every step'));
-    const later = s.lines.findIndex((l, i) => i > first + 6 && l.text.startsWith('Every step'));
+    const first = s.lines.findIndex((l) => l.text === hook);
+    const later = s.lines.findIndex((l, i) => i > first + 6 && l.text === hook);
     expect(tuneOf(first).length).toBeGreaterThan(5);
     expect(tuneOf(later)).toEqual(tuneOf(first));
   });

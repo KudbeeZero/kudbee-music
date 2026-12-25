@@ -1,7 +1,7 @@
 // The rhyme + meter engine — turns the mental lexicon into actual craft: it detects
 // rhyme, scores a set of lines, and hands the combinator rhyme "families" so verses
 // land in real couplets. All local, zero tokens (built on lib/hermes/lexicon.ts).
-import { LEXICON, doesRhyme, rhymeKey, slantKey, type LexEntry } from './lexicon';
+import { LEXICON, doesRhyme, rhymeKey, slantKey, spellingRhymeKey, type LexEntry } from './lexicon';
 import { shuffle } from './text';
 
 /** Rhyme strictness the artist can dial: perfect only ↔ loose slant/near-rhyme. */
@@ -21,11 +21,11 @@ export function linesRhyme(a: string, b: string): boolean {
 }
 
 /** Does a single line contain an internal rhyme (two content words that rhyme)? */
-export function hasInternalRhyme(line: string): boolean {
+export function hasInternalRhyme(line: string, key = rhymeKey): boolean {
   const w = wordsOf(line).filter((x) => x.length > 2);
   for (let i = 0; i < w.length; i++)
     for (let j = i + 1; j < w.length; j++)
-      if (doesRhyme(w[i], w[j])) return true;
+      if (doesRhyme(w[i], w[j], key)) return true;
   return false;
 }
 
@@ -66,7 +66,7 @@ function familiesBy(key: (w: string) => string): LexEntry[][] {
 }
 
 // Perfect-rhyme families (tight/balanced) and looser slant families (loose temp).
-const NOUN_FAMILIES: LexEntry[][] = familiesBy(rhymeKey);
+const NOUN_FAMILIES: LexEntry[][] = familiesBy(spellingRhymeKey);
 const SLANT_FAMILIES: LexEntry[][] = familiesBy(slantKey);
 
 export function familyCount(): number {

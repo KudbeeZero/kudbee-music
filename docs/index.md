@@ -7,6 +7,7 @@ entirely from code — no paid software.
 ## 🎤 Hit Factory (the song brain)
 
 - [Hit Factory guide](hit-factory.md) — the multi-agent lyrical combinator, start here
+- [The songbook](songbook.md) — how the free writer turns a brief into a song, and how to add lines safely
 - [Concepts](concepts.md) — agents, sections, sub-shots, the frame-driven compositor
 - [Persona map](personas.md) — craft-DNA archetypes *(generated from code)*
 - [Brain wiring](brain-wiring.md) — the anatomy diagram *(generated from code)*

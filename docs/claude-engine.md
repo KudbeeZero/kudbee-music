@@ -5,7 +5,7 @@
 
 The Claude Engine is a real-AI `LyricsProvider` (`lib/hermes/providers/claudeLyricsProvider.ts`,
 id `claude-lyrics`) that slots into the exact same provider seam as the free Local
-Combinator (`mockLyricsProvider`). Same interface, same pipeline, zero pipeline changes —
+Combinator (`songbookLyricsProvider`). Same interface, same pipeline, zero pipeline changes —
 `runPipeline(inputs, { providers })` just receives a bundle with the lyrics slot swapped.
 
 There are now three distinct, non-overlapping places a key can come from — each documented

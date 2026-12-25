@@ -93,7 +93,7 @@ describe('pattern packs — structure grammar', () => {
     expect(verse[0].toLowerCase()).not.toBe(verse[1].toLowerCase());
   });
 
-  it('the final chorus evolves one line; earlier choruses repeat verbatim (improvement #2)', async () => {
+  it('the final chorus answers the hook differently; earlier choruses repeat verbatim (improvement #2)', async () => {
     const { pkg } = await runPipeline({ ...base, structure: 'full-song' }, { id: 'lift', now: '2026-01-01T00:00:00Z', seed: 3 });
     const hooks = pkg.sections.filter((s) => s.label === 'Hook');
     expect(hooks.length).toBeGreaterThanOrEqual(3);
@@ -101,9 +101,9 @@ describe('pattern packs — structure grammar', () => {
     const last = hooks[hooks.length - 1].lines;
     // every non-final chorus is the same verbatim block (the singable anchor)...
     for (const h of hooks.slice(0, -1)) expect(h.lines).toEqual(first);
-    // ...the final one differs (one evolved line), while keeping the hook line as anchor
+    // ...the final one answers the same hook with new lines
     expect(last).not.toEqual(first);
-    expect(last.filter((l) => l === pkg.chosenHook!.text).length).toBeGreaterThanOrEqual(3);
+    expect(last.filter((l) => l === pkg.chosenHook!.text).length).toBe(2);
     // and no two Hook sections share an array reference (aliasing hazard, audit)
     expect(hooks[0].lines).not.toBe(hooks[1].lines);
   });

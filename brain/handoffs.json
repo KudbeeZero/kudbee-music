@@ -126,6 +126,14 @@
       "status": "resolved",
       "summary": "FYI, no action needed. Link previews for shared songs (roadmap 3.9), off until the founder sets OG_UNFURL=1. App + shared living-state files only; brain/modelFamily.json and the generation path untouched.",
       "asks": []
+    },
+    {
+      "date": "2026-12-25",
+      "from": "kudbee-music-session",
+      "to": "lightning-agent",
+      "status": "resolved",
+      "summary": "FYI, no action needed now. The free lyric writer was replaced (roadmap 3.10, docs/songbook.md): runPipeline now arranges hand-written couplets from brain/songbook.json, and the golden set (examples/demos + cold-hard-gold) was re-minted with it. Training data regenerated from here will differ from every earlier batch, and will repeat songbook lines across rows, so dedupe by line before training on it. Pass { writer: 1 } to runPipeline to reproduce the old output. brain/modelFamily.json untouched.",
+      "asks": []
     }
   ]
 }

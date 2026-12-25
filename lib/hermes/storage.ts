@@ -233,7 +233,7 @@ export function renameSong(id: string, newTitle: string): SongPackage | null {
 export function priorSongsForOriginality(excludeId?: string) {
   return readAll()
     .filter((s) => s.id !== excludeId)
-    .map((s) => ({ id: s.id, title: s.title, finalLyrics: s.finalLyrics, fingerprints: s.uniqueness.fingerprints }));
+    .map((s) => ({ id: s.id, title: s.title, theme: s.inputs.theme, finalLyrics: s.finalLyrics, fingerprints: s.uniqueness.fingerprints }));
 }
 
 // ---- albums ----

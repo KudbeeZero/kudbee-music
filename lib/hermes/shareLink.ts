@@ -7,6 +7,7 @@
 // hardening) and can never throw or pollute the prototype.
 import type { SongInputs, SongStructure, RhymeSchemeId } from './types';
 import { RHYME_SCHEME_IDS } from './types';
+import { CURRENT_WRITER, type WriterVersion } from './writers';
 import { isValidOccasionId, findOccasionPack, giftSongName } from './occasionPacks';
 
 /** Bumped if the token layout changes; decodeShare rejects unknown versions. */
@@ -21,7 +22,13 @@ const LYRICS_CAP = 8000;
 /** What the artist changed after generation. Inputs + seed only reproduce the FIRST draft,
  *  so anything rewritten since has to travel in the link itself. */
 export interface ShareEdits { title?: string; hook?: string; lyrics?: string }
-export interface SharedSong { inputs: SongInputs; seed: number; edits?: ShareEdits }
+export interface SharedSong {
+  inputs: SongInputs;
+  seed: number;
+  edits?: ShareEdits;
+  /** Which local writer wrote it. Links from before there was a choice carry none: writer 1. */
+  writer?: WriterVersion;
+}
 
 const STRUCTURES: SongStructure[] = ['hook-first', 'verse-first', 'radio-edit', 'short-form', 'full-song'];
 const DANGEROUS = new Set(['__proto__', 'constructor', 'prototype']);
@@ -93,12 +100,11 @@ function sanitizeEdits(raw: unknown): ShareEdits | undefined {
   return { ...(title ? { title } : {}), ...(hook ? { hook } : {}), ...(lyrics ? { lyrics } : {}) };
 }
 
-/** Encode a song's inputs + seed (plus any later edits) into a compact, URL-safe token.
- *  Without edits the token is byte-identical to the original v1 layout. */
+/** Encode a song's inputs + seed (plus any later edits) into a compact, URL-safe token. */
 export function encodeShare(inputs: SongInputs, seed: number, edits?: ShareEdits): string {
   const e = edits && sanitizeEdits({ t: edits.title, h: edits.hook, l: edits.lyrics });
   const payload = {
-    v: SHARE_VERSION, i: sanitizeInputs(inputs), s: (Number.isFinite(seed) ? seed : 0) >>> 0,
+    v: SHARE_VERSION, i: sanitizeInputs(inputs), s: (Number.isFinite(seed) ? seed : 0) >>> 0, w: CURRENT_WRITER,
     ...(e ? { e: { t: e.title, h: e.hook, l: e.lyrics } } : {}),
   };
   return toB64Url(JSON.stringify(payload));
@@ -121,7 +127,8 @@ export function decodeShare(token: string): SharedSong | null {
   const p = parsed as Record<string, unknown>;
   if (p.v !== SHARE_VERSION) return null;
   const edits = sanitizeEdits(p.e);
-  return { inputs: sanitizeInputs(p.i), seed: numOr(p.s, 0) >>> 0, ...(edits ? { edits } : {}) };
+  const writer: WriterVersion = numOr(p.w, 1) >= 2 ? 2 : 1;
+  return { inputs: sanitizeInputs(p.i), seed: numOr(p.s, 0) >>> 0, writer, ...(edits ? { edits } : {}) };
 }
 
 /** Build the full shareable URL for a token. Origin defaults to the current page. It opens

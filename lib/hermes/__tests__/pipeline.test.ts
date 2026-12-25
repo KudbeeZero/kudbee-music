@@ -100,9 +100,16 @@ describe('audience wording in lyrics', () => {
     expect(text).not.toMatch(/,,/);
   });
 
-  it('dedicates to "my people", not "mine", when no audience is given', async () => {
-    const text = await lyricsFor('');
-    expect(text).toContain('My people, this one\'s for you');
-    expect(text).not.toMatch(/\bmine, /i);
+  it('dedicates to nobody in particular when no audience is given', async () => {
+    expect(await lyricsFor('')).not.toMatch(/this one's for/i);
+  });
+
+  it.each([
+    ['Mom', 'Mom, this one\'s for you'],
+    ['my little sister', 'This one\'s for my little sister'],
+    ['Everyone who stayed', 'This one\'s for everyone who stayed'],
+    ['yourself, a year from now', 'Note to yourself'],
+  ])('dedicates to %s the way a person would say it', async (audience, line) => {
+    expect(await lyricsFor(audience)).toContain(line);
   });
 });

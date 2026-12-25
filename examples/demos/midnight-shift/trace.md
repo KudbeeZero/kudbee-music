@@ -30,8 +30,8 @@
 | **Default-Mode Network** | Considered 3 divergent angles, incl. “Tell "working" through a conversation that never happened”. |
 | &nbsp;&nbsp;↳ mPFC drift | Wandered 3 divergent angles before focusing. |
 | &nbsp;&nbsp;↳ Thermal signature | Colors the live scan by the kind of artist you are. |
-| **Generative (right hemisphere)** | Wrote the hook from 5 candidates → “For everyone, I grind through the nobody”. |
-| &nbsp;&nbsp;↳ Hook furnace | Forged 5 candidates → “For everyone, I grind through the nobody”. |
+| **Generative (right hemisphere)** | Wrote the hook from 5 candidates → “Working the graveyard shift”. |
+| &nbsp;&nbsp;↳ Hook furnace | Forged 5 candidates → “Working the graveyard shift”. |
 | &nbsp;&nbsp;↳ Persona overlay | 6 anonymized craft-DNA archetypes on tap. |
 | &nbsp;&nbsp;↳ Voice mirror | Compares each song to your learned voice (in the studio, from your vault). |
 | &nbsp;&nbsp;↳ Imagery studio | Cover prompt drafted: “Album cover, square 1:1. Cinematic, tired bu…”. |
@@ -41,8 +41,8 @@
 | &nbsp;&nbsp;↳ Safety screen | 0 famous-phrase flags on the lead hook. |
 | &nbsp;&nbsp;↳ Hook council | Ranked 5 hooks across challenge · crave · confidence. |
 | &nbsp;&nbsp;↳ Semantic auditor _(CLI lane)_ | Meaning-level paraphrase check — runs in the CLI eval lane. |
-| **Reward circuit** | Crave-ability 75/100 (returns 1, mutation 0.5, brevity 0.75, singability 0.71) — Compulsive — you'll want it again. |
-| &nbsp;&nbsp;↳ VTA spark | Crave-ability 75/100 — Compulsive — you'll want it again. |
+| **Reward circuit** | Crave-ability 93/100 (returns 1, mutation 1, brevity 1, singability 0.63) — Compulsive — you'll want it again. |
+| &nbsp;&nbsp;↳ VTA spark | Crave-ability 93/100 — Compulsive — you'll want it again. |
 | &nbsp;&nbsp;↳ OFC valuation | Turns your profile into reward-guided next moves (studio). |
 | **Decision (corpus callosum)** | A&R verdict: Certified banger — ship it. (93/100). The artist gets the final choice. |
 | &nbsp;&nbsp;↳ dlPFC writers-room | 9-step craft process on call. |
@@ -61,9 +61,9 @@
 
 ## 🎯 The result
 
-- **Lead hook:** “For everyone, I grind through the nobody” _(chosen from 5 candidates)_
+- **Lead hook:** “Working the graveyard shift” _(chosen from 5 candidates)_
 - **Rhyme:** scheme AABB, 100% density
-- **Crave-ability:** 75/100
+- **Crave-ability:** 93/100
 - **Originality:** 100/100
 - **Banger score:** **93/100** — _Certified banger — ship it._
 

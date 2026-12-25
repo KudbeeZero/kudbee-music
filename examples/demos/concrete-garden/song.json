@@ -20,103 +20,103 @@
   "conceptSummary": "Boom-Bap Hip-Hop record for the block: growing something beautiful out of a place that was supposed to break you — delivered defiant, hopeful, hard-earned, voiced as gritty.",
   "hookOptions": [
     {
-      "text": "I been quiet but I never let it show",
-      "angle": "confessional one-liner",
+      "text": "Here I am, growing something beautiful",
+      "angle": "the brief, out loud",
       "cadence": "on-beat and punchy",
-      "score": 79
+      "score": 96
     },
     {
-      "text": "Tell block I made it out the valley",
-      "angle": "call-and-response chant",
-      "cadence": "on-beat and punchy",
-      "score": 97
-    },
-    {
-      "text": "For block, I pray through the scar",
-      "angle": "anthem declaration",
-      "cadence": "bouncy triplets",
+      "text": "Still growing something beautiful",
+      "angle": "your line, sung plain",
+      "cadence": "floating melodic",
       "score": 93
     },
     {
-      "text": "Still standing where the ember used to be",
-      "angle": "melodic question",
-      "cadence": "half-time, laid back",
-      "score": 97
+      "text": "I'm growing something beautiful",
+      "angle": "your words, straight",
+      "cadence": "floating melodic",
+      "score": 95
     },
     {
-      "text": "This one's for the harvest that raised me",
-      "angle": "confessional one-liner",
-      "cadence": "floating melodic",
-      "score": 91
+      "text": "I'm learning to be on my side",
+      "angle": "the quiet version",
+      "cadence": "on-beat and punchy",
+      "score": 71
+    },
+    {
+      "text": "One small thing at a time",
+      "angle": "what you’d say after",
+      "cadence": "on-beat and punchy",
+      "score": 71
     }
   ],
   "chosenHook": {
-    "text": "Tell block I made it out the valley",
-    "angle": "call-and-response chant",
+    "text": "Here I am, growing something beautiful",
+    "angle": "the brief, out loud",
     "cadence": "on-beat and punchy",
-    "score": 97
+    "score": 96
   },
   "sections": [
     {
       "label": "Intro",
       "lines": [
-        "Block, this one's for you"
+        "This one's for the block"
       ]
     },
     {
       "label": "Hook",
       "lines": [
-        "Tell block I made it out the valley",
-        "Tell block I made it out the valley",
-        "All this place, I earned it slow",
-        "Tell block I made it out the valley"
+        "Here I am, growing something beautiful",
+        "One foot down and then one foot more",
+        "Here I am, growing something beautiful",
+        "I made it as far as the kitchen door"
       ]
     },
     {
       "label": "Verse 1",
       "lines": [
-        "It started with the place and the glow",
-        "Nothing in my hands but scar and the flow",
-        "Grew up on mountain, chasing the flight",
-        "They handed me gravel instead of the sight"
+        "Something came up through a crack in the ground",
+        "I didn't plant it, it just came around",
+        "I said I was busy, I said I was beat",
+        "I ate my dinner still on my feet"
       ]
     },
     {
       "label": "Hook",
       "lines": [
-        "Tell block I made it out the valley",
-        "Tell block I made it out the valley",
-        "All this place, I earned it slow",
-        "Tell block I made it out the valley"
+        "Here I am, growing something beautiful",
+        "One foot down and then one foot more",
+        "Here I am, growing something beautiful",
+        "I made it as far as the kitchen door"
       ]
     },
     {
       "label": "Verse 2",
       "lines": [
-        "Took that mountain and turned it to a brain",
-        "Stakes got higher, candle became the train",
-        "Put the debt down, reaching for the name",
-        "Everything changed, traded place for the game"
+        "I went for a walk and I got to the trees",
+        "I sat with my hands on the tops of my knees",
+        "Dirt in the lines of the palm of my hand",
+        "I put down some seeds in the worst kind of land"
       ]
     },
     {
       "label": "Bridge",
       "lines": [
-        "Wouldn't trade the debt for a flight",
-        "Made my peace with gravel and the sight"
+        "I thought being strong meant I didn't let on",
+        "It's saying I'm tired and still being here at dawn"
       ]
     },
     {
       "label": "Hook",
       "lines": [
-        "Tell block I made it out the valley",
-        "And block know I build for it",
-        "Tell block I made it out the valley",
-        "Tell block I made it out the valley"
+        "Here I am, growing something beautiful",
+        "Slow it down, let the breath come in",
+        "Here I am, growing something beautiful",
+        "I'm not gonna let the bad nights win"
       ]
     }
   ],
-  "finalLyrics": "[Intro]\nBlock, this one's for you\n\n[Hook]\nTell block I made it out the valley\nTell block I made it out the valley\nAll this place, I earned it slow\nTell block I made it out the valley\n\n[Verse 1]\nIt started with the place and the glow\nNothing in my hands but scar and the flow\nGrew up on mountain, chasing the flight\nThey handed me gravel instead of the sight\n\n[Hook]\nTell block I made it out the valley\nTell block I made it out the valley\nAll this place, I earned it slow\nTell block I made it out the valley\n\n[Verse 2]\nTook that mountain and turned it to a brain\nStakes got higher, candle became the train\nPut the debt down, reaching for the name\nEverything changed, traded place for the game\n\n[Bridge]\nWouldn't trade the debt for a flight\nMade my peace with gravel and the sight\n\n[Hook]\nTell block I made it out the valley\nAnd block know I build for it\nTell block I made it out the valley\nTell block I made it out the valley",
+  "finalLyrics": "[Intro]\nThis one's for the block\n\n[Hook]\nHere I am, growing something beautiful\nOne foot down and then one foot more\nHere I am, growing something beautiful\nI made it as far as the kitchen door\n\n[Verse 1]\nSomething came up through a crack in the ground\nI didn't plant it, it just came around\nI said I was busy, I said I was beat\nI ate my dinner still on my feet\n\n[Hook]\nHere I am, growing something beautiful\nOne foot down and then one foot more\nHere I am, growing something beautiful\nI made it as far as the kitchen door\n\n[Verse 2]\nI went for a walk and I got to the trees\nI sat with my hands on the tops of my knees\nDirt in the lines of the palm of my hand\nI put down some seeds in the worst kind of land\n\n[Bridge]\nI thought being strong meant I didn't let on\nIt's saying I'm tired and still being here at dawn\n\n[Hook]\nHere I am, growing something beautiful\nSlow it down, let the breath come in\nHere I am, growing something beautiful\nI'm not gonna let the bad nights win",
   "production": {
     "tempoBpm": 92,
     "drums": "minimal knock, heavy kick",
@@ -167,71 +167,71 @@
       "label": "Hook hit",
       "startHint": "first chorus",
       "durationSec": 15,
-      "caption": "“Tell block I made it out the valley” 🎧 #newmusic",
-      "hookLine": "Tell block I made it out the valley"
+      "caption": "“Here I am, growing something beautiful” 🎧 #newmusic",
+      "hookLine": "Here I am, growing something beautiful"
     },
     {
       "label": "Verse opener",
       "startHint": "verse 1, bar 1",
       "durationSec": 12,
       "caption": "the story starts here 👀",
-      "hookLine": "It started with the place and the glow"
+      "hookLine": "Something came up through a crack in the ground"
     },
     {
       "label": "Bridge turn",
       "startHint": "bridge",
       "durationSec": 18,
       "caption": "wait for it…",
-      "hookLine": "Wouldn't trade the debt for a flight"
+      "hookLine": "I thought being strong meant I didn't let on"
     }
   ],
-  "promoCaption": "“Tell block I made it out the valley” — new one for the block. #growing #something #boom-baphip-hop",
+  "promoCaption": "“Here I am, growing something beautiful” — new one for the block. #growing #something #boom-baphip-hop",
   "uniqueness": {
     "score": 100,
     "flags": [
       {
         "kind": "repeated-hook",
-        "detail": "hook line repeats 9× — consider varying one word",
-        "line": "Tell block I made it out the valley"
+        "detail": "hook line repeats 6× — consider varying one word",
+        "line": "Here I am, growing something beautiful"
       }
     ],
     "fingerprints": [
-      "93ba72e8",
-      "97011738",
-      "97011738",
-      "9eeca1d9",
-      "97011738",
-      "ef25e26e",
-      "661617c9",
-      "1ec6b2cf",
-      "80a065bd",
-      "97011738",
-      "97011738",
-      "9eeca1d9",
-      "97011738",
-      "26e353e6",
-      "6956302e",
-      "be6c4bc6",
-      "230210c1",
-      "e1f9d253",
-      "a87c3e90",
-      "97011738",
-      "f085e503",
-      "97011738",
-      "97011738"
+      "dae21542",
+      "9b0af8e8",
+      "132311a8",
+      "9b0af8e8",
+      "81942db6",
+      "d5f67e73",
+      "a7c3634e",
+      "1c00e2d6",
+      "1e14b467",
+      "9b0af8e8",
+      "132311a8",
+      "9b0af8e8",
+      "81942db6",
+      "29b786d6",
+      "6df47cdf",
+      "aee74f95",
+      "9a57756",
+      "33375451",
+      "9441ff2d",
+      "9b0af8e8",
+      "98e654c2",
+      "9b0af8e8",
+      "92ea863a"
     ],
     "bannedWordsHit": [],
     "rewriteSuggestions": []
   },
   "score": {
-    "hookStrength": 15,
+    "hookStrength": 20,
     "emotionalClarity": 20,
     "originality": 20,
-    "replayValue": 13,
+    "replayValue": 14,
     "visualIdentity": 10,
     "shortFormPotential": 10,
     "releaseReadiness": 5,
-    "total": 93,
+    "total": 99,
     "verdict": "Certified banger — ship it."
   },
   "release": [
@@ -295,48 +295,48 @@
       "id": "hooksmith",
       "name": "Hooksmith",
       "status": "done",
-      "finding": "Lead hook: \"Tell block I made it out the valley\"",
+      "finding": "Lead hook: \"Here I am, growing something beautiful\"",
       "confidence": 95,
       "warnings": [],
       "suggestedNextAction": "Build verses from the lead hook.",
       "data": {
         "hookOptions": [
           {
-            "text": "I been quiet but I never let it show",
-            "angle": "confessional one-liner",
+            "text": "Here I am, growing something beautiful",
+            "angle": "the brief, out loud",
             "cadence": "on-beat and punchy",
-            "score": 79
+            "score": 96
           },
           {
-            "text": "Tell block I made it out the valley",
-            "angle": "call-and-response chant",
-            "cadence": "on-beat and punchy",
-            "score": 97
-          },
-          {
-            "text": "For block, I pray through the scar",
-            "angle": "anthem declaration",
-            "cadence": "bouncy triplets",
+            "text": "Still growing something beautiful",
+            "angle": "your line, sung plain",
+            "cadence": "floating melodic",
             "score": 93
           },
           {
-            "text": "Still standing where the ember used to be",
-            "angle": "melodic question",
-            "cadence": "half-time, laid back",
-            "score": 97
+            "text": "I'm growing something beautiful",
+            "angle": "your words, straight",
+            "cadence": "floating melodic",
+            "score": 95
           },
           {
-            "text": "This one's for the harvest that raised me",
-            "angle": "confessional one-liner",
-            "cadence": "floating melodic",
-            "score": 91
+            "text": "I'm learning to be on my side",
+            "angle": "the quiet version",
+            "cadence": "on-beat and punchy",
+            "score": 71
+          },
+          {
+            "text": "One small thing at a time",
+            "angle": "what you’d say after",
+            "cadence": "on-beat and punchy",
+            "score": 71
           }
         ],
         "chosenHook": {
-          "text": "Tell block I made it out the valley",
-          "angle": "call-and-response chant",
+          "text": "Here I am, growing something beautiful",
+          "angle": "the brief, out loud",
           "cadence": "on-beat and punchy",
-          "score": 97
+          "score": 96
         }
       }
     },
@@ -353,59 +353,59 @@
           {
             "label": "Intro",
             "lines": [
-              "Block, this one's for you"
+              "This one's for the block"
             ]
           },
           {
             "label": "Hook",
             "lines": [
-              "Tell block I made it out the valley",
-              "Tell block I made it out the valley",
-              "All this place, I earned it slow",
-              "Tell block I made it out the valley"
+              "Here I am, growing something beautiful",
+              "One foot down and then one foot more",
+              "Here I am, growing something beautiful",
+              "I made it as far as the kitchen door"
             ]
           },
           {
             "label": "Verse 1",
             "lines": [
-              "It started with the place and the glow",
-              "Nothing in my hands but scar and the flow",
-              "Grew up on mountain, chasing the flight",
-              "They handed me gravel instead of the sight"
+              "Something came up through a crack in the ground",
+              "I didn't plant it, it just came around",
+              "I said I was busy, I said I was beat",
+              "I ate my dinner still on my feet"
             ]
           },
           {
             "label": "Hook",
             "lines": [
-              "Tell block I made it out the valley",
-              "Tell block I made it out the valley",
-              "All this place, I earned it slow",
-              "Tell block I made it out the valley"
+              "Here I am, growing something beautiful",
+              "One foot down and then one foot more",
+              "Here I am, growing something beautiful",
+              "I made it as far as the kitchen door"
             ]
           },
           {
             "label": "Verse 2",
             "lines": [
-              "Took that mountain and turned it to a brain",
-              "Stakes got higher, candle became the train",
-              "Put the debt down, reaching for the name",
-              "Everything changed, traded place for the game"
+              "I went for a walk and I got to the trees",
+              "I sat with my hands on the tops of my knees",
+              "Dirt in the lines of the palm of my hand",
+              "I put down some seeds in the worst kind of land"
             ]
           },
           {
             "label": "Bridge",
             "lines": [
-              "Wouldn't trade the debt for a flight",
-              "Made my peace with gravel and the sight"
+              "I thought being strong meant I didn't let on",
+              "It's saying I'm tired and still being here at dawn"
             ]
           },
           {
             "label": "Hook",
             "lines": [
-              "Tell block I made it out the valley",
-              "And block know I build for it",
-              "Tell block I made it out the valley",
-              "Tell block I made it out the valley"
+              "Here I am, growing something beautiful",
+              "Slow it down, let the breath come in",
+              "Here I am, growing something beautiful",
+              "I'm not gonna let the bad nights win"
             ]
           }
         ]
@@ -497,7 +497,7 @@
       "finding": "Uniqueness 100/100 · 1 flag(s).",
       "confidence": 90,
       "warnings": [
-        "hook line repeats 9× — consider varying one word"
+        "hook line repeats 6× — consider varying one word"
       ],
       "suggestedNextAction": "Clean — proceed.",
       "data": {
@@ -506,34 +506,34 @@
           "flags": [
             {
               "kind": "repeated-hook",
-              "detail": "hook line repeats 9× — consider varying one word",
-              "line": "Tell block I made it out the valley"
+              "detail": "hook line repeats 6× — consider varying one word",
+              "line": "Here I am, growing something beautiful"
             }
           ],
           "fingerprints": [
-            "93ba72e8",
-            "97011738",
-            "97011738",
-            "9eeca1d9",
-            "97011738",
-            "ef25e26e",
-            "661617c9",
-            "1ec6b2cf",
-            "80a065bd",
-            "97011738",
-            "97011738",
-            "9eeca1d9",
-            "97011738",
-            "26e353e6",
-            "6956302e",
-            "be6c4bc6",
-            "230210c1",
-            "e1f9d253",
-            "a87c3e90",
-            "97011738",
-            "f085e503",
-            "97011738",
-            "97011738"
+            "dae21542",
+            "9b0af8e8",
+            "132311a8",
+            "9b0af8e8",
+            "81942db6",
+            "d5f67e73",
+            "a7c3634e",
+            "1c00e2d6",
+            "1e14b467",
+            "9b0af8e8",
+            "132311a8",
+            "9b0af8e8",
+            "81942db6",
+            "29b786d6",
+            "6df47cdf",
+            "aee74f95",
+            "9a57756",
+            "33375451",
+            "9441ff2d",
+            "9b0af8e8",
+            "98e654c2",
+            "9b0af8e8",
+            "92ea863a"
           ],
           "bannedWordsHit": [],
           "rewriteSuggestions": []
@@ -581,22 +581,22 @@
             "label": "Hook hit",
             "startHint": "first chorus",
             "durationSec": 15,
-            "caption": "“Tell block I made it out the valley” 🎧 #newmusic",
-            "hookLine": "Tell block I made it out the valley"
+            "caption": "“Here I am, growing something beautiful” 🎧 #newmusic",
+            "hookLine": "Here I am, growing something beautiful"
           },
           {
             "label": "Verse opener",
             "startHint": "verse 1, bar 1",
             "durationSec": 12,
             "caption": "the story starts here 👀",
-            "hookLine": "It started with the place and the glow"
+            "hookLine": "Something came up through a crack in the ground"
           },
           {
             "label": "Bridge turn",
             "startHint": "bridge",
             "durationSec": 18,
             "caption": "wait for it…",
-            "hookLine": "Wouldn't trade the debt for a flight"
+            "hookLine": "I thought being strong meant I didn't let on"
           }
         ]
       }
@@ -605,29 +605,29 @@
       "id": "ar-judge",
       "name": "A&R Judge",
       "status": "done",
-      "finding": "Banger 93/100 · crave-ability 76/100 — Certified banger — ship it.",
+      "finding": "Banger 99/100 · crave-ability 96/100 — Certified banger — ship it.",
       "confidence": 82,
       "warnings": [],
       "suggestedNextAction": "Green-light.",
       "data": {
         "score": {
-          "hookStrength": 15,
+          "hookStrength": 20,
           "emotionalClarity": 20,
           "originality": 20,
-          "replayValue": 13,
+          "replayValue": 14,
           "visualIdentity": 10,
           "shortFormPotential": 10,
           "releaseReadiness": 5,
-          "total": 93,
+          "total": 99,
           "verdict": "Certified banger — ship it."
         },
         "crave": {
-          "score": 76,
+          "score": 96,
           "factors": {
             "returns": 1,
-            "mutation": 0.5,
-            "brevity": 0.75,
-            "singability": 0.74
+            "mutation": 1,
+            "brevity": 1,
+            "singability": 0.79
           },
           "note": "Compulsive — you'll want it again."
         }
@@ -675,7 +675,7 @@
     }
   ],
   "cognition": {
-    "firstThought": "Tell block I made it out the valley",
+    "firstThought": "Here I am, growing something beautiful",
     "secondThought": [
       {
         "key": "true",

@@ -1,0 +1,906 @@
+{
+  "note": "The songbook: original rhymed couplets, written by hand for this app, grouped by the kind of story a brief tells. Read by lib/hermes/songbook.ts for the free local writer. 'a / b' is a couplet; '/ +b' means line b only makes sense straight after line a; a leading '~' marks a near-rhyme (used when Rhyme is set to loose). {np} takes a thing named in the brief. songbook.test.ts checks every line for rhyme, avoid-words and famous phrases. Shipped lines are frozen, because share links are rebuilt from them: see writerVersions.test.ts for how to add more.",
+  "worlds": {
+    "grief": {
+      "match": ["funeral*", "grief", "griev*", "died", "dead", "death", "dying", "passed", "passing", "buried", "burial", "grave", "graveside", "heaven", "mourn*", "memorial", "widow*", "cancer", "ashes", "rest in peace", "lost my mom", "lost my mother", "lost my dad", "lost my father", "lost my brother", "lost my sister", "lost my son", "lost my daughter", "lost my friend", "lost my best friend", "lost my grandma", "lost my grandpa", "losing my mom", "losing my dad", "losing my brother", "losing my sister", "losing my best friend"],
+      "intro": ["It's quiet in the house tonight", "I don't know how to start this one", "I wish you could hear this"],
+      "hooks": ["I still save a seat for you", "Nobody told me it would be this quiet", "I'm still learning how to miss you", "Your number's still in my phone"],
+      "setup": [
+        "Your jacket's on the hook behind the door / Nobody moves it, nobody's sure what for",
+        "They brought us food we couldn't eat / I kept on saving you a seat",
+        "I wore the suit I never wear / Shook forty hands and wasn't there",
+        "Your number's still saved in my phone / I call it when I'm home alone",
+        "The house was loud, then no one stayed / I washed the cups and then I prayed",
+        "I told them all that I was fine / Your name still sits up next to mine",
+        "Somebody laughed the way you do / I turned around and looked for you",
+        "The radio found that song you knew / I sang the half that belonged to you",
+        "~I kept the voicemail that you left / I play it back and hold my breath"
+      ],
+      "turn": [
+        "Some days I'm good until I'm not / I'm scared of all that I forgot",
+        "I found your writing on a list / +Of all the little things I missed",
+        "They say it's time to pack your things / I kept the watch, I kept the rings",
+        "I told your joke, I got it wrong / They laughed like you were there all along",
+        "I say your name so it won't go / I tell it to kids you'll never know",
+        "I got the call, I got the news / I still can't bring myself to move your shoes",
+        "I thought I'd break, I bent instead / I still hear all the things you said",
+        "The world went back to work by noon / I swear it felt a year too soon",
+        "I still set the table for one too many / They ask for stories and I've got plenty"
+      ],
+      "bridge": [
+        "If love could keep a person here / +You'd be at this table another year",
+        "You're in the way I laugh, the way I drive / You're in the way I stay alive",
+        "I don't need signs, I don't need proof / I talk to you up on the roof",
+        "I carry you, it isn't weight / It's how I learned to stand up straight"
+      ],
+      "chorus": [
+        "I've got your laugh, I've got your name / Nothing in this house is the same",
+        "I'd give it all for one more day / I never know what I'm supposed to say",
+        "I left the porch light on for you / I don't know what else I can do",
+        "I'm holding on to what you said / I've got your voice still in my head",
+        "The road is long, the radio's low / There's no right way to let you go",
+        "I talk to you like you can hear / I swear tonight you're somewhere near"
+      ]
+    },
+    "pet": {
+      "match": ["losing my dog", "lost my dog", "losing my cat", "lost my cat", "dog died", "cat died", "puppy died", "put my dog down", "put my cat down", "old dog", "losing our dog", "miss my dog", "miss my cat"],
+      "intro": ["Come on, one more walk", "The house is too tidy now"],
+      "hooks": ["Best friend I ever had", "I still save you the crust", "You waited by the door"],
+      "setup": [
+        "Your bowl's by the back door, I walk right around / I still drop a crust and look down at the ground",
+        "The lead's on the hook and the hair's on the chair / I come in the door and I wait for you there",
+        "I still wake at six like you're wanting to go / I walk the same corner, I take it real slow",
+        "You knew by the engine which car was mine / You'd be at the window by quarter past nine"
+      ],
+      "turn": [
+        "They say you were only an animal, friend / You sat with me nights that I thought wouldn't end",
+        "You never once asked me to be someone more / You just wanted me coming in through that door",
+        "I held your old head and I told you, good boy / You looked at me tired and full up with joy",
+        "I found one more ball at the back of the shed / I stood there and laughed and I sat down instead"
+      ],
+      "bridge": [
+        "If there's a field, then I hope there's a stream / I hope that you're running the way that you'd dream",
+        "You had a short life and you gave it to me / I'll never know why, but you gave it for free"
+      ],
+      "chorus": [
+        "You were my morning, you were my friend / I had you with me to the very end",
+        "The door goes click and there's nobody near / I still say hello like you're waiting in here",
+        "You never cared what I had or I did / You'd run up to meet me like I was a kid"
+      ]
+    },
+    "letgo": {
+      "match": ["goodbye*", "leaving for", "leaving me", "going away", "moving away", "moving out", "off to college", "leaves for", "let you go", "letting you go", "letting go", "empty nest", "last day", "airport", "deploy*", "growing up so fast", "grown up", "walk away"],
+      "intro": ["The car's all packed", "I said I wouldn't cry", "One more time around the driveway"],
+      "hooks": ["Call me when you get there", "I'll leave the light on", "Go on, I'll be right here", "You were always gonna go"],
+      "setup": [
+        "Your boxes fill the whole back seat / I keep on looking down at my feet",
+        "I checked your tires, I checked the rest / I said what I say when I'm doing my best",
+        "You used to fit in the crook of my arm / I used to be your only alarm",
+        "I taught you how to tie your shoe / I never thought what it would lead to",
+        "The house is clean for the first time in years / I'd trade it all for the noise in my ears",
+        "You packed the photo off the wall / There's a square of clean paint in the hall",
+        "I wrote you a note and I put it away / There was too much in it to say today",
+        "You said it's only a couple of hours / I stood in the yard and I watered the flowers",
+        "~I made your favorite one more time / We both pretended we were fine"
+      ],
+      "turn": [
+        "I drove back slow, I took the long way / I had so much I forgot to say",
+        "I set out one plate more than I need / Your chair's got nobody there to feed",
+        "You called last night and you sounded grown / You laughed at something I'd never known",
+        "I keep your door just open a crack / I'm not waiting up, but I'd love you back",
+        "~I hope they see what I always saw / I hope you eat, I hope you call",
+        "You don't need me to hold the wheel / I'm proud of you, and I'm scared, and it's real",
+        "It's not the end, it's a longer line / Your hand still knows its way to mine",
+        "I raised you up to walk out that door / I just didn't know what I raised you for"
+      ],
+      "bridge": [
+        "Love's not a thing that you hold in place / It's learning to smile with a wet face",
+        "I gave you roots, you wanted the sky / I'm not gonna ask you the reason why",
+        "Whatever you break, whatever you owe / There's always a key and a place to go",
+        "You take the road, I'll take the wait / I'll be the one still at the gate"
+      ],
+      "chorus": [
+        "~Take my sweater, take my time / Take whatever you need of mine",
+        "The driveway's long, the engine's on / I'll still be waving when you're gone",
+        "Go get the world, go make it yours / I'll keep the lights on, I'll keep these doors",
+        "I'm letting go, I'm holding tight / I left you the key and I left on the light",
+        "Nobody tells you how to do this part / You just hand over half of your heart",
+        "You were so small, it was so fast / I should have known it couldn't last"
+      ]
+    },
+    "newlove": {
+      "match": ["falling for", "falling in love", "in love", "fall in love", "crush", "first date", "first kiss", "kiss*", "butterflies", "love at first", "my girl", "my man", "soulmate", "someone new", "the one", "marry*", "wedding", "propos*", "love you", "loving you", "valentine*", "love song", "?love"],
+      "intro": ["Okay, don't laugh", "I wasn't looking for this", "I've been meaning to tell you"],
+      "hooks": ["Don't tell nobody, but it's you", "I didn't see you coming", "Stay a little longer", "It was always gonna be you"],
+      "setup": [
+        "You stole my hoodie, you stole my fries / I got caught staring at your eyes",
+        "I practiced it all the way to your street / I forgot my own name and looked at my feet",
+        "You laugh too loud and you don't care / You had some rain still in your hair",
+        "I said goodnight, I didn't go / I stood outside like a fool in the snow",
+        "My friends all know, they saw it first / I played it cool, I played it the worst",
+        "You texted me at ten to three / I read it like it was poetry",
+        "I had a plan, I had a speech / You kicked your shoes off, you were out of reach",
+        "We split a slice, we shared a chair / I'd have moved in with you right there",
+        "You ordered for me and you got it right / We closed the place down on a Tuesday night"
+      ],
+      "turn": [
+        "I learned your coffee, I learned your walk / I learned to shut up and let you talk",
+        "You left your ring on the edge of my sink / I've read a whole book into it, I think",
+        "~I used to say I was fine on my own / Now I hate the sound of an empty home",
+        "I'm scared of this, I'm still right here / I haven't been this scared in years, my dear",
+        "You met my mother, she poured you a drink / She winked at me and I turned pink",
+        "It could go wrong, I know it might / I'd do it again for a single night",
+        "You fell asleep right in the middle of a song / I missed my stop and I rode along",
+        "I'm not that smooth, I'm not that brave / You're the only thing I'd ever save"
+      ],
+      "bridge": [
+        "If you say no, I'll be all right / I'll just think about you day and night",
+        "I don't want perfect, I want the mess / I want your no and I want your yes",
+        "It took me a while to say it plain / I'd wait for you in the pouring rain",
+        "I've been to a dozen towns and back / You're the only place I'd ever unpack"
+      ],
+      "chorus": [
+        "I'm trying hard to play it cool / I'm grinning like a kid in school",
+        "Say the word and I'll come through / There's nobody else, there's only you",
+        "My heart's so loud I can't think straight / I'm early, love, and I'll always wait",
+        "I had my walls, you had the key / Look what you went and did to me",
+        "Come a little closer, stay a while / I'd cross the city for that smile",
+        "I don't know how, I don't know when / Just look at me like that again"
+      ]
+    },
+    "heartbreak": {
+      "match": ["breakup", "break up", "breaking up", "broke up", "heartbreak*", "heartbroken", "broken heart", "my ex", "ex", "cheat*", "divorce*", "left me", "over you", "over her", "over him", "without you", "moving on", "move on", "used to love", "don't love", "lied", "lies", "betray*", "miss her", "miss him", "toxic", "separated", "ended", "too soon", "cheated on me", "got married"],
+      "intro": ["I deleted this twice", "You're not gonna hear this one", "It's been a month, I think"],
+      "hooks": ["I almost called you", "You can keep the records", "I'm better, I just miss you", "It was good until it wasn't"],
+      "setup": [
+        "You took the plants, you left the pot / You took the best of what we got",
+        "Your side's still cold, I don't cross that line / I sleep on the edge, and I say that it's fine",
+        "I found your sock behind the machine / I haven't kept this place this clean",
+        "Your mother still likes the things that I post / I miss her cooking almost the most",
+        "I walked by the place where we used to eat / Some other two people were sat in our seat",
+        "You left a book with the corner turned down / I read to that page and I drove out of town",
+        "I changed my hair, I changed the locks / I put all our summers in a box",
+        "The lease is up at the end of the year / I still set the thermostat like you're here",
+        "I learned to cook for only one / I burned it twice, I called it done"
+      ],
+      "turn": [
+        "~I heard you're happy, I heard you moved / I said I'm glad, and it's almost true",
+        "I had the last word, I had it all planned / You waved at me with a ring on your hand",
+        "I wasn't easy, I know that now / I'd tell you sorry if I knew how",
+        "I blamed the job, I blamed the rain / I blamed the driver, I missed the train",
+        "I stopped checking what time you got on / One day I looked and the ache was gone",
+        "I kept the good parts, I let go the rest / I'm not what you wanted, I gave you my best",
+        "I don't go down that street anymore / I don't look up at the second floor",
+        "I drove right by and I didn't slow / That's the furthest I've had to go"
+      ],
+      "bridge": [
+        "~I don't want you back, I want me then / Before I knew how a good thing can end",
+        "Some things don't end, they just wear thin / You close the door and the cold gets in",
+        "~We were two good people at the wrong time / I'll keep your secrets, you hang on to mine",
+        "One day I'll hear your name in a crowd / I won't turn around and I won't say it loud"
+      ],
+      "chorus": [
+        "I typed it out, I let it go / There's nothing in there that you don't know",
+        "I'm doing fine, I'm doing great / I only miss you when it's late",
+        "You were my home, you were my town / I took all of your pictures down",
+        "I'm not mad, I'm just worn through / I spent so long on being with you",
+        "It's not your fault, it's not my crime / We just ran all the way out of time",
+        "Take the couch and take the car / I hope you're good wherever you are"
+      ]
+    },
+    "comeup": {
+      "match": ["come-up", "come up", "from nothing", "made it out", "making it out", "out the mud", "hustl*", "grind*", "struggle*", "proving", "prove*", "doubt*", "success*", "winning", "win", "believed in me", "?money", "paper", "rich", "gold", "climb*", "trophy", "champion*", "underdog", "chasing", "chase", "dream", "dreams", "ambition", "?hungry", "triumph*", "victory", "made it", "worth"],
+      "intro": ["They told me sit down", "Same shoes, different year", "Let me tell it right"],
+      "hooks": ["They laughed, now they listen", "I didn't come this far to sit down", "Same kid, bigger table", "Ask me how I got here"],
+      "setup": [
+        "Four of us sharing a two-room place / I did my homework in a parking space",
+        "My shoes had holes, I walked on the side / I told the class it was just my stride",
+        "Mama put change in a coffee tin / I learned how to lose before I could win",
+        "The heat got cut in the month of the snow / I wrote my first verse by the oven's glow",
+        "I took two buses to get to the gig / Ten people came and I still went big",
+        "They passed me over, they passed me by / They spelled my name wrong, I let it fly",
+        "I had one shirt and I kept it pressed / I shook their hands like I'd been a guest",
+        "I ate off the dollar menu for a year / I slept in a car, now look who's here",
+        "~I kept a list of who said I can't / I never got mad, I just changed the plan"
+      ],
+      "turn": [
+        "Now the ones who laughed want to know what it takes / It takes ten years and a thousand mistakes",
+        "First check came and I paid the light / I sat in the kitchen and stared at it all night",
+        "They call it luck, they weren't awake / They never saw what I had to take",
+        "~I don't do speeches, I show my hands / You learn more there than from all my plans",
+        "I kept my word when it cost me rent / I know where each of those dollars went",
+        "I moved in quiet, I moved in slow / I let the work tell them all they should know",
+        "I bought my mother a door that locks / I still keep my old shoes in the box",
+        "I still get up like I'm still in debt / I haven't hit where I'm going yet"
+      ],
+      "bridge": [
+        "It was never the money, it was never the name / It was never again going home in shame",
+        "I look at that kid on the back of the bus / I tell that kid hold on, there's room for us",
+        "If it all went away I'd be all right / I know how to eat, I know how to fight",
+        "I don't need the loud ones to call me great / I need the lights paid and food on the plate"
+      ],
+      "chorus": [
+        "Started with less than you'd leave on a plate / They told me never, I told them wait",
+        "I kept my head down, I kept my pace / Now they pull out a chair and they save me a space",
+        "Nobody gave me the key to the door / I built my own house on my own floor",
+        "Put it on me, I know how to lift / I did it the hard way, I call it a gift",
+        "I took the long way, I took the stairs / I got here on work and my grandmother's prayers",
+        "Count me out and I'll count to ten / I'll get right up and I'll go again"
+      ]
+    },
+    "newstart": {
+      "match": ["quit*", "new job", "new city", "new life", "start over", "starting over", "start again", "fresh start", "begin*", "leaving home", "leaving my", "leaving this", "moving to", "to open", "opening", "own business", "new chapter", "change my life", "changing", "second chance", "retir*", "sober", "recover*", "rehab", "clean", "getting out", "break free", "freedom", "take the leap", "risk*", "reinvent*", "rebuild*", "the past", "letting the past go"],
+      "intro": ["I handed in the keys", "First day of the rest of it", "Well, I did it"],
+      "hooks": ["I'd rather be scared than sorry", "Watch me go", "This time it's mine", "I'm not going back"],
+      "setup": [
+        "I had a desk, I had a chair / I gave ten years to being there",
+        "I wrote the letter, I signed the page / I'd been a good bird in a real nice cage",
+        "I cleared my desk into one small box / I left my badge and I left the clocks",
+        "I ran the numbers, they came out wrong / I'd known the answer all along",
+        "I told my mother, she held the phone / She said be careful, she said you're grown",
+        "Woke up at five with my heart in my throat / Put on my shoes and my good winter coat",
+        "~They said you're crazy, they said you're brave / I had two months of what I'd saved",
+        "I drew it up on a paper plate / I stuck it on the fridge at a quarter to eight",
+        "I sold the car, I kept the bike / I bought a map of what I'd like"
+      ],
+      "turn": [
+        "First week was quiet, second was worse / I counted the change at the back of my purse",
+        "My hands are sore, my back is too / It's a good kind of tired when it's all for you",
+        "I burned the first one, I dropped the third / I got up again and I kept my word",
+        "~Nobody claps when the lights come on / I sweep the floor and I hum a song",
+        "I still wake up and reach for the fear / It's smaller now than it was last year",
+        "Somebody came back and they brought a friend / I cried in the back for ten minutes on end",
+        "I'm broke this month, I'm proud all the same / There's a sign out front and it's got my name",
+        "I miss the check, I don't miss the clock / I turned my own key in my own lock"
+      ],
+      "bridge": [
+        "What if it fails? Well, what if it flies? / I'm done being careful and calling it wise",
+        "I was so scared that I'd get it wrong / I was more scared I had waited too long",
+        "It's not that the fear ever goes away / You just take it with you to work that day",
+        "I'll take the worry, I'll take the weight / I'd rather be early than ten years late"
+      ],
+      "chorus": [
+        "I've got one life and it's not on hold / I'd rather be new than be safe and old",
+        "It might not work, it might fall through / There's nothing I would rather do",
+        "~I left the plan, I kept the dream / I'm somewhere in the in-between",
+        "Turn the sign and unlock the door / I don't ask for permission anymore",
+        "My knees are weak, my hands are too / I'm doing what I said I'd do",
+        "It's a little bit late, it's a little bit wild / I haven't felt this since I was a child"
+      ]
+    },
+    "hardtimes": {
+      "match": ["surviv*", "winter*", "no heat", "cold", "broke", "hunger", "poor", "poverty", "eviction", "evicted", "homeless*", "rent", "bills", "storm*", "hard times", "tough times", "barely", "getting by", "get through", "getting through", "make it through", "hold on", "holding on", "weather*", "war", "hospital", "sick", "lost everything", "laid off", "fired", "having no money", "no money", "lost my job", "losing my job", "of prison", "in prison", "locked up", "give up", "get through this"],
+      "intro": ["We've been here before", "Put the kettle on", "Count the days with me"],
+      "hooks": ["We're gonna be all right", "One more night, that's all", "We made it to morning", "Hold on to me"],
+      "setup": [
+        "We taped up the window, we hung up a sheet / We wore all our socks and we rubbed our feet",
+        "Three of us under the same thin throw / Dad said it's camping, he said let it snow",
+        "The bill was red and we put it away / We said that we'd look at it some other day",
+        "We boiled the water, we saved on the light / We told each other stories half of the night",
+        "Soup from a can and it went pretty far / We sat in the lot and we slept in the car",
+        "I walked to work with a bag on each shoe / I didn't say nothing, I didn't tell you",
+        "~The landlord knocked and we held our breath / I've been that quiet about nothing else yet",
+        "I wore my coat to the kitchen table / I paid what I could when I was able",
+        "We kept the oven door open wide / We told the kids it was summer inside"
+      ],
+      "turn": [
+        "Somebody left us a bag at the door / No name on it, just bread and some more",
+        "I learned who calls and I learned who won't / I learned what you need and the things that you don't",
+        "I sold the guitar, I kept the case / I kept a straight look on my face",
+        "It didn't break us, it bent us some / We still know the words and we still know the drum",
+        "There's ice on the inside, there's frost on the sill / We're still here breathing, we're standing here still",
+        "You took the long shift, I took the short / We passed on the stairs like two ships in port",
+        "I said a prayer that I didn't quite mean / Then the pipes came back and the water ran clean",
+        "I'm so worn out that I started to laugh / You broke the last bread and you gave me your half"
+      ],
+      "bridge": [
+        "One day we'll sit where it's warm and it's bright / And we won't even talk about this one night",
+        "It's not the cold I remember the most / It's you cutting the corners off my toast",
+        "Nobody's coming, so here's what we do / I'll hold up me and I'll hold up you",
+        "Spring doesn't ask if you did it right / It just shows up with a bit more light"
+      ],
+      "chorus": [
+        "Pull up close, the stove's still hot / It isn't much, it's what we've got",
+        "One more night and then one more day / We've come too far to be blown away",
+        "Give me your hands, I'll warm them in mine / We've seen it worse, we're gonna be fine",
+        "Count the stairs and count the change / We'll look back on this and it'll feel strange",
+        "Let it come down, let it blow / I've got you here and the lamp's down low",
+        "We don't have much, we've got the floor / We've got each other and a good strong door"
+      ]
+    },
+    "party": {
+      "match": ["danc*", "party*", "club", "friday", "saturday", "weekend", "celebrat*", "?summer", "drinks", "dj", "?tonight", "?all night", "2am", "3am", "fun", "vibe*", "turn up", "rooftop", "festival", "disco", "groove", "birthday", "house party", "freak*", "beach"],
+      "intro": ["Turn that up a little", "Shoes off, lights low", "One more song, I swear"],
+      "hooks": ["Don't let the music stop", "One more song before we go", "Nobody's going home", "Turn it up, let it shake the wall"],
+      "setup": [
+        "Shoes in a pile by the kitchen door / Half of the neighbors out on the floor",
+        "Somebody's cousin is running the sound / Somebody's uncle is spinning around",
+        "I came for a minute, I kept on my coat / Now I'm up on a chair with a song in my throat",
+        "Your hand's on my shoulder, there's salt on the rim / The lights are all green and the hallway's dim",
+        "The floorboards are bouncing, the glasses all sing / You're using a broom like a microphone thing",
+        "We said just one and we said that at nine / Now it's a quarter past quarter past fine",
+        "I don't know the steps so I make up my own / I dance like I do when I'm home alone",
+        "The windows are sweating, the bass hits the wall / Somebody's laughing out there in the hall",
+        "~Put on the one with the clap in the back / I know all the words and I missed all of that"
+      ],
+      "turn": [
+        "The cops came by and they asked us real nice / We turned it down once and we turned it up twice",
+        "You pulled me in and you spun me out / I finally got what the fuss was about",
+        "Monday is coming, so let Monday wait / I've got you till then and it's not even late",
+        "I lost my jacket, I lost my ride / I found the best seat on the step outside",
+        "We danced the slow ones, we danced them fast / I'd like to make this one song last",
+        "~The sun's coming up on a sink full of cups / Nobody's leaving, nobody gives up",
+        "~You're out of breath and you're out of time / You put your forehead right up to mine",
+        "Somebody's mother came down in her robe / She danced with us under the paper globe"
+      ],
+      "bridge": [
+        "There's gonna be mornings, there's gonna be bills / Tonight there's a song and it's giving me chills",
+        "One day we'll say it was all on a dare / I'll say I was happy, I'll say I was there",
+        "~I don't want the photo, I don't want the post / I just want the bit where you hold me close",
+        "If this is the last one, then play it slow / I'm not quite ready to let it go"
+      ],
+      "chorus": [
+        "Turn it up, let the ceiling shake / We've got the whole of the night to take",
+        "Put your hands up, put your worries down / We've got the best little room in town",
+        "Spin me round till I can't see straight / Let the dishes and the world both wait",
+        "Bare feet moving on the kitchen floor / Give me one more and then one more",
+        "I don't care if we're out of time / You take the low part and I'll take the climb",
+        "Nobody's watching, so do it wrong / We've been waiting on this all week long"
+      ]
+    },
+    "child": {
+      "match": ["my son", "my daughter", "my kids", "my children", "my kid", "my child", "my baby", "my boy", "my little girl", "my little boy", "newborn", "fatherhood", "motherhood", "being a dad", "being a mom", "becoming a father", "becoming a mother", "becoming a dad", "becoming a mom", "raising", "pregnan*", "single mom", "single dad", "first steps", "first day of school"],
+      "intro": ["You won't remember this part", "Come here, kid, sit with me", "One day you'll ask me about this"],
+      "hooks": ["It was all for you", "You're the best thing I ever did", "I've got you, go to sleep", "Look how you turned out"],
+      "setup": [
+        "You came home wrapped in a hospital sheet / I drove fifteen the whole of the street",
+        "I counted your fingers, I counted your toes / You had your grandmother's chin and her nose",
+        "You slept on my arm till my arm went dead / I learned to eat dinner one-handed instead",
+        "I had no idea and I had no guide / I had you there breathing right by my side",
+        "Your shoes were as long as the length of my thumb / You'd laugh at a spoon and a pot for a drum",
+        "I worked till late and I stood at your door / I'd watch you sleep for a minute or more",
+        "You asked me why till the sun went down / I made up the answers for half of the town",
+        "I was a mess and I hadn't a clue / I started to grow up the same day as you",
+        "You drew us a house with a big yellow sun / I look about nine feet tall in that one"
+      ],
+      "turn": [
+        "I quit what I had to, I stayed when I could / I wasn't a saint, but I tried to be good",
+        "~I've missed a few things and I know which ones / I said I was working, I said that it's done",
+        "You're tall as my shoulder, you're quick as a whip / You roll your eyes now with a hand on your hip",
+        "~I didn't have much, so I gave you my time / I gave you the bigger half of what was mine",
+        "You asked what I wanted to be at your age / I wanted to be right here on this page",
+        "I took all the hard roads so you'd have a choice / I hear something brave when I listen to your voice",
+        "I'll tell you I'm fine and I'll tell you I'm strong / You looked at me once and you knew I was wrong",
+        "You fell off the bike and you got on again / You looked back to check, I was counting to ten"
+      ],
+      "bridge": [
+        "I won't always know what to do or to say / I'll be in your corner on your very worst day",
+        "You don't owe me nothing, you don't owe me a dime / Just call me from somewhere from time to time",
+        "If you get it wrong, then you get it wrong here / I'll put on the kettle, I'll lend you an ear",
+        "They'll tell you be bigger, they'll tell you be more / You were enough when you came through the door"
+      ],
+      "chorus": [
+        "I'd carry it twice so you'd carry it none / You'll know what I mean when you've got your own one",
+        "Whatever I did and whatever I do / The good parts were always on account of you",
+        "Sleep if you're tired and run if you're not / I'll give you whatever it is that I've got",
+        "You've got my heart walking round in your shoes / There's nothing I've got that I'm scared to lose",
+        "I held your hand and you held on tight / You made me want to get all of it right",
+        "The days go slow and the years go fast / I'm trying to make this one minute last"
+      ]
+    },
+    "devotion": {
+      "match": ["?my wife", "?my husband", "?my partner", "?married", "marriage", "years together", "anniversary", "?grow old", "?growing old", "old together", "old love", "still in love", "still love", "always love", "forever", "each other", "years of marriage", "devot*"],
+      "intro": ["Come dance with me a second", "We're not kids anymore", "I don't say this enough"],
+      "hooks": ["Still you, after all this time", "I'd marry you again", "You and me and the kitchen light", "I'm not done loving you"],
+      "setup": [
+        "Your reading glasses are up in your hair / You've turned the house over to find them somewhere",
+        "You take the left side and you take all the sheet / You warm up in winter on my poor feet",
+        "We argue the map and we argue the heat / You save me the end of the bread to eat",
+        "You leave me a note on the coffee machine / I've kept all the good ones since we were nineteen",
+        "I know by the keys if your day was bad / I make you the soup that your mother had",
+        "You sing the wrong words with your hand on the wheel / I've never corrected you, that's how I feel",
+        "Two mugs in the sink and your coat on the chair / I like that wherever I look, you're there",
+        "We painted this hall in the first year we had / You picked out the yellow, it still looks bad"
+      ],
+      "turn": [
+        "We had the lean years, we had the long nights / We held it together by turning off lights",
+        "I've seen you at your worst and I've seen you afraid / I've never been sorry for one day I stayed",
+        "You got a bit gray and I got a bit slow / There's no one I'd rather have next to me, though",
+        "I said something stupid, I slept on the couch / You threw me a blanket and called me a grouch",
+        "You held my hand in the waiting room / You told me a joke and it lifted the gloom",
+        "The kids are all sleeping, the dishes can wait / Come sit on the step with me, it isn't too late",
+        "I thought love was lightning, I thought it was loud / It's you finding me at the back of a crowd"
+      ],
+      "bridge": [
+        "I don't need it new and I don't need it wild / I need you to look at me now like you just smiled",
+        "They never write songs for the middle part / It's laundry and taxes, it's most of my heart",
+        "If I'm the first to go, then I'll save you a chair / I'll be the one waiting with wind in my hair",
+        "We made something plain and we made it to last / I'd take it all slower, it went by too fast"
+      ],
+      "chorus": [
+        "Give me your hand, let the radio play / I'd pick you again on an ordinary day",
+        "You're my good morning, you're my good night / You're all of my wrong and you're most of my right",
+        "All of these years and I still get it wrong / I still want to walk in with you to our song",
+        "I know your laugh from three rooms away / I'd cross any ocean to hear it today",
+        "We've got a bad roof and we've got a good view / I've got all I wanted, I've got it in you"
+      ]
+    },
+    "family": {
+      "match": ["family", "mother*", "mom", "mama", "mum", "father*", "dad", "papa", "grandma*", "grandmother*", "grandpa*", "grandfather*", "raised", "parent*", "?blood", "?gave", "sacrific*", "thank*", "gratitude", "grateful"],
+      "intro": ["I never said this out loud", "Sit down, I've got something", "This is a thank you"],
+      "hooks": ["I got it all from you", "I should have said it sooner", "You held it all together", "Everything I am is yours"],
+      "setup": [
+        "You worked the late one, you worked the day / You never told us you wanted to stay",
+        "You cut your sandwich and gave me the big side / You said you weren't hungry, I know that you lied",
+        "Your hands were rough and your voice was low / You taught me the things that you had to know",
+        "You sat on the steps till I got in at two / You never once asked, but I know that you knew",
+        "~The car didn't start and the roof let in rain / You made it a game and you did it again",
+        "You wrote my name on the inside of my coat / I've still got the coat and I've still got the note",
+        "You sang in the kitchen, you sang out of key / I thought all the houses had singing for free",
+        "You drove all night for a ten-minute game / You stood in the back and you yelled out my name",
+        "You kept your worries out on the porch / I saw you there with your small red torch"
+      ],
+      "turn": [
+        "I sound like you now when I'm calling my own / I heard your voice come out of my phone",
+        "~I found the receipts in a drawer by the stove / I counted the things that you never told",
+        "I didn't get it, I was only a kid / Now I pay the bills and I see what you did",
+        "I've got your temper, I've got your chin / I've got your way of not giving in",
+        "~I moved away and I made it alone / I still can't cook it like you do at home",
+        "You're getting slower, you hold on the rail / You still send me clippings and coupons by mail",
+        "We fought about nothing, we fought about me / You left out a plate and you made me some tea",
+        "I say it to my own, the same as you'd say / Eat something first and then go on your way"
+      ],
+      "bridge": [
+        "I can't pay it back, I know that it's true / I'll pay it forward and tell them it's you",
+        "~You never had much and you never let on / You gave us the sun and you said it just shone",
+        "If I'm half as good, then I've done all right / You're still who I call in the middle of the night",
+        "They ask who I look up to, who I admire / I think of your hands and a flat front tire"
+      ],
+      "chorus": [
+        "All that I know about standing tall / I learned from you leaning in the hall",
+        "You gave me the last of the little you had / You told me be good and you told me be glad",
+        "I've got your laugh, I've got your stride / I take you with me on the inside",
+        "You were the roof and you were the floor / You were the light on over the door",
+        "I never said it, I'm saying it now / You held us together, I'm still not sure how",
+        "~Look at my hands and you'll see your own / There's no place I go that isn't your home"
+      ]
+    },
+    "hometown": {
+      "match": ["hometown", "home town", "small town", "the town", "my town", "back home", "coming back", "childhood", "grew up", "growing up", "old days", "remember*", "nostalgi*", "memory", "memories", "years ago", "when we were young", "used to be", "old friends", "high school", "neighborhood", "my block", "the block", "ghosts", "?young"],
+      "intro": ["Nothing's changed but the paint", "I took the old road in", "You remember this street"],
+      "hooks": ["I know this road by heart", "Nothing's changed but me", "We were so young, we didn't know", "Take me back for a minute"],
+      "setup": [
+        "The sign's got a dent from the summer we drove / There's still a black mark on the side of the stove",
+        "The store on the corner's a bank and a gym / The man at the counter's the son of him",
+        "We carved our names in the back of the pew / One of us stayed and it wasn't you",
+        "Same yellow bus and the same cracked street / Same old dog looking for something to eat",
+        "I drove past the school and the windows were dark / I sat on the swing on my own in the park",
+        "We had two bikes for the five of us / We raced the dark and we raced the bus",
+        "The water tower's still missing the N / I swore that I'd never come back here again",
+        "My height's on the door frame in pencil and pen / Somebody painted around it since then",
+        "The diner still has the same cracked booth / I spilled a shake there and lost a tooth"
+      ],
+      "turn": [
+        "I ran from this place like the ground was hot / Turns out it's most of the good that I've got",
+        "They ask what I do and I tell them a bit / They tell me who died and who had to quit",
+        "The kid that I was would have laughed at my car / They'd ask what I'm doing and why it's so far",
+        "I hated the quiet, I hated the pace / Now I'd pay money to sleep in this place",
+        "Some of us left and some of us stayed / Some of us still owe a game that we played",
+        "I looked for my house and I found it was small / It used to be bigger, it used to be all",
+        "I saw your brother, he looks like you / He asked how I'd been and I said I was new",
+        "I came to say sorry, I came to say thanks / I skipped a flat stone and I sat on the banks"
+      ],
+      "bridge": [
+        "You can't go back, but you can go by / You can roll down the window and wave at the sky",
+        "I thought I had left it, I had it wrong / I've been from here the whole way along",
+        "It's not the houses, it's not the street / It's who I was with the grass on my feet",
+        "One day my kids will drive me through here / I'll point at a parking lot, grinning from ear to ear"
+      ],
+      "chorus": [
+        "~Streetlights on, time to come in / I'd give a lot to be late again",
+        "We had no money, we had no clue / We had all day and nothing to do",
+        "I know the turns with my eyes shut tight / Left at the church and then on to the right",
+        "It made me leave and it made me stay / I carry this town with me either way",
+        "Same old porch and the same old tree / The only thing different here is me",
+        "I left with a bag and a head full of steam / It looks so small when it's in a dream"
+      ]
+    },
+    "road": {
+      "match": ["driv*", "road", "highway", "roadtrip", "road trip", "travel*", "miles", "train", "truck", "motorcycle", "journey", "running away", "runaway", "headlights", "windows down", "wander*", "freeway", "midnight drive", "night drive"],
+      "intro": ["Windows down, no map", "Next exit's forty miles", "Half a tank and nowhere to be"],
+      "hooks": ["Just keep driving", "I'll know it when I see it", "A long way left and I don't mind", "The road knows where I'm going"],
+      "setup": [
+        "Half a tank and a gas station pie / Two hands on the wheel and a wide open sky",
+        "The radio's losing the station I like / I passed a kid on a rusted-out bike",
+        "~There's rain on the glass and the wipers keep time / I'm reading the names on the county-line sign",
+        "I left before light and I left you a note / I've got forty dollars sewn in my coat",
+        "White lines, white lines, one after one / I'm outrunning something, I'm chasing the sun",
+        "Coffee gone cold in the cup by my knee / There's no one for miles and there's no one but me",
+        "The motel sign's got a letter burned out / I sat in the lot and I thought about doubt",
+        "I called from a phone on the side of the store / You said come home and I said a bit more",
+        "A trucker flashed me his lights in the dark / I flashed him back and I felt a spark"
+      ],
+      "turn": [
+        "I thought I'd feel lighter the further I went / I've still got it with me, I still owe it rent",
+        "I turned the car round at a quarter to four / I couldn't remember what I left for",
+        "I told a waitress the whole of my tale / She filled up my cup and she told me don't bail",
+        "The mountains don't care who you are or you've been / They let you go by and they let you come in",
+        "I missed the exit, I missed it again / I ended up somewhere much better than then",
+        "I sang till my voice was a scrape and a croak / I laughed by myself at a five-year-old joke",
+        "There's a kind of quiet that only roads know / It's seventy fast and it still feels slow",
+        "I pulled to the shoulder, I got out to stand / I had half the desert run out of my hand"
+      ],
+      "bridge": [
+        "Maybe it's not where I'm trying to be / Maybe the driving's enough for me",
+        "I used to want answers, I used to want signs / Now I just want to stay in between the lines",
+        "You can go a long way and still be right there / I drove nine hours to sit in a chair",
+        "If I run out of road, then I'll get out and walk / I've still got some things that I'd like to talk"
+      ],
+      "chorus": [
+        "Headlights cutting a hole in the night / I don't know much, but I know this feels right",
+        "Roll down the window and let it all in / I'm not who I was and I'm not who I've been",
+        "One more mile and then one more song / I'll get there late, but I won't get there wrong",
+        "Leave me the radio, leave me the wheel / I'm just trying to feel how I feel",
+        "Nobody knows me from here to the coast / That's the part that I like the most",
+        "The dark goes by and the towns go too / I keep on driving, that's all I can do"
+      ]
+    },
+    "distance": {
+      "match": ["distance", "long distance", "far away", "?across the", "i miss", "miss my", "ocean*", "miles away", "miss you", "missing you", "apart", "time zone*", "overseas", "video call", "phone call*", "waiting for you", "come home", "tide", "connection", "sea", "other side"],
+      "intro": ["Can you hear me all right", "You're breaking up a bit", "I kept my phone on loud"],
+      "hooks": ["What time is it where you are", "I'm still on the line", "Come home when you can", "Same moon, different window"],
+      "setup": [
+        "It's morning for you and it's night over here / You sound so far and you sound so near",
+        "The screen froze up on your half-made grin / I sat and I waited for you to come in",
+        "I keep your time on the clock by the door / I know when you sleep and I know what for",
+        "You mailed me a sweater, it smells like your place / I fell asleep with it over my face",
+        "I set two plates and I propped up the phone / We ate our dinner alone, not alone",
+        "The water between us is wide and it's deep / You talk to me softly until I'm asleep",
+        "I marked up the wall with a line for each week / I practice the words for the next time we speak",
+        "You held up the phone so I'd hear the rain / I held up mine to the passing train",
+        "We watch the same movie, we both press play / You laugh half a second later than me each day"
+      ],
+      "turn": [
+        "The call dropped twice and I called you back / I'd lay it by hand, I would lay the track",
+        "We fought on a line with a two-second lag / I cried and I started to pack up a bag",
+        "~I know your new friends by the sound of their names / I nod and I smile, but it isn't the same",
+        "I priced out a ticket, I closed the page / I opened it up when I got my wage",
+        "They ask how we do it, I say I don't know / You just pick a person and then don't let go",
+        "Your voice is the last thing I hear in the day / There's a whole wide sea and it's still not in the way",
+        "~I'm tired of glass and I'm tired of wires / I want your cold feet and I want your real sighs",
+        "Three more weeks and I'm counting them down / I've cleaned the whole house and I've told the whole town"
+      ],
+      "bridge": [
+        "~If love was a matter of being close / I'd have lost you first and I'd miss you most",
+        "It's only a number, it's only some sea / There's no kind of far that can keep you from me",
+        "I've got your voice and I've got your chair / I set out two plates like you're already there",
+        "~One day we'll be bored in the very same room / I'm praying for boring, I'm praying for soon",
+        "~I don't need the flowers, I don't need the poem / I just want to hear your key coming home"
+      ],
+      "chorus": [
+        "Say my name so I know you're there / I'm holding on to a voice in the air",
+        "Leave the call on till you fall asleep / I've got a promise I mean to keep",
+        "I'm on this side and you're on that / I've still got your coat and I've still got your hat",
+        "Count the days and I'll count them too / There's an awful lot of water between me and you",
+        "I'd swim it all if I thought that I could / I'd walk it tonight if it did any good",
+        "Same old moon on a different street / I'll wait right here until we meet"
+      ]
+    },
+    "work": {
+      "match": ["shift*", "graveyard shift", "working", "work", "job", "boss", "overtime", "factory", "warehouse", "nurse*", "waitress*", "construction", "nine to five", "9 to 5", "night shift", "double shift", "paycheck", "tired", "clock in", "labor", "farmer*", "mechanic", "teacher*", "firefighter*"],
+      "intro": ["Clock says ten to eleven", "Boots by the door", "Somebody's got to do it"],
+      "hooks": ["Somebody's gotta keep the lights on", "I'll sleep when it's paid for", "Nobody sees the night shift", "Punch in, breathe, punch out"],
+      "setup": [
+        "Boots by the door and my lunch in a sack / I pull the door shut and I don't look back",
+        "Ten to eleven, I'm pinning my name / Nights all run different and still run the same",
+        "The coffee's burnt and the hallway hums / I'm counting hours on both of my thumbs",
+        "The bus is just me and a man with a mop / We nod at each other, we get the same stop",
+        "The vending machine ate my last dollar bill / I ate a cold sandwich against the sill",
+        "My back's been talking since half past two / I tell it hush up, we've got plenty to do",
+        "I know this town when it's washing its face / I know who cleans up and who runs the place",
+        "They sleep upstairs while I'm hauling the freight / I read them a story by phone around eight",
+        "I fixed up the lift and I swept up the glass / I watched the first of the morning pass"
+      ],
+      "turn": [
+        "I sleep in the day with a sheet on the pane / I dream about nothing, I dream about rain",
+        "I missed the recital, I saw it on tape / I watched it four times with my eyes out of shape",
+        "The boss drives a boat that I helped him to buy / He says we're a family and looks at the sky",
+        "I put some away in a jar on the shelf / I do it for them, but some's for myself",
+        "My kid drew a picture, it's me with a moon / It says you'll be home in the daytime soon",
+        "They don't know my name, but they'd know if I quit / The whole thing would stop and they'd notice it",
+        "I'm not complaining, I'm telling it true / There's pride in a thing when it's hard to do",
+        "I'm building a thing that nobody can see / One day they'll stand on it, taller than me"
+      ],
+      "bridge": [
+        "You won't find my picture up there on the wall / You'll find me at four in the back of the hall",
+        "I don't need a statue, I don't need a prize / I need eight hours and two closed eyes",
+        "When the sun's coming up and the streets are all gray / I'm going home and you're starting your day",
+        "It's not what I wanted, it's what I could do / I did it all right and I did it for you"
+      ],
+      "chorus": [
+        "Lights still on when the town's all asleep / The shelves don't stack and the floors don't sweep",
+        "Tired in my hands and tired in my feet / There's nothing about me that's tired of this beat",
+        "One more hour and then one more load / I'll see the sun on my way down the road",
+        "I'm not on the poster, I'm not on the sign / Look at the work and you'll see that it's mine",
+        "They get the morning because of the night / Somebody has to look after the light",
+        "Clock me in and then clock me out / This is what love is really about"
+      ]
+    },
+    "self": {
+      "match": ["confiden*", "fake", "haters", "loyal*", "respect", "my own terms", "your own terms", "myself", "yourself", "younger self", "status", "real ones", "boss up", "independent", "?strong", "worth it", "unstoppable", "power", "attitude", "refus*", "different", "snakes", "trust", "rules", "defian*", "?enough"],
+      "intro": ["I'll say it once", "Move, I'm coming through", "No, you listen"],
+      "hooks": ["I don't need the room to like me", "Say it to my face", "I know what I'm worth", "I walked in as me"],
+      "setup": [
+        "They want me smaller, they want me polite / I wore my loud jacket to dinner last night",
+        "You talk a lot for a person like you / I count what you say and I count what you do",
+        "I kept my circle as small as my fist / If you've got to ask me, you're not on the list",
+        "They all bought the car and they all bought the chair / I bought my own time and I'm still sitting there",
+        "I don't raise my voice and I don't raise a hand / I say it one time and they all understand",
+        "They smile for the photo, they count who's around / I'd rather stand up on my own bit of ground",
+        "I heard what you said when you thought I had gone / I finished my drink and I left the light on",
+        "I've been the quiet one, I've been the clown / I've been the one that they all wrote down",
+        "~You're all about looks and I'm all about time / Go get your picture, I'll stay on my grind"
+      ],
+      "turn": [
+        "I burned the script and I kept the pen / I'm done playing small for a nod now and then",
+        "You wanted my yes and you got my no / You looked so surprised when I got up to go",
+        "I've lost some people, I've lost some sleep / I never lost anything I'd want to keep",
+        "It cost me some friends and it cost me a year / I bought my own name back and I got it here",
+        "I looked in the glass and I liked what I saw / I don't need a jury, I don't need a law",
+        "They changed the rules when I learned how to play / I made a new game and I won anyway",
+        "I don't chase the table, I don't chase the seat / I stand where I stand on my own two feet",
+        "You can keep the plaque, you can keep the applause / I was doing it quietly, just because"
+      ],
+      "bridge": [
+        "It took me a while to be this at ease / I spent a long time trying to please",
+        "The kid that I was kept their eyes on the floor / I went back to tell them, not anymore",
+        "I'm not for all people, I'm fine with a few / I'd rather be hated for something true",
+        "Take off the costume, take off the grin / There's somebody better that's under the skin"
+      ],
+      "chorus": [
+        "I made my own rules, I made my own way / I don't need a vote on the things that I say",
+        "Head up, shoulders back, look at me now / You said that I couldn't, I'm showing you how",
+        "Take all the noise and take all the hype / I've never been your kind, I've never been your type",
+        "I don't bend and I don't fold / I don't do what I've been told",
+        "You can talk and you can stare / I've got no time and I've got no care",
+        "I'm not too much, I'm not too loud / I'm just not made for standing in a crowd"
+      ]
+    },
+    "inner": {
+      "match": ["anxi*", "depress*", "?alone", "lonely", "loneliness", "dark", "darkness", "overthink*", "can't sleep", "insomnia", "panic", "fear*", "afraid", "scared", "pressure", "numb", "?empty", "?lost", "healing", "heal", "mental health", "therapy", "hope*", "pray*", "faith", "strength", "overwhelm*", "my head", "my mind", "losing my mind", "thoughts", "break you", "tears", "crying"],
+      "intro": ["It's four and I'm still up", "Breathe in. Okay", "I'm telling you this once"],
+      "hooks": ["I'm still here", "It gets quiet, then it gets better", "I'm learning to be on my side", "One small thing at a time"],
+      "setup": [
+        "~Four in the morning, I'm counting the cracks / I've got a to-do list of things I can't take back",
+        "I said I was busy, I said I was beat / I ate my dinner still on my feet",
+        "My phone's been buzzing, I let it ring / I couldn't tell you a single thing",
+        "I laugh in the right place, I nod on the beat / I leave through the back and I walk down the street",
+        "I've got a tight feeling I can't explain / Like leaving the oven on, boarding a plane",
+        "The curtains are closed and the day's going by / I'm all out of tired and I'm all out of cry",
+        "I told you I'm good and I said it so well / You'd have to know me to be able to tell",
+        "I sat in the car with the engine still on / The meeting was over, my whole day was gone",
+        "~I wash the same cup and I dry it again / I'm talking to me like I'm talking to them"
+      ],
+      "turn": [
+        "I opened the window, I let in the street / I put on some music and got to my feet",
+        "I called up a friend and I told them it all / They didn't say much, but they stayed on the call",
+        "I went for a walk and I got to the trees / I sat with my hands on the tops of my knees",
+        "Some days it's a mountain, some days it's a stair / Today I got dressed and I sorted my hair",
+        "I'm learning to talk to myself like a friend / I don't have to win it, it just has to end",
+        "I wrote it all down so it's out of my head / I crossed out the worst and I kept what you said",
+        "I cried in the shower, I sang in there too / I came out the other side pink and brand new",
+        "The weight didn't leave, but I shifted my grip / I'm still on the water, I'm still on the ship"
+      ],
+      "bridge": [
+        "If you're up too, then I'll tell you what's true / It lets go of me and it'll let go of you",
+        "It's not a straight line and it's not a parade / It's just getting up on the days you're afraid",
+        "I thought being strong meant I didn't let on / It's saying I'm tired and still being here at dawn",
+        "I planted a thing in the middle of the cold / It came up in April, green and bold"
+      ],
+      "chorus": [
+        "One foot down and then one foot more / I made it as far as the kitchen door",
+        "It's loud in here, but I'm holding on / I've seen this dark and I've seen it gone",
+        "I'm not all right, but I'm on my way / I only have to do today",
+        "Slow it down, let the breath come in / I'm not gonna let the bad nights win",
+        "~Leave a light on, leave me some room / I'm coming back and I'm coming back soon",
+        "I'm still here and I'm still me / That's all I ever need to be"
+      ]
+    },
+    "friends": {
+      "match": ["my friends", "friends", "the boys", "the girls", "my crew", "the crew", "squad", "homies", "ride together", "day ones", "brotherhood", "sisterhood", "friendship", "best friends", "best friend wedding", "brother wedding", "sister wedding", "loyalty", "?my best friend", "?my brother", "?my brothers", "?my sister", "?my sisters", "?my cousin*", "?my twin"],
+      "intro": ["Get everyone in the picture", "Look at the state of us", "Who's driving?"],
+      "hooks": ["You had to be there", "Same four idiots, different year", "I'd do it all again with you", "Call me and I'm on my way"],
+      "setup": [
+        "~Five in the car and there's four working belts / We knew all the words and we knew nothing else",
+        "You lent me your couch and you lent me your key / You never sent me a bill for me",
+        "We split the check down to the final cent / Nobody could tell you where half of it went",
+        "You know the story, you tell it wrong / I let you tell it the whole night long",
+        "We met in detention, we met on the bus / Nobody thought there was much to us",
+        "You held my hair and you held my drink / You talked me down at the bathroom sink",
+        "We had a band and we had one song / We played it slow and we played it wrong",
+        "We promised our mothers, we said that we did / They still don't know half of the things that we hid"
+      ],
+      "turn": [
+        "Some of us married and some moved away / We still tell the jokes like it's yesterday",
+        "~I called you at three and you picked up the phone / You said don't you move, and you drove me home",
+        "We don't talk for months and then talk for a night / It's like we got up to go turn off a light",
+        "You told me the truth when I wanted a lie / I didn't speak to you once till July",
+        "We carried a couch up a five-story stair / We dropped it twice and we didn't care",
+        "You showed up with soup and you showed up with wine / You sat on the floor and you said you'd be fine",
+        "I've got a real job and I've got a good chair / I'm still just the kid with the gum in my hair",
+        "We're losing our hair and we're losing our knees / We've still got the photo of us in the trees"
+      ],
+      "bridge": [
+        "~I've had a few lovers, I've had a few homes / You're still the first number on all of my phones",
+        "They'll ask me one day what I had that was good / I'll tell them you stayed when nobody would",
+        "If I had one call and I had one dime / I'd call you up and I'd waste your time",
+        "We won't be young and we won't be cool / I'll race you in chairs by a hospital pool"
+      ],
+      "chorus": [
+        "Here's to the games that we shouldn't have won / Here's to the dumb things we already done",
+        "You take the front and I'll take the back / We've still got a tune and we've still got a snack",
+        "I don't need much and I don't need a crowd / Just you lot here and the music up loud",
+        "You know the worst and you stuck around / You're the best bad idea I ever found",
+        "We never got rich and we never got wise / We got a good laugh and some bags on our eyes",
+        "Wherever you are, if you need me, I'm there / I'll bring you a drink and I'll pull up a chair"
+      ]
+    },
+    "common": {
+      "match": [],
+      "intro": ["Let me start again", "Here's how it went", "Listen, just for a minute"],
+      "hooks": ["I remember all of it", "Tell me it was real", "I'd do it all again", "Stay with me on this"],
+      "setup": [
+        "~I wrote it down on the back of my hand / I had a good reason, I had a good plan",
+        "I was up early, I had the whole day / I had a whole lot of nothing to say",
+        "The kettle was on and the window was gray / You said something small and I knew I would stay",
+        "There's a light in the hall that I always forget / There's a thing that I owe and I haven't paid yet",
+        "It rained the whole morning, it rained the whole night / I sat with the lamp and I tried to get it right",
+        "I walked with my coat open into the light / It was colder than that, but it felt about right",
+        "I kept the ticket, I kept the pen / I'm not the same as I was back then",
+        "I had to go back and I had to see / If any of that was still part of me",
+        "The radio's playing a song that I know / I turned it up loud with the window down low",
+        "I bought a notebook, I filled up a page / I read it back later and laughed at my age"
+      ],
+      "turn": [
+        "I got it wrong and I got it right / I turned it over the whole of the night",
+        "I had to lose it to know what it weighed / I'd pay it again for the time that I stayed",
+        "I said what I meant and I meant what I said / I slept like a kid when I got it out of my head",
+        "It doesn't look much from the side of the street / You have to come in and pull up a seat",
+        "Some of it's gone and some of it stays / I think about it on most of my days",
+        "I stopped looking down and I stopped looking back / I picked up the pieces and put them in a sack",
+        "I laughed when it hurt and I hurt when I laughed / I learned how to build from a rough first draft",
+        "I kept what was heavy, I lost what was bright / I learned how to carry and not put up a fight",
+        "I had it all planned and it went its own way / I followed along like a kid at a play",
+        "I put down the bag and my shoulders were free / I took the next hour for coffee and tea",
+        "I stood by the door like I might have to go / I took off my coat and I sat in the glow",
+        "I ran out of words, so I held up a light / You nodded at me and we called it a night"
+      ],
+      "bridge": [
+        "I don't know the ending, I don't know the date / I know that I'm glad that I got up to wait",
+        "If you ask me tomorrow, I'll say it the same / I'd walk the whole road and I'd sign my own name",
+        "It wasn't so big and it wasn't so small / It was only my life and I wanted it all",
+        "The best of it never came out like I planned / It came in the back with a drink in its hand"
+      ],
+      "chorus": [
+        "~Take it slow and then say it plain / I'd do it all over, I'd do it again",
+        "I had it once and I had it good / I'd hold it longer now if I could",
+        "It's not much, but it's all I know / It gets in your bones and it won't let go",
+        "Say it loud or say it low / I just wanted you to know",
+        "I looked for the words and I looked for a sign / I found an old song and I knew it was mine",
+        "Leave it on and let it play / I'll have it figured out one day"
+      ]
+    }
+  },
+  "threads": {
+    "setup": [
+      "Say {np} and I'm right back there / Same old jacket, same cold air",
+      "There was {np}, and there was me / That was as far as I could see",
+      "I've got {np} still on my mind / I've got no tape I can rewind",
+      "Nobody warned me about {np} back then / I'd do it over, I'd do it again"
+    ],
+    "turn": [
+      "Now I look at {np} differently / I guess there was something I needed to see",
+      "They ask about {np} and I just smile / I haven't told it straight in a while",
+      "I put {np} in a song for you / It's the only thing I know how to do",
+      "I gave {np} the best I've got / Some of it worked and some did not"
+    ]
+  },
+  "props": [
+    { "match": ["kitchen*", "cooking", "cook"], "lines": ["The fridge light's all the light we've got / Something's singing in the pot", "Bare feet cold on the kitchen tile / I haven't seen you laugh in a while", "Dish towel over your shoulder blade / That's the best thing I ever saw made"] },
+    { "match": ["bakery", "baker*", "baking", "bread", "cake*", "cafe", "coffee shop", "restaurant", "food truck"], "lines": ["Flour on my jeans and the oven on high / The whole street smells like cinnamon and pie", "Up before the birds to turn the dough / First loaf's warm and the light's down low", "Handwritten sign and a bell on the door / I burned the first dozen, I made some more"] },
+    { "match": ["car", "driv*", "highway", "truck", "road trip"], "lines": ["Both hands on the wheel at ten and two / I'm not in a hurry like I used to do", "I missed my turn and I let it go / I left the radio way down low", "Headlights sliding across the wall / I sat in the driveway and let it all fall"] },
+    { "match": ["train*", "bus", "subway", "station"], "lines": ["Last seat left by the window side / I put my forehead on the glass for the ride", "Doors slide open, doors slide shut / I had a feeling down in my gut"] },
+    { "match": ["plane", "airport", "flight", "flying"], "lines": ["The gate got moved and the board says late / I say what I want to and then I just wait", "Seat by the wing and my knees pulled in / Clouds underneath where the towns had been"] },
+    { "match": ["college", "university", "school", "campus", "dorm*"], "lines": ["Sheets still folded, a lamp and a rug / I got out one word and I got one hug", "A list on the fridge and a brand-new key / A dorm-room window where home used to be", "Books in a box and a map of the grounds / All that new hallway and all those new sounds"] },
+    { "match": ["graduat*", "diploma"], "lines": ["Cap on crooked and the gown too long / They read out your name and they said it wrong", "Folding chairs on a football field / I kept the program, I kept it sealed"] },
+    { "match": ["funeral*", "burial", "graveside"], "lines": ["Black tie loose and the radio off / Nobody talks past a word and a cough", "~Folded program there on the dash / I read the dates and they went by so fast", "Rows of cars with their headlights on / It isn't till later you know that they're gone"] },
+    { "match": ["church", "pray*", "god", "faith", "gospel", "choir"], "lines": ["Third row back on the left-hand side / I didn't kneel, but I know that I tried", "I don't know much about who's up there / I know my grandmother swore by prayer"] },
+    { "match": ["hospital", "nurse*", "surgery", "cancer", "chemo", "doctor*"], "lines": ["Plastic chairs and a vending machine / A clock and a door painted hospital green", "They wrote your name on a band on your wrist / I held the hand with the other fist", "Soft shoes squeak on the polished floor / I learned to read faces come out of that door"] },
+    { "match": ["ocean*", "beach", "sea", "tide*", "waves", "harbor", "water", "river", "lake", "boat*", "island"], "lines": ["Salt on the window and sand on the floor / The tide keeps leaving, it comes back for more", "I stood on the harbor and looked at the gray / The water keeps moving, the water won't stay", "I skipped you a stone and it went pretty far / There's a boat out there small as a star"] },
+    { "match": ["rain", "raining", "storm*", "thunder", "flood*"], "lines": ["~Rain on the roof like a drummer's hands / Nothing outside is going to plan", "The gutters were full and the street ran brown / I liked how it sounded, all of it coming down", "~We stood in the doorway and waited it out / You said something soft and the rain said it loud"] },
+    { "match": ["winter*", "cold", "snow*", "no heat", "freez*"], "lines": ["You could see your breath in the living room / We drew on the glass, there was frost and gloom", "Two pairs of socks and a hat inside / The winter came in and it had no pride", "~Snow on the step and the boiler dead / We pulled all the coats up over our heads"] },
+    { "match": ["summer*", "sunshine", "july", "august"], "lines": ["Screen door slapping and a sprinkler on / We stayed out late till the ice was gone", "Burnt on the shoulders and salt in my hair / We had a whole summer and no one to care"] },
+    { "match": ["2am", "3am", "4am", "1am", "midnight", "night*", "insomnia", "can't sleep"], "lines": ["Clock on the stove says it's way past late / The rest of the world can go on and wait", "The street's gone quiet, the moon's gone thin / It's the time of the night when the truth walks in", "Nobody's up but the moths and me / There's nothing on now but the late TV"] },
+    { "match": ["morning*", "sunrise", "coffee", "breakfast"], "lines": ["Sun on the table and crumbs on the plate / The coffee was good and the morning was late", "The first of the light came in low on the floor / I heard the paper drop down by the door"] },
+    { "match": ["phone", "text*", "call*", "voicemail", "screen*"], "lines": ["Three little dots and then nothing at all / I put it face down and I stared at the wall", "~I've got your voice in a message I saved / It's eleven seconds, it's all that you gave"] },
+    { "match": ["studio", "music", "song*", "guitar", "piano", "singing", "rapper", "stage", "band", "vinyl"], "lines": ["Headphones on in a room full of coats / I hummed you the tune and I wrote down the notes", "~The string was old and it cut my thumb / I kept on going, I needed it done", "One cheap mic and a sock for a screen / Best sound I ever got out of a machine"] },
+    { "match": ["money", "rent", "bills", "debt*", "broke", "pockets", "paycheck"], "lines": ["Rent's due Friday, it's Wednesday night / I moved some numbers, they still weren't right", "I counted the change in the cup of the car / Eleven dollars goes pretty far", "Lint in my pockets and holes in the seam / I fed all four on a ten and a dream"] },
+    { "not": ["pet"], "match": ["dog*", "puppy", "cat", "pet"], "lines": ["Mud on the couch and a chewed-up shoe / Nobody's as happy to see me as you", "Tail on the floorboards, thump and thump / I say your name and you're up with a jump"] },
+    { "not": ["heartbreak", "grief"], "match": ["baby", "newborn", "pregnan*", "first steps"], "lines": ["Ten small fingers wrapped round my one / I counted them twice, I was coming undone", "You weigh about what a bag of flour weighs / I walked you round in a two-day haze"] },
+    { "not": ["heartbreak", "grief"], "match": ["wedding", "marry*", "bride", "groom", "ring", "vow*", "engaged"], "lines": ["Borrowed shoes and a crooked tie / You came round the corner, I started to cry", "Rice in our hair and tin cans on the car / We waved at them all and we didn't get far"] },
+    { "match": ["army", "war", "soldier*", "deploy*", "veteran*", "military", "marine*", "navy"], "lines": ["Boots on the mat and a bag by the stairs / We talked about nothing, we moved all the chairs", "A flag on the porch and a map on the wall / I jumped out of my skin at each doorbell and call"] },
+    { "not": ["devotion", "child", "family"], "match": ["garden*", "flower*", "seed*", "grow", "growing", "roots", "farm*", "harvest*"], "lines": ["Dirt in the lines of the palm of my hand / I put down some seeds in the worst kind of land", "Something came up through a crack in the ground / I didn't plant it, it just came around"] },
+    { "match": ["city", "street*", "block", "corner", "downtown", "chicago", "brooklyn", "bronx", "detroit", "atlanta", "new york", "los angeles", "hood"], "lines": ["Corner store light and a siren far / Bass coming up from an idling car", "I know this block by the cracks in the street / I learned how to run here, I learned how to eat", "Laundry steam and a train up above / It's loud and it's dirty, it's all that I love"] },
+    { "match": ["town", "hometown", "village", "country", "back roads"], "lines": ["One red light and a feed-store sign / A dog asleep on the center line", "They still leave the keys in the car round here / They know what I drank in my senior year"] },
+    { "match": ["game", "basketball", "football", "baseball", "boxing", "gym", "team", "coach", "court", "race", "marathon"], "lines": ["Tape on my fingers and tape on my shoe / Down by eleven with nothing to do", "Last one out and I turned off the lights / I shot the same shot for a hundred nights"] },
+    { "match": ["photo*", "picture*", "letter*", "polaroid*", "diary", "postcard*"], "lines": ["Shoebox of photos up over the door / You with your eyes shut, you were three or four", "I folded the letter in half and in thirds / I never did post it, I just kept the words"] },
+    { "not": ["heartbreak", "grief"], "match": ["best friend"], "lines": ["You know what I'm thinking before I do / I've told all my secrets to nobody but you", "We've had the same table for seven years / You've seen all my haircuts, you've seen all my tears"] },
+    { "match": ["daughter", "son", "my kid", "my kids", "my child", "my children", "my boy", "my girl", "my little girl", "my little boy"], "lines": ["You had a night-light shaped like the moon / You had a cape and you had your own tune", "Your first-grade drawing's still up on the door / You're twice that tall and you're not small anymore", "You've got my eyes and you've got my grin / You're who I think of the times that I win"] },
+    { "not": ["child"], "match": ["mother*", "mom", "mama", "mum", "momma"], "lines": ["You had your reading glasses up in your hair / You knew it was me by my foot on the stair", "You packed me a lunch with a note in the lid / I ate it alone, but I kept what you did"] },
+    { "not": ["child"], "match": ["father*", "dad", "papa", "pops", "daddy"], "lines": ["You taught me to drive in an empty lot / You held your breath and you said you did not", "Your radio's still on the workshop shelf / You fixed all the neighbors' and not once yourself"] },
+    { "match": ["grandma*", "grandmother*", "grandpa*", "grandfather*", "nana", "abuela", "abuelo", "granny"], "lines": ["Hard candy sat in a green glass dish / You told me the one about the river and the fish", "You kept the good plates for a day that was right / We ate off them all on a Tuesday night"] },
+    { "match": ["brother*", "sister*", "cousin*", "sibling*", "twin*"], "lines": ["We shared a room and we shared a coat / We had our own language, we had our own note", "You took the blame for the window I broke / You never once told them, you made it a joke"] },
+    { "not": ["heartbreak", "grief"], "match": ["wife", "husband", "my girlfriend", "my boyfriend", "my partner"], "lines": ["You hum when you think that there's no one around / I've stood in the hall just to steal the sound", "You steal all the covers, you talk in your sleep / I've got a whole notebook of quotes that I keep"] },
+    { "match": ["sober", "drinking", "drunk", "rehab", "recover*", "addict*", "bottle"], "lines": ["Ninety days on a coin in my jeans / I'm learning what a Saturday means", "Folding chairs and a coffee urn / I said my name when it got to my turn"] },
+    { "match": ["dream", "dreams"], "lines": ["I drew it out on a napkin in pen / I lost the napkin, I drew it again", "I told it to no one, I told it to you / You said it out loud like it might come true"] },
+    { "match": ["danc*"], "lines": ["You step on my toes and I step on yours / We've got the best band and it's all indoors", "I lead for a bit and then you take the lead / Two left feet are the most that we need"] }
+  ],
+  "occasions": {
+    "christmas": {
+      "hooks": ["Save me a seat by the tree", "It's you that makes it Christmas", "All the lights are on for you"],
+      "setup": ["Your stocking's hung where it always goes / The one with the hole in the top of the toes", "Pine on the carpet and tape on my sleeve / I can't wrap a thing, and I still do believe", "The ornament that you made out of dough / It weighs a ton and it hangs too low", "Snowflake paper and ribbon and string / You shake all the boxes, you guess the whole thing"],
+      "turn": ["There's soot in the chimney and flour on the chair / Somebody's singing a carol off somewhere", "We had one year with a bare little tree / I still think it's the best one there'll ever be", "I don't recall what I got when I was eight / I know that you laughed and we all stayed up late"],
+      "bridge": ["Take down the wreath and the lights and the star / It's Christmas to me anywhere that you are", "Some chairs are empty, some chairs are new / There's always a plate and a present for you"],
+      "chorus": ["The windows are gold and the kettle is hot / I don't want a thing, I like what I've got", "Come in from the cold and get out of your coat / There's something for you and I wrote you a note", "Stay for the pie and stay for the snow / Nobody here's in a hurry to go"]
+    },
+    "valentines": {
+      "hooks": ["It's still you", "I'd pick you again", "You're the good part of my day"],
+      "setup": ["I got you a rose from the gas station shelf / I wrote out the letter and read it myself", "Chocolate all over the good white sheet / You laughed till you snorted and warmed up your feet", "Candlelight dinner, I burned the bread / You said it was perfect, you ate it instead", "I felt your heartbeat right through my sleeve / It said about all that I need to believe"],
+      "turn": ["I don't need a sunset, I don't need a show / I need you beside me and nowhere to go", "I tied it with ribbon, it came out a knot / I'd give you the world, but it's this that I've got", "We've had the same fight about who left the light / I'd still rather lose it to you than be right", "~You know all my bad days, you know all my tells / You still pick me out over everyone else"],
+      "bridge": ["I made you a promise, I'll make it once more / I'll be the one there when you come through the door", "It isn't one day with a card and a bow / It's all of the plain ones that nobody'll know"],
+      "chorus": ["Come here to me and turn off the light / I'd pick you again and I'd pick you tonight", "You've got my heart and you've got my chair / You've got my last chip, and I don't even care", "I loved you then and I love you now / I'd say it better if I knew how"]
+    },
+    "mothers-day": {
+      "hooks": ["It was you all along", "You made it look easy", "Thank you, and I mean it"],
+      "setup": ["You hummed me a lullaby, half of it wrong / I still get to sleep on the end of that song", "Your apron hung on the back of the door / There was always enough, there was always some more", "You stood in the garden with dirt on your knees / You showed me the names of the birds and the trees", "You pulled the blanket up under my chin / You left the door open to let the light in"],
+      "turn": ["I found an old photograph, you at my age / You look like you're getting up on a stage", "I know now you cried with the kitchen tap on / You came out smiling, you said it was gone", "I call you up when I don't know the way / You always know more than you're willing to say"],
+      "bridge": ["You never once asked for a thing in return / I'm grown and I'm only beginning to learn", "They should put up statues, they should name a street / For all of the times that you stayed on your feet"],
+      "chorus": ["You gave me your time and you gave me your name / I look at my hands and they look just the same", "You held up the roof and you held up the wall / You were the first one I knew how to call", "It's one little song and it's all overdue / The best of whatever I am is from you"]
+    },
+    "fathers-day": {
+      "hooks": ["You showed me how", "I'm still watching you work", "I heard all you didn't say"],
+      "setup": ["Your toolbox weighed about more than I did / I held the flashlight, a nine-year-old kid", "Out in the garage with the radio low / You taught me the things that a kid ought to know", "A firm handshake and a flannel sleeve / You were the first one up, the last to leave", "You put up a ladder, I held it still / You trusted me then and I'm hoping you will"],
+      "turn": ["You came to the ballgame still in your boots / You sat with the others in ties and in suits", "I never heard you complain of the load / You'd just say hop in, and we'd get on the road", "You said about ten words the whole of the day / I still remember the things that you'd say"],
+      "bridge": ["I fixed up a faucet, I got it to stop / I heard myself whistle, I sounded like pop", "I used to think you had never been scared / Now I know better, I know that you cared"],
+      "chorus": ["You never said much, but you always came through / I learned how to stand up from standing by you", "You gave me your backbone, you gave me your name / I'm trying my best to do some of the same", "Look at these hands, they're a little like yours / I'm fixing the windows, I'm hanging the doors"]
+    },
+    "birthday": {
+      "hooks": ["Make a wish and make it big", "It's your day, take it all", "Another year of you"],
+      "setup": ["Balloon on the mailbox and cake on the stairs / Confetti in all of the good kitchen chairs", "We lit all the candles, it took us a while / You looked like a kid with that big crooked smile", "We all sang it badly, we all sang it loud / You hid in your hands from the noise of the crowd", "There's a card from your auntie, there's ten dollars too / Go on, blow them out, it's all waiting on you"],
+      "turn": ["You're not getting older, you're just getting good / I'd give you my knees if I thought that I could", "You made it through this one, it wasn't all fun / You're standing right here and you've already won", "I've got all the photos, I've got all the proof / You did karaoke that time on the roof"],
+      "bridge": ["The calendar turns and the clock doesn't stop / I'm glad I was here for the climb to the top", "Whatever you wished for, don't tell me, it's true / I had mine already, I wished it was you"],
+      "chorus": ["Make a wish and then cut the cake / Take all the room that you want to take", "Turn up the music and turn down the light / The whole of the world is for you tonight", "Here's to the year and the trouble we'll find / Here's to the best of them, one of a kind"]
+    },
+    "anniversary": {
+      "hooks": ["I'd say yes all over", "Another year, still you", "Look how far we came"],
+      "setup": ["I gave you a ring that I couldn't afford / You wore it like I was the greatest award", "We stood on the doorstep with one set of keys / We ate on a box with our plates on our knees", "The photograph's crooked, it's there in the hall / You're laughing at something, I don't recall", "We said a short vow and we said it too fast / I didn't know then how a good thing can last"],
+      "turn": ["We've had a few winters, we've slammed a few doors / I'd still rather lose any fight if it's yours", "You know how I'm feeling by how I come in / You put on the kettle and let me begin", "The calendar's full and the years have gone by / You still take my hand when the plane's in the sky"],
+      "bridge": ["I didn't know much on the day that we wed / I'd say it again and I'd mean what I said", "They ask for the secret, I tell them it's true / I got really lucky, I got to pick you"],
+      "chorus": ["I'd do it all over, I'd do it the same / I'd stand in the rain and I'd give you my name", "All of these years and you still make me laugh / I'm not a whole person, I'm more like a half", "Give me your hand, it's been quite a ride / There's no better view than right here by your side"]
+    },
+    "graduation": {
+      "hooks": ["You did it, look at you", "Go show them how it's done", "They called your name today"],
+      "setup": ["Tassel on sideways and gown to the floor / I've never clapped harder for no one before", "Your name from the stage and a hand to shake / I held up my phone for the photos I'd take", "You learned at the table with coffee gone cold / You slept on your books till the pages would fold", "You ran down the hallway, your shoes in your hand / You got there in time and you sat by the band"],
+      "turn": ["Nobody saw all the nights that it took / I saw you asleep with your face on a book", "You wanted to quit and you said it out loud / I look at you now and I'm bursting with proud", "They hand you a paper, they hand you a pen / It's four years of trying, you'd do it again"],
+      "bridge": ["That's one chapter over, go start on the next / I'm here if you need me, I'm here if you text", "I don't have a compass, I don't have a chart / I just know you've got it, you had it from the start"],
+      "chorus": ["Throw up your hat and then let it come down / There's nobody prouder than me in this town", "Go get the world, it's been waiting for you / You said you would do it and look what you do", "Walk through that doorway and don't look around / We'll all be back here making the sound"]
+    },
+    "new-year": {
+      "hooks": ["This one's gonna be ours", "Leave it all in last year", "Here's to the next one"],
+      "setup": ["Ten on the countdown and nine on the clock / There's somebody kissing out there on the block", "The calendar's empty, there's nothing in ink / I looked at it hard and I finished my drink", "One little firework over the park / We stood on the step with our breath in the dark", "It's five till midnight, my shoes are off / I've got a paper hat and a cough"],
+      "turn": ["I'm not going to promise I'll go for a run / I'll just try to notice the bits that are fun", "I lost a few people, I lost track of time / I found a few songs and a few of them rhyme", "I shut the last chapter, I turned the last page / I don't feel much older, I just feel my age"],
+      "bridge": ["The dawn's coming up on a street full of string / I don't know what this one is going to bring", "It wasn't all good and it wasn't all bad / It's one more whole year that we already had"],
+      "chorus": ["Out with the old and in with the new / I don't have a plan, but I'm sticking with you", "Open the window and let the year in / I'm ready to lose and I'm ready to win", "Leave what was heavy outside on the mat / We've got a whole year and we'll see about that"]
+    }
+  }
+}

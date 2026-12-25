@@ -10,6 +10,9 @@ import { isValidOccasionId } from './occasionPacks';
 import { sanitizeSyllableTarget } from './meter';
 import type { ProviderBundle } from './providers/providerTypes';
 import { mockProviders } from './providers/mockProviders';
+import { mockLyricsProvider } from './providers/mockLyricsProvider';
+import { titleFromHook } from './briefReader';
+import { CURRENT_WRITER, type WriterVersion } from './writers';
 import { checkOriginality, fingerprintLyrics, type PriorSong } from './originality';
 import { scoreSong } from './scoring';
 import { allAvoidWords } from './memory';
@@ -22,6 +25,10 @@ import type { CritiqueKey, Deliberation } from './types';
 
 export interface RunOptions {
   providers?: ProviderBundle;
+  /** reopen a song with the writer that first wrote it (share links) */
+  writer?: WriterVersion;
+  /** lyric lines this artist already has in other songs; the writer reaches for fresh ones */
+  usedLines?: string[];
   bannedWords?: string[];
   priorSongs?: PriorSong[];
   onProgress?: (p: PipelineProgress) => void;
@@ -108,7 +115,8 @@ function normalizeInputs(raw: SongInputs): SongInputs {
 
 export async function runPipeline(rawInputs: SongInputs, opts: RunOptions = {}): Promise<PipelineResult> {
   const inputs = normalizeInputs(rawInputs);
-  const providers = opts.providers ?? mockProviders;
+  const writer = opts.writer ?? CURRENT_WRITER;
+  const providers = opts.providers ?? (writer === 1 ? { ...mockProviders, lyrics: mockLyricsProvider } : mockProviders);
   const seed = opts.seed ?? 0;
   // memory layer: generic clichés + remembered exclusions + this song's words
   const banned = opts.bannedWords ?? allAvoidWords(inputs.doNotUse ?? []);
@@ -135,7 +143,7 @@ export async function runPipeline(rawInputs: SongInputs, opts: RunOptions = {}):
   emit({
     id: 'conductor', name: 'HERMES Conductor', status: 'done',
     finding: `Brief locked: ${inputs.structure} ${inputs.genre} for ${inputs.audience || 'you'}.`,
-    confidence: 88, warnings: inputs.title ? [] : ['No title yet — using "Untitled".'],
+    confidence: 88, warnings: inputs.title ? [] : ['No title yet — naming it after the hook.'],
     suggestedNextAction: 'Hand the brief to Hooksmith.',
     data: { brief, concept, angles: divergentAngles(inputs, 3, seed) },
   });
@@ -169,7 +177,7 @@ export async function runPipeline(rawInputs: SongInputs, opts: RunOptions = {}):
   // 3) Lyric Chemist — sections + lyrics
   announce('lyric-chemist');
   const sections: SongSection[] = chosenHook
-    ? await providers.lyrics.generateSections(inputs, chosenHook, seed, banned)
+    ? await providers.lyrics.generateSections(inputs, chosenHook, seed, banned, opts.usedLines)
     : [];
   const finalLyrics = lyricsText(sections);
   emit({
@@ -283,7 +291,7 @@ export async function runPipeline(rawInputs: SongInputs, opts: RunOptions = {}):
 
   const pkg: SongPackage = {
     id: opts.id ?? genId(),
-    title: inputs.title || 'Untitled',
+    title: inputs.title || (writer > 1 && chosenHook && titleFromHook(chosenHook.text)) || 'Untitled',
     createdAt: opts.now ?? new Date().toISOString(),
     version: 1,
     inputs,

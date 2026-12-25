@@ -3,7 +3,7 @@
 import type { AudioProvider, ImagePromptProvider, VideoPromptProvider, ProviderBundle } from './providerTypes';
 import type { ProductionNotes } from '../types';
 import { makeRng, hashString, pick, keywords } from '../text';
-import { mockLyricsProvider } from './mockLyricsProvider';
+import { songbookLyricsProvider } from './songbookLyricsProvider';
 
 const DRUM_KITS = ['808-driven trap kit, rolling hats', 'boom-bap with dusty snares', 'half-time hybrid with live percussion', 'minimal knock, heavy kick'];
 const BASS = ['sliding 808 with glide', 'sub bass locked to the kick', 'warm analog bassline', 'distorted 808 for the drop'];
@@ -69,7 +69,7 @@ export const mockVideoPromptProvider: VideoPromptProvider = {
 };
 
 export const mockProviders: ProviderBundle = {
-  lyrics: mockLyricsProvider,
+  lyrics: songbookLyricsProvider,
   audio: mockAudioProvider,
   image: mockImagePromptProvider,
   video: mockVideoPromptProvider,
