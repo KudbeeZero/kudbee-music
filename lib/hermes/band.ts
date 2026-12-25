@@ -21,10 +21,14 @@ export const STEMS: readonly Stem[] = ['drums', 'bass', 'keys', 'voice'];
 export type Vowel = 'a' | 'e' | 'i' | 'o' | 'u';
 
 export type Instrument =
-  | 'kick' | 'snare' | 'clap' | 'hat' | 'openhat' | 'perc' | 'crash' | 'riser' | 'vinyl'
-  | '808' | 'dist808' | 'sub' | 'analog'
-  | 'pad' | 'piano' | 'pluck' | 'bell' | 'saw'
-  | 'vox' | 'voxDouble';
+  | 'kick' | 'snare' | 'rim' | 'clap' | 'hat' | 'openhat' | 'shaker' | 'conga' | 'crash'
+  | 'tomHi' | 'tomMid' | 'tomLow' | 'riser' | 'swell' | 'impact' | 'vinyl'
+  | '808' | 'dist808' | 'analog' | 'ebass'
+  | 'pad' | 'strings' | 'saw' | 'pluck' | 'lead' | 'piano' | 'epiano' | 'guitar' | 'power' | 'mute' | 'bell' | 'marimba'
+  | 'vox' | 'voxDouble' | 'voxHarm';
+
+/** How a sung syllable starts: a puff of air, a stop, a hum, or straight on the vowel. */
+export type Onset = 'air' | 'stop' | 'hum';
 
 export interface BandEvent {
   time: number;      // seconds from the top
@@ -35,6 +39,11 @@ export interface BandEvent {
   midi?: number;     // absent on unpitched hits
   glideTo?: number;  // midi pitch an 808 slides into
   vowel?: Vowel;     // shapes the guide voice
+  onset?: Onset;     // how the syllable starts
+  from?: number;     // midi pitch a sung note slides from, when it follows on without a breath
+  pan?: number;      // -1 left .. 1 right; absent = the instrument's usual seat
+  wide?: boolean;    // sung in the hook: doubled left and right
+  take?: number;     // which performance of the note, so doubles and repeats differ
 }
 
 export interface ScoreWord { text: string; start: number; end: number; }
@@ -76,50 +85,67 @@ interface Groove {
   swing: number;           // 0..1 of a sixteenth, applied to off-sixteenths
   rolls?: boolean;         // trap hat rolls
   offOctave?: boolean;     // bass alternates octaves
-  arp: boolean;            // arpeggio in hooks even if the chart names no plucked part
+  arp?: Instrument;        // who plays the hook arpeggio
+  bassist: Instrument;
+  comp: Comp;              // how the chords are played
+  riff: Instrument;        // who plays the song's tune when nobody is singing
+  live: boolean;           // hands on real instruments: ghost notes, loose timing, tom fills
 }
+
+/** The chord player's part. Verses hold back so hooks have somewhere to go. */
+type Comp = 'strum' | 'power' | 'soul' | 'chops' | 'pop' | 'house' | 'afro' | 'dark' | 'neon';
 
 // Digits are velocity 1–9; '.' is a rest.
 const GROOVES: Record<GrooveId, Groove> = {
   trap: {
     label: 'Trap', kick: ['9.....7...8.....', '9..6......8...5.'], snare: ['........9.......', '........9.......'],
-    clap: '........8.......', hat: '7.5.7.5.7.5.7.5.', openhat: '..............5.', bass: '9.....7...8.....', swing: 0, rolls: true, arp: false,
+    clap: '........8.......', hat: '7.5.7.5.7.5.7.5.', openhat: '..............5.', bass: '9.....7...8.....', swing: 0, rolls: true,
+    bassist: '808', comp: 'dark', riff: 'bell', live: false,
   },
   drill: {
     label: 'Drill', kick: ['9.....7.......6.', '9..7......8.....'], snare: ['........9.......', '......8.......9.'],
-    hat: '7..5..6.7..5..6.', openhat: '..........4.....', bass: '9.....7...8...6.', swing: 0, rolls: true, arp: false,
+    hat: '7..5..6.7..5..6.', openhat: '..........4.....', perc: '......4.....5...', bass: '9.....7...8...6.', swing: 0, rolls: true,
+    bassist: '808', comp: 'dark', riff: 'piano', live: false,
   },
   'boom-bap': {
     label: 'Boom-bap', kick: ['9......6..8.....', '9.5....6..8..5..'], snare: ['....9.......9...', '....9.......9..3'],
-    hat: '7.5.7.5.7.5.7.5.', openhat: '..............4.', bass: '9......6..8.....', swing: 0.3, arp: false,
+    hat: '7.5.7.5.7.5.7.5.', openhat: '..............4.', bass: '9......6..8.....', swing: 0.3,
+    bassist: 'ebass', comp: 'chops', riff: 'epiano', live: true,
   },
   soul: {
     label: 'Lo-fi soul', kick: ['8.........7.....', '8..5......7.....'], snare: ['....7.......7...', '....7.......7..3'],
-    hat: '5.4.5.4.5.4.5.4.', perc: '...3......3.....', bass: '8.....5...7.....', swing: 0.34, arp: false,
+    hat: '5.4.5.4.5.4.5.4.', perc: '...3......3.....', bass: '8.....5...7.....', swing: 0.34,
+    bassist: 'ebass', comp: 'soul', riff: 'guitar', live: true,
   },
   synthwave: {
     label: 'Synthwave', kick: ['9...8...9...8...', '9...8...9...8.5.'], snare: ['....9.......9...', '....9.......9...'],
-    hat: '4.6.4.6.4.6.4.6.', bass: '9.7.8.7.9.7.8.7.', swing: 0, offOctave: true, arp: true,
+    hat: '4.6.4.6.4.6.4.6.', bass: '9.7.8.7.9.7.8.7.', swing: 0, offOctave: true, arp: 'pluck',
+    bassist: 'analog', comp: 'neon', riff: 'lead', live: false,
   },
   house: {
-    label: 'Four-on-the-floor', kick: ['9...9...9...9...', '9...9...9...9...'], snare: ['....7.......7...', '....7.......7...'],
-    clap: '....8.......8...', hat: '3.5.3.5.3.5.3.5.', openhat: '..7...7...7...7.', bass: '..8...8...8...8.', swing: 0.08, arp: true,
+    label: 'Four-on-the-floor', kick: ['9...9...9...9...', '9...9...9...9...'], snare: ['....5.......5...', '....5.......5...'],
+    clap: '....8.......8...', hat: '3.5.3.5.3.5.3.5.', openhat: '..7...7...7...7.', perc: '3.343.343.343.34', bass: '..8...8...8..68.', swing: 0.08, arp: 'pluck',
+    bassist: 'analog', comp: 'house', riff: 'lead', live: false,
   },
   afro: {
     label: 'Afro-latin bounce', kick: ['9...7...9...7...', '9...7...9...7...'], snare: ['...8..7....8..7.', '...8..7....8..7.'],
-    hat: '5.4.5.4.5.4.5.4.', perc: '..4..4....4..4..', bass: '9..6..7.8..6..7.', swing: 0.06, arp: true,
+    hat: '5.4.5.4.5.4.5.4.', perc: '..5..45...5..4.4', bass: '9..6..7.8..6..7.', swing: 0.06, arp: 'marimba',
+    bassist: 'ebass', comp: 'afro', riff: 'marimba', live: true,
   },
   rock: {
     label: 'Live rock', kick: ['9.....6.8.......', '9.....6.8.6.....'], snare: ['....9.......9...', '....9.......9...'],
-    hat: '7.6.7.6.7.6.7.6.', bass: '9.7.8.7.9.7.8.7.', swing: 0, arp: false,
+    hat: '7.6.7.6.7.6.7.6.', bass: '9.7.8.7.9.7.8.7.', swing: 0,
+    bassist: 'ebass', comp: 'power', riff: 'guitar', live: true,
   },
   folk: {
-    label: 'Acoustic sway', kick: ['7.......6.......', '7.......6.4.....'], snare: ['....4.......4...', '....4.......4...'],
-    hat: '4.234.234.234.23', bass: '8.......7.......', swing: 0.14, arp: true,
+    label: 'Acoustic sway', kick: ['7.......6.......', '7.......6.4.....'], snare: ['....5.......5...', '....5.......5...'],
+    hat: '................', perc: '4.234.234.234.23', bass: '8.......7.......', swing: 0.14,
+    bassist: 'ebass', comp: 'strum', riff: 'guitar', live: true,
   },
   pop: {
     label: 'Pop', kick: ['9.......8.6.....', '9.....5.8.6.....'], snare: ['....8.......8...', '....8.......8...'],
-    clap: '....8.......8...', hat: '6.4.6.4.6.4.6.4.', bass: '9.....6.8.6.....', swing: 0.04, arp: true,
+    clap: '....8.......8...', hat: '6.4.6.4.6.4.6.4.', bass: '9.....6.8.6.....', swing: 0.04, arp: 'guitar',
+    bassist: 'ebass', comp: 'pop', riff: 'bell', live: true,
   },
 };
 
@@ -186,15 +212,20 @@ export function sectionKind(label: string): SectionKind {
   return 'verse';
 }
 
-/** The sung vowel of each syllable in a word — spelling-based, so approximate by design. */
-function vowelsOf(word: string, count: number): Vowel[] {
-  const groups = word.toLowerCase().replace(/[^a-z]/g, '').match(/[aeiouy]+/g) ?? ['a'];
+/** The vowel and opening consonant of each syllable: spelling-based, so approximate by design. */
+function syllablesOf(word: string, count: number): { vowel: Vowel; onset?: Onset }[] {
+  const parts = [...word.toLowerCase().replace(/[^a-z]/g, '').matchAll(/([^aeiouy]*)([aeiouy]+)/g)];
   const read = (g: string): Vowel => {
     if (/^(ee|ea|ie|y|i)/.test(g)) return 'i';
     if (/^(oo|u|ew)/.test(g)) return 'u';
     return g[0] as Vowel;
   };
-  return Array.from({ length: count }, (_, i) => read(groups[Math.min(i, groups.length - 1)]));
+  const start = (c: string): Onset | undefined =>
+    /(s|f|h|z|x|ch|sh|th)[lrwmn]?$/.test(c) ? 'air' : /[tkpbdgcq][lrw]?$/.test(c) ? 'stop' : c ? 'hum' : undefined;
+  return Array.from({ length: count }, (_, i) => {
+    const p = parts[Math.min(i, parts.length - 1)];
+    return p ? { vowel: read(p[2]), onset: start(i < parts.length ? p[1] : '') } : { vowel: 'a' };
+  });
 }
 
 /** Onset steps for n syllables, using the roomiest rhythmic cell that still fits a phrase. */
@@ -232,19 +263,15 @@ export function arrangeSong(pkg: SongPackage): SongScore {
   const lift = pick([...progs.lift], rng);
   const turn = pick([...progs.turn], rng);
 
-  // Read the producer's sheet for which players showed up.
+  // The genre picks the players; the producer's sheet adds colour on top. (An acoustic song
+  // whose sheet says "sliding 808" still gets a bass guitar.)
   const sheet = (production.instrumentation ?? []).join(' ').toLowerCase();
   const bassNote = (production.bass ?? '').toLowerCase();
-  const bassInst: Instrument = /distort/.test(bassNote) ? 'dist808'
-    : /808/.test(bassNote) ? '808' : /analog|warm|upright/.test(bassNote) ? 'analog' : 'sub';
-  const glides = /slid|glide/.test(bassNote);
-  const chordInst: Instrument = /piano/.test(sheet) ? 'piano'
-    : grooveId === 'synthwave' || grooveId === 'rock' || grooveId === 'house' ? 'saw'
-      : /string|choir|pad/.test(sheet) ? 'pad' : 'piano';
-  const hasPad = /string|choir|pad|swell/.test(sheet);
-  const hasBell = /bell/.test(sheet);
-  const hasPluck = /pluck|guitar|arp/.test(sheet) || groove.arp;
-  const hasVinyl = /vinyl/.test(sheet) || grooveId === 'soul';
+  const bassInst: Instrument = groove.bassist === '808' && /distort/.test(bassNote) ? 'dist808' : groove.bassist;
+  const glides = groove.bassist === '808';
+  const hasStrings = /string|choir|pad|swell/.test(sheet) || grooveId === 'trap' || grooveId === 'pop';
+  const hasBell = /bell/.test(sheet) && groove.riff !== 'bell';
+  const hasVinyl = /vinyl/.test(sheet) && !['rock', 'house', 'synthwave'].includes(grooveId) || grooveId === 'soul';
 
   const events: BandEvent[] = [];
   const lines: ScoreLine[] = [];
@@ -268,7 +295,28 @@ export function arrangeSong(pkg: SongPackage): SongScore {
     Array.from({ length: size }, (_, i) => (tonic + scale[(degree + i * 2) % 7]) % 12);
   /** Fold a pitch class into the octave starting at `floor`. */
   const fold = (pc: number, floor: number) => floor + ((pc - (floor % 12)) + 12) % 12;
-  const chordSize = grooveId === 'soul' ? 4 : 3; // sevenths belong to soul
+  const chordSize = grooveId === 'soul' || grooveId === 'house' ? 4 : 3; // sevenths belong to these two
+
+  // Voice leading: each chord takes whichever inversion moves the fingers least, so the
+  // harmony flows instead of jumping about.
+  let hand: number[] = [];
+  const voiceChord = (degree: number): number[] => {
+    const pcs = chordPcs(degree, chordSize);
+    let best: number[] = [], cost = Infinity;
+    for (let floor = 53; floor <= 60; floor++) {
+      const v = pcs.map((pc) => fold(pc, floor)).sort((x, y) => x - y);
+      const move = v.reduce((n, m, i) => n + Math.abs(m - (hand[i] ?? m)), 0) + Math.abs(v[0] + v[v.length - 1] - 123) * 0.35;
+      if (move < cost) { cost = move; best = v; }
+    }
+    hand = best;
+    return best;
+  };
+  /** The scale note just below (or above) a pitch: how a bass player walks into the next chord. */
+  const neighbour = (midi: number, dir: 1 | -1) => {
+    let m = midi + dir;
+    while (!(scale as readonly number[]).includes((m - tonic + 120) % 12)) m += dir;
+    return m;
+  };
 
   // The singer's reachable notes: a pentatonic ladder of about an octave and a half.
   const ladder: number[] = [];
@@ -295,14 +343,22 @@ export function arrangeSong(pkg: SongPackage): SongScore {
     return c;
   };
 
+  // The song's riff: the hook's own tune on an instrument, in a rhythm of its own. It opens the
+  // song, answers the singer and fills the bridge, so the hook is familiar before it arrives.
+  const riffSteps = pick([[0, 3, 6, 12, 16, 19, 22], [0, 4, 6, 10, 16, 20, 24], [0, 2, 6, 8, 14, 16, 22], [0, 6, 8, 12, 16, 22, 24]], makeRng(hashString(`${seed}:riff`)));
+  const feel = makeRng(hashString(`${seed}:feel`)); // timing, ghost notes, fills: never the notes
+  const hookCount = pkg.sections.filter((s) => sectionKind(s.label) === 'hook').length;
+
   let bar = 0;
   let verseNo = 0;
+  let hookNo = 0;
   let lineBudget = MAX_LINES;
 
   const source = pkg.sections.map((s) => ({ label: s.label, lines: s.lines.map((l) => l.trim()).filter(Boolean) }));
   source.forEach((section, sIdx) => {
     const kind = sectionKind(section.label);
     if (kind === 'verse') verseNo += 1;
+    if (kind === 'hook') hookNo += 1;
     const sung = section.lines.slice(0, lineBudget);
     lineBudget -= sung.length;
     if (section.lines.length && !sung.length) return; // past the cap
@@ -312,9 +368,13 @@ export function arrangeSong(pkg: SongPackage): SongScore {
     const intoHook = !!next && sectionKind(next.label) === 'hook';
     const prog = kind === 'hook' ? lift : kind === 'bridge' ? turn : main;
     const full = kind === 'hook';
+    const biggest = full && hookNo > 1 && hookNo === hookCount;
+    const early = kind === 'verse' && verseNo === 1;
     const drumsOn = kind === 'verse' || kind === 'hook' || kind === 'pre';
+    const loud = full ? 1 : kind === 'pre' ? 0.85 : early ? 0.68 : kind === 'verse' ? 0.76 : 0.62;
 
-    if (full) hit(start, 0, 'crash', 0.6, 16);
+    const mark = events.length;
+    if (full) { hit(start, 0, 'crash', 0.75, 16); hit(start, 0, 'impact', groove.live ? 0.35 : 0.7, 16); }
     if (hasVinyl) events.push({ time: start * barSec, dur: bars * barSec, stem: 'keys', inst: 'vinyl', vel: 0.5 });
 
     for (let b = 0; b < bars; b++) {
@@ -322,71 +382,186 @@ export function arrangeSong(pkg: SongPackage): SongScore {
       const degree = prog[b % prog.length];
       const last = b === bars - 1;
       const dropOut = last && intoHook; // the half-bar of air that makes a hook land
+      const fill = last && !dropOut && drumsOn;
+      const cut = dropOut ? 8 : fill ? 12 : STEPS;
 
       // --- drums
+      const loose = () => (groove.live ? feel() * 0.007 : feel() * 0.0015);
+      const drum = (step: number, inst: Instrument, vel: number, extra: Partial<BandEvent> = {}) =>
+        events.push({ time: timeOf(at, step) + loose() + (inst === 'snare' && groove.swing > 0.2 ? 0.008 : 0), dur: stepSec, stem: 'drums', inst, vel: clamp(vel, 0.02, 1), take: Math.floor(feel() * 3), ...extra });
       if (drumsOn) {
-        for (let s = 0; s < STEPS; s++) {
-          if (dropOut && s >= 8) break;
-          const human = 0.92 + rng() * 0.08;
-          const k = velAt(groove.kick[b % 2], s); if (k) hit(at, s, 'kick', k * human);
-          const sn = velAt(groove.snare[b % 2], s); if (sn) hit(at, s, 'snare', sn * human);
+        const backbeat: Instrument = early && groove.live && grooveId !== 'rock' && grooveId !== 'boom-bap' || grooveId === 'afro' ? 'rim' : 'snare';
+        for (let s = 0; s < cut; s++) {
+          const human = (0.88 + feel() * 0.12) * (full ? 1 : early ? 0.74 : 0.82);
+          const k = velAt(groove.kick[b % 2], s); if (k) drum(s, 'kick', k * human);
+          const sn = velAt(groove.snare[b % 2], s);
+          if (sn) drum(s, backbeat, sn * human);
+          else if (groove.live && backbeat === 'snare' && s % 4 === 3 && feel() < 0.3) drum(s, 'snare', 0.13 + feel() * 0.08);
+          if (sn && biggest && grooveId === 'afro') drum(s, 'snare', sn * 0.5);
           const h = velAt(groove.hat, s);
           if (h) {
-            const roll = groove.rolls && (s === 6 || s === 14) && rng() < (full ? 0.45 : 0.25);
-            if (roll) for (let r = 0; r < 4; r++) hit(at, s + r * 0.5, 'hat', h * (0.6 + r * 0.12));
-            else hit(at, s, 'hat', h * human * (full ? 1 : 0.8));
+            const roll = groove.rolls && (s === 6 || s === 14) && feel() < (full ? 0.5 : 0.25);
+            const n = roll ? (feel() < 0.4 ? 6 : 4) : 1; // sixteenth triplets now and then
+            for (let r = 0; r < n; r++) drum(s + (r * 2) / n, 'hat', h * human * (roll ? 0.5 + (r / n) * 0.45 : 1));
           }
-          if (groove.perc) { const p = velAt(groove.perc, s); if (p) hit(at, s, 'perc', p * human); }
-          if (groove.openhat && b % 2 === 1) { const o = velAt(groove.openhat, s); if (o) hit(at, s, 'openhat', o); }
-          if (full && groove.clap) { const c = velAt(groove.clap, s); if (c) hit(at, s, 'clap', c * 0.8); }
+          const p = groove.perc ? velAt(groove.perc, s) : 0;
+          if (p) drum(s, grooveId === 'afro' ? 'conga' : grooveId === 'soul' || grooveId === 'drill' ? 'rim' : 'shaker', p * human * (early ? 0.7 : 1), grooveId === 'afro' ? { take: s % 3 === 2 ? 1 : 0, pan: s % 3 === 2 ? -0.4 : 0.4 } : {});
+          if (full && grooveId !== 'house' && grooveId !== 'folk' && s % 2 === 0) drum(s, 'shaker', s % 4 === 2 ? 0.34 : 0.2);
+          if (groove.openhat && (b % 2 === 1 || grooveId === 'house')) { const o = velAt(groove.openhat, s); if (o) drum(s, 'openhat', o * (full ? 1 : 0.6)); }
+          if (grooveId === 'rock' && full && s % 4 === 0) drum(s, 'openhat', 0.6);
+          if ((full || (kind === 'pre' && grooveId === 'house')) && groove.clap) { const c = velAt(groove.clap, s); if (c) drum(s, 'clap', c * 0.85); }
+          if (grooveId === 'folk' && biggest && s % 8 === 4) drum(s, 'clap', 0.5);
         }
-        if (last && !dropOut) for (let s = 13; s < 16; s++) hit(at, s, 'snare', 0.3 + (s - 13) * 0.15);
-      } else if (kind === 'intro' && b >= 2) {
-        for (let s = 0; s < STEPS; s += 4) hit(at, s, 'hat', 0.35);
+        if (b > 0 && b % 4 === 0 && full) drum(0, 'crash', 0.42, { pan: 0.45 });
+        if (fill) {
+          const shape = Math.floor(feel() * 3);
+          if (groove.live) {
+            const run: [number, Instrument][] = [
+              [[12, 'snare'], [13, 'tomHi'], [14, 'tomMid'], [15, 'tomLow']],
+              [[12, 'tomHi'], [12.5, 'tomHi'], [13, 'tomMid'], [14, 'tomLow'], [15, 'tomLow']],
+              [[12, 'snare'], [13.5, 'snare'], [14, 'snare'], [15, 'tomLow']],
+            ][shape] as [number, Instrument][];
+            run.forEach(([s, inst], n) => drum(s, inst, (0.5 + n * 0.1) * (grooveId === 'folk' || grooveId === 'soul' ? 0.7 : 1)));
+          } else {
+            const steps = [[12, 13, 14, 15], [12, 13, 14, 14.5, 15, 15.5], [12, 13.5, 15]][shape];
+            steps.forEach((s, n) => drum(s, shape === 2 ? 'clap' : 'snare', 0.35 + (n / steps.length) * 0.5));
+          }
+        }
+        if (kind === 'pre' && b >= bars - 2) for (let s = 0; s < cut; s += last ? 1 : 2) drum(s, 'snare', 0.2 + ((b - bars + 2) * 16 + s) * 0.018);
+      } else if (kind === 'intro' && b >= 2 && !dropOut) {
+        for (let s = 0; s < STEPS; s += groove.live ? 4 : 2) drum(s, groove.live ? 'shaker' : 'hat', s % 4 ? 0.2 : 0.38);
+      } else if (kind === 'bridge' && !dropOut) {
+        for (let s = 0; s < STEPS; s += 2) drum(s, 'shaker', s % 4 === 2 ? 0.36 : 0.2);
+        drum(0, 'kick', 0.5);
+        if (b >= bars / 2) drum(8, 'rim', 0.5);
       }
-      if (last && intoHook) events.push({ time: at * barSec, dur: barSec, stem: 'drums', inst: 'riser', vel: 0.5 });
+      if (last && intoHook) {
+        events.push({ time: at * barSec, dur: barSec, stem: 'drums', inst: 'riser', vel: groove.live ? 0.25 : 0.5 });
+        events.push({ time: at * barSec, dur: barSec, stem: 'drums', inst: 'swell', vel: 0.55 });
+      }
 
       // --- bass
       const root = fold(chordPcs(degree)[0], 31);
+      const nextRoot = fold(chordPcs((b + 1 < bars ? prog : intoHook ? lift : main)[last ? 0 : (b + 1) % prog.length])[0], 31);
       if (drumsOn) {
         const onsets = Array.from({ length: STEPS }, (_, s) => s).filter((s) => velAt(groove.bass, s) > 0 && !(dropOut && s >= 8));
+        const walks = groove.live && !dropOut && nextRoot !== root && grooveId !== 'rock' && !early;
         onsets.forEach((s, i) => {
-          const end = onsets[i + 1] ?? (dropOut ? 8 : STEPS);
-          const octave = groove.offOctave && i % 2 === 1 ? 12 : 0;
-          const nextRoot = fold(chordPcs(prog[(b + 1) % prog.length])[0], 31);
+          const end = onsets[i + 1] ?? (dropOut ? 8 : walks ? 14 : STEPS);
+          const octave = groove.offOctave && i % 2 === 1 || full && grooveId === 'afro' && s === 6 ? 12 : 0;
           const slide = glides && i === onsets.length - 1 && b % 2 === 1 && nextRoot !== root;
-          play('bass', bassInst, at, s, Math.max(1, end - s) * 0.95, root + octave, velAt(groove.bass, s), slide ? { glideTo: nextRoot } : {});
+          play('bass', bassInst, at, s, Math.max(1, end - s) * (groove.live ? 0.9 : 0.95), root + octave, velAt(groove.bass, s) * (0.4 + loud * 0.6), slide ? { glideTo: nextRoot } : {});
         });
-      } else if (kind === 'bridge' || kind === 'outro') {
-        play('bass', bassInst, at, 0, 15, root, 0.55);
+        if (walks) play('bass', bassInst, at, 14, 1.8, neighbour(nextRoot, nextRoot > root ? -1 : 1), 0.6);
+      } else if (!dropOut && (kind === 'bridge' || kind === 'outro' || b >= 2)) {
+        play('bass', bassInst, at, 0, 15, root, 0.5);
       }
 
-      // --- keys
-      const pcs = chordPcs(degree, chordSize);
-      const chord = pcs.map((pc) => fold(pc, 55)).sort((x, y) => x - y);
-      const chordVel = full ? 0.6 : kind === 'verse' ? 0.4 : 0.5;
-      for (const m of chord) {
-        if (chordInst === 'piano') {
-          play('keys', 'piano', at, 0, 9, m, chordVel);
-          if (kind !== 'intro') play('keys', 'piano', at, 10, 6, m, chordVel * 0.7);
-        } else {
-          play('keys', chordInst, at, 0, 15.5, m, chordVel);
+      // --- chords
+      const chord = voiceChord(degree);
+      const low = fold(chordPcs(degree)[0], 40);
+      const stop = dropOut ? 8 : STEPS;
+      const comp = (inst: Instrument, step: number, dur: number, vel: number, extra: Partial<BandEvent> = {}, notes = chord) => {
+        if (step < stop) for (const m of notes) play('keys', inst, at, step, Math.min(dur, stop - step), m, clamp(vel * (0.94 + feel() * 0.06), 0.03, 1), extra);
+      };
+      /** Fingers cross the strings one after another; that is what makes it a guitar. */
+      const strum = (step: number, dur: number, vel: number, up: boolean, pan: number, take: number) => {
+        if (step >= stop) return;
+        const strings = up ? [...chord].reverse() : [low, ...chord, chord[0] + 12];
+        strings.forEach((m, n) => events.push({
+          time: timeOf(at, step) + n * (up ? 0.007 : 0.011) + feel() * 0.003, dur: Math.min(dur, stop - step) * stepSec,
+          stem: 'keys', inst: 'guitar', midi: m, vel: clamp(vel * (up ? 0.72 : 1) * (0.9 + feel() * 0.1), 0.03, 1), pan, take,
+        }));
+      };
+      /** One note at a time, up and down the chord. */
+      const pickOut = (inst: Instrument, every: number, vel: number, pan = 0.35) => {
+        const ring = [low, chord[1], chord[2], chord[0] + 12, chord[2], chord[1], chord[2], chord[0] + 12];
+        for (let s = 0, n = 0; s < stop; s += every, n++) {
+          play('keys', inst, at, s, inst === 'guitar' ? every * 3 : every, ring[n % 8] + (inst === 'guitar' || n % 8 ? 0 : 12), clamp(vel * (n % 4 === 0 ? 1 : 0.78) * (0.9 + feel() * 0.1), 0.03, 1), { pan: inst === 'guitar' ? pan : n % 2 ? pan : -pan });
         }
-        if (hasPad && chordInst !== 'pad' && (full || kind === 'bridge' || kind === 'intro')) {
-          play('keys', 'pad', at, 0, 16, m, 0.38);
+      };
+
+      switch (groove.comp) {
+        case 'strum':
+          if (full) {
+            for (const [s, up] of [[0, false], [4, false], [6, true], [10, true], [12, false], [14, true]] as [number, boolean][]) {
+              strum(s, 4, s % 8 === 4 ? 0.8 : 0.66, up, -0.55, 0);
+              strum(s, 4, s % 8 === 4 ? 0.7 : 0.58, up, 0.55, 1);
+            }
+          } else {
+            pickOut('guitar', 2, kind === 'intro' ? 0.5 : 0.56, early || kind === 'intro' ? -0.1 : -0.35);
+            if (kind === 'verse' && !early) strum(0, 15, 0.34, false, 0.45, 1);
+          }
+          break;
+        case 'power': {
+          const deep = fold(chordPcs(degree)[0], 38);
+          const sides = [[-0.8, 0], [0.8, 1]];
+          if (full) for (const [pan, take] of sides) for (const [s, d] of [[0, 6], [6, 2], [8, 6], [14, 2]]) comp('power', s, d, s === 0 ? 0.85 : 0.72, { pan, take }, [deep]);
+          else if (drumsOn) for (const [pan, take] of sides) for (let s = 0; s < stop; s += 2) comp('mute', s, 1.6, s % 8 === 0 ? 0.7 : 0.5, { pan, take }, [deep]);
+          else pickOut('guitar', 2, 0.5, 0.2);
+          if (full || kind === 'bridge') comp('strings', 0, 16, 0.34);
+          break;
         }
+        case 'soul':
+          comp('epiano', 0, 6.5, 0.6 * loud);
+          comp('epiano', 7, 2.5, 0.42 * loud);
+          if (kind !== 'intro') comp('epiano', 10, 5.5, 0.5 * loud);
+          break;
+        case 'chops':
+          comp('piano', 0, 5, 0.66 * loud);
+          comp('piano', 6, 1.6, 0.44 * loud);
+          comp('piano', b % 2 ? 11 : 10, 4, 0.55 * loud);
+          break;
+        case 'pop':
+          if (full) for (const s of [0, 3, 6, 8, 11, 14]) comp('piano', s, 3, s % 8 === 0 ? 0.66 : 0.5);
+          else for (const s of early || !drumsOn ? [0] : [0, 6, 8]) comp('piano', s, early || !drumsOn ? 15 : 5, 0.46);
+          if (kind === 'verse') pickOut('guitar', 2, early ? 0.3 : 0.4, -0.45);
+          break;
+        case 'house':
+          for (const s of full ? [0, 3, 6, 10, 13] : [2, 6, 10, 14]) comp('piano', s, 2, full ? 0.66 : 0.42);
+          if (full) comp('saw', 0, 15.5, 0.42);
+          break;
+        case 'afro':
+          for (const s of [0, 6, 12]) comp('epiano', s, 3, (s ? 0.44 : 0.56) * loud);
+          break;
+        case 'dark':
+          comp('piano', 0, 9, 0.55 * loud);
+          if (full) comp('piano', 10, 5, 0.42);
+          else if (kind === 'verse' && !early) pickOut('piano', 4, 0.24);
+          break;
+        case 'neon':
+          comp('pad', 0, 16, 0.5 * loud);
+          if (full) comp('saw', 0, 15.5, 0.62);
+          else if (kind === 'verse' && !early) for (let s = 0; s < stop; s += 4) comp('saw', s + 2, 1.4, 0.32);
+          break;
       }
-      if (hasPluck && (full || kind === 'bridge' || (kind === 'verse' && verseNo > 1))) {
-        for (let s = 0; s < STEPS; s += 2) {
-          const m = chord[[0, 1, 2, 1][(s / 2) % 4]] + (s % 8 >= 4 ? 12 : 0);
-          play('keys', 'pluck', at, s, 2, m, full ? 0.42 : 0.28);
-        }
+      if (hasStrings && groove.comp !== 'power' && (full || kind === 'bridge' || kind === 'intro' || kind === 'pre')) {
+        comp('strings', 0, 16, full ? 0.42 : 0.34);
+        if (biggest) comp('strings', 0, 16, 0.3, {}, [chord[chord.length - 1] + 12]);
       }
-      if (hasBell && (kind === 'intro' || full) && b % 2 === 0) {
+      if (groove.arp && (full || kind === 'bridge' || (kind === 'verse' && !early))) pickOut(groove.arp, groove.arp === 'marimba' ? 3 : 2, full ? 0.42 : 0.26);
+      if (hasBell && (kind === 'intro' || full) && b % 2 === 0 && !dropOut) {
         play('keys', 'bell', at, 8, 6, chord[2] + 12, 0.35);
         play('keys', 'bell', at, 12, 4, chord[1] + 12, 0.3);
       }
+
+      // --- the riff: where the singer isn't, and quietly under the biggest hook
+      const empty = b >= sung.length * BARS_PER_LINE;
+      if ((empty && !full || biggest) && !dropOut) {
+        const tune = contourFor('hook', 'A');
+        riffSteps.forEach((s, n) => {
+          if (Math.floor(s / STEPS) !== b % 2) return;
+          const strong = s % 8 === 0;
+          let m = ladder[clamp(Math.floor(ladder.length / 2) + 1 + tune[n * 2], 0, ladder.length - 1)];
+          if (strong) while (!chordPcs(degree).includes(m % 12)) m -= 1;
+          const up = groove.riff === 'guitar' || groove.riff === 'epiano' ? 0 : 12;
+          play('keys', groove.riff, at, s % STEPS, (riffSteps[n + 1] ?? 30) - s, m + up, biggest ? 0.3 : 0.55, { pan: -0.2 });
+        });
+      }
     }
+
+    // Verses sit back so hooks can step forward; tension-builders keep their full swell.
+    if (!full) for (const e of events.slice(mark)) if (e.inst !== 'riser' && e.inst !== 'swell') e.vel *= 0.84;
 
     // --- the guide voice
     sung.forEach((text, li) => {
@@ -394,7 +569,7 @@ export function arrangeSong(pkg: SongPackage): SongScore {
       const words = text.split(/\s+/);
       const syllables = words.flatMap((w, wi) => {
         const n = clamp(syllableCount(w) || 1, 1, 8);
-        return vowelsOf(w, n).map((vowel) => ({ wi, vowel }));
+        return syllablesOf(w, n).map((s) => ({ wi, ...s }));
       });
       const slot = kind === 'hook' ? 'AABA'[li % 4] : 'ABAC'[li % 4];
       const contour = contourFor(kind, slot);
@@ -402,6 +577,7 @@ export function arrangeSong(pkg: SongPackage): SongScore {
       const center = Math.floor(ladder.length / 2) + (kind === 'hook' ? 1 : -1);
       const wordTimes: ScoreWord[] = words.map((w) => ({ text: w, start: -1, end: -1 }));
 
+      let before: number | undefined; // the pitch still in the singer's throat
       syllables.forEach((syl, i) => {
         const step = onsets[i];
         const isLast = i === syllables.length - 1;
@@ -417,10 +593,21 @@ export function arrangeSong(pkg: SongPackage): SongScore {
           }
           midi = best;
         }
-        const vel = kind === 'hook' ? 0.8 : 0.65;
+        const vel = kind === 'hook' ? 0.8 : 0.6;
         const at = firstBar + Math.floor(step / STEPS);
-        play('voice', 'vox', at, step % STEPS, len * 0.94, midi, vel, { vowel: syl.vowel });
-        if (kind === 'hook') play('voice', 'voxDouble', at, step % STEPS, len * 0.94, midi - 12, 0.4, { vowel: syl.vowel });
+        const sing = (inst: Instrument, m: number, v: number, extra: Partial<BandEvent> = {}) =>
+          play('voice', inst, at, step % STEPS, len * 0.94, m, v, { vowel: syl.vowel, onset: syl.onset, ...extra });
+        sing('vox', midi, vel, { ...(before === undefined ? {} : { from: before }), ...(kind === 'hook' ? { wide: true } : {}) });
+        before = midi;
+        if (kind === 'hook') {
+          sing('voxDouble', midi - 12, 0.4);
+          if (hookNo > 1) { // harmony arrives with the second hook: the next chord note up
+            const tones = chordPcs(prog[(li * BARS_PER_LINE + Math.floor(step / STEPS)) % prog.length]);
+            let m = midi + 3;
+            while (!tones.includes(m % 12)) m += 1;
+            sing('voxHarm', m, 0.42, { pan: li % 2 ? 0.4 : -0.4 });
+          }
+        }
         const t0 = timeOf(at, step % STEPS);
         const word = wordTimes[syl.wi];
         if (word.start < 0) word.start = t0;
@@ -435,9 +622,12 @@ export function arrangeSong(pkg: SongPackage): SongScore {
 
   // Ring out on the home chord instead of stopping dead.
   if (sections.length) {
-    hit(bar, 0, 'kick', 0.9); hit(bar, 0, 'crash', 0.6, 16);
+    hit(bar, 0, 'kick', 0.9); hit(bar, 0, 'crash', 0.7, 16);
     play('bass', bassInst, bar, 0, 14, fold(tonic, 31), 0.7);
-    for (const pc of chordPcs(0, chordSize)) play('keys', chordInst, bar, 0, 16, fold(pc, 55), 0.55);
+    const ends: Record<Comp, Instrument> = { strum: 'guitar', power: 'power', soul: 'epiano', chops: 'piano', pop: 'piano', house: 'piano', afro: 'epiano', dark: 'piano', neon: 'pad' };
+    const end = ends[groove.comp];
+    if (end === 'power') for (const pan of [-0.8, 0.8]) play('keys', end, bar, 0, 16, fold(tonic, 38), 0.8, { pan, take: pan > 0 ? 1 : 0 });
+    else voiceChord(0).forEach((m, n) => events.push({ time: bar * barSec + n * 0.018, dur: barSec, stem: 'keys', inst: end, midi: m, vel: 0.55 }));
     bar += 1;
   }
 
@@ -458,14 +648,17 @@ export function lineIndexAt(score: SongScore, t: number): number {
   return found;
 }
 
-const WEIGHT: Partial<Record<Instrument, number>> = { kick: 1, snare: 0.9, clap: 0.6, crash: 1, vox: 0.6, voxDouble: 0.5, pad: 0.25, saw: 0.25, piano: 0.25 };
+const WEIGHT: Partial<Record<Instrument, number>> = {
+  kick: 1, snare: 0.9, clap: 0.6, crash: 1, vox: 0.6, voxDouble: 0.4, voxHarm: 0.3, pad: 0.25, saw: 0.25, strings: 0.2,
+  piano: 0.2, epiano: 0.2, guitar: 0.15, mute: 0.2, power: 0.6, shaker: 0.15,
+};
 
 /** `buckets` loudness-ish values (0..1) across the song — the player's waveform. */
 export function energyProfile(score: SongScore, buckets: number): number[] {
   const out = new Array<number>(buckets).fill(0);
   if (!score.duration) return out;
   for (const e of score.events) {
-    if (e.inst === 'vinyl' || e.inst === 'riser') continue;
+    if (e.inst === 'vinyl' || e.inst === 'riser' || e.inst === 'swell') continue;
     out[Math.min(buckets - 1, Math.floor((e.time / score.duration) * buckets))] += e.vel * (WEIGHT[e.inst] ?? 0.3);
   }
   const peak = Math.max(...out);

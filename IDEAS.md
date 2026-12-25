@@ -234,6 +234,12 @@ A second-opinion review flagged real risks worth acting on (truth-first):
 
 ## 🌱 Fresh captures
 
+- ✅ **"Let's really upgrade the sound" (founder, 2026-12-25)** — shipped as a real band (roadmap 3.14).
+- 💭 **After that (2026-12-25, agent-captured while shipping roadmap 3.14):** (a) a "band feel" knob:
+  stripped back / full / huge; (b) swap a player (piano for guitar) per song; (c) let the riff be
+  regenerated on its own; (d) the producer notes still say things like "sliding 808" on a folk song:
+  a future writer version should have them follow the genre the way the band now does.
+
 - ✅ **"This is coming out amazing, I know we can take it to the next level" (founder, 2026-12-25)** —
   shipped as it plays the moment it's done (roadmap 3.13).
 - 💭 **After that (2026-12-25, agent-captured while shipping roadmap 3.13):** (a) a full-screen

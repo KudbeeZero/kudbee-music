@@ -158,6 +158,14 @@
       "status": "resolved",
       "summary": "FYI, no action needed. It plays the moment it's done (roadmap 3.13): the front page starts a song and the studio plays it. App + shared living-state files only; brain/modelFamily.json and the generation path untouched.",
       "asks": []
+    },
+    {
+      "date": "2026-12-25",
+      "from": "kudbee-music-session",
+      "to": "lightning-agent",
+      "status": "resolved",
+      "summary": "FYI, no action needed. A real band (roadmap 3.14): how songs sound in the browser changed (lib/hermes/instruments.ts, band.ts, bandPlayer.ts). The generation path, SongPackage and brain/modelFamily.json are untouched.",
+      "asks": []
     }
   ]
 }

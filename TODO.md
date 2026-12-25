@@ -559,6 +559,15 @@ Board** governance / Solana / token / NFT layer integrates with this engine via 
 later (kept out of this repo's core so it stays free + local).
 
 ## ✅ Shipped (newest first)
+- [x] **🎸 A real band (roadmap 3.14)** — "Let's really upgrade the sound." The instruments are now
+      modelled instead of beeped (`lib/hermes/instruments.ts`: plucked-string guitars and bass, a
+      piano and electric piano, amped power chords, bells, marimba, five drum kits), still computed
+      in the browser with no samples or downloads. The genre picks the players, so an acoustic song
+      gets a guitar and not an 808. The band arranges: chords that lead into each other, picked
+      verses and strummed hooks, tom fills, ghost notes, a riff made from the hook's own tune, and
+      harmony from the second hook. A real mix: stereo seats, a hall, an echo in time, a kick the
+      bass ducks under. Every existing song keeps its key, chords, tempo and tune, locked by a test
+      in `band.test.ts`. _(this PR)_
 - [x] **🔊 It plays the moment it's done (roadmap 3.13)** — the front page now asks "What's your song
       about?" (`HeroAsk.tsx`). One line, one tap, and the studio opens already writing, then the
       song starts by itself, about three seconds later. The tap opens the browser's sound
@@ -567,7 +576,7 @@ later (kept out of this repo's core so it stays free + local).
       can put a song in someone's vault (`firstIdea.ts`). A "Your takes" row above the player flips
       between every take of the same idea. Replaces the landing's separate playground, which made a
       smaller version of the same thing further down the page. The hero no longer clips on short
-      phones or phones on their side. _(this PR)_
+      phones or phones on their side. _(#259)_
 - [x] **✍️ One line in, a whole song out (roadmap 3.12)** — a first song used to take a sign-in gate,
       a form with ten-plus fields, and a button that stayed dead until both theme and genre were
       filled in. Now it's one question, ten sounds to tap (or "Pick for me", which reads the story:
