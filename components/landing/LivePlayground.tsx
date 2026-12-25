@@ -116,6 +116,8 @@ export default function LivePlayground() {
 
   const hook = pkg?.chosenHook?.text;
   const score = pkg?.score;
+  // A taste of the words: the chorus and the first verse. The studio has the rest.
+  const taste = [/hook|chorus/i, /verse/i].map((k) => pkg?.sections.find((s) => k.test(s.label))).filter((s) => !!s);
   const showStage = running || !!pkg || !!error;
 
   return (
@@ -189,6 +191,14 @@ export default function LivePlayground() {
                   </div>
                 )}
                 <SongStage pkg={pkg} variant="compact" animate={!reduced} />
+                <div className={styles.playWords}>
+                  {taste.map((s) => (
+                    <div key={s.label}>
+                      <h3>{s.label}</h3>
+                      {s.lines.map((l, i) => <p key={i}>{l}</p>)}
+                    </div>
+                  ))}
+                </div>
                 <div className={styles.playActions}>
                   <button className={styles.playActionGhost} onClick={() => void copyShare()}>
                     {copied ? '✓ Link copied' : '🔗 Share this'}

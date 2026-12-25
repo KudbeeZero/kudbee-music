@@ -2,14 +2,14 @@ import { describe, it, expect } from 'vitest';
 import { checkOriginality, fingerprintLyrics } from '../originality';
 
 describe('originality checker', () => {
-  it('flags a line repeated heavily (6+), but a normal chorus does not tank the score', () => {
+  it('flags a line repeated more than any chorus needs, but a normal chorus does not tank the score', () => {
     // a hook that comes back 3 choruses (4 identical lines × 3 = normal songcraft)
     const normalChorus = Array(3).fill('I keep it real for the people').join('\n');
     const ok = checkOriginality(normalChorus + '\nverse line one here\nverse line two there', { bannedWords: [] });
     expect(ok.score).toBeGreaterThan(70);
 
-    // an over-repeated line (6+) earns a gentle nudge
-    const spammy = Array(7).fill('I keep it real').join('\n');
+    // an over-repeated line (9+) earns a gentle nudge
+    const spammy = Array(9).fill('I keep it real').join('\n');
     const r = checkOriginality(spammy, { bannedWords: [] });
     expect(r.flags.some((f) => f.kind === 'repeated-hook')).toBe(true);
   });

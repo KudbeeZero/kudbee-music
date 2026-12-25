@@ -6,9 +6,10 @@ import { renderSections } from '@/lib/hermes/edits';
 import { claudeEngineReady, getClaudeKey } from '@/lib/hermes/claudeKey';
 import { suggestLineRewrites, ClaudeProviderError } from '@/lib/hermes/providers/claudeLyricsProvider';
 import { suggestLightningLineRewrites, LightningProviderError } from '@/lib/hermes/providers/lightningLyricsProvider';
-import { suggestHermesScribeLineRewrites, HermesScribeProviderError } from '@/lib/hermes/providers/hermesScribeLyricsProvider';
+import { suggestHermesScribeLineRewrites } from '@/lib/hermes/providers/hermesScribeLyricsProvider';
 import { getLightningEndpoint, getLightningApiKey, lightningConfigured } from '@/lib/hermes/lightningKey';
 import { similarWords } from '@/lib/hermes/lexicon';
+import { applySwap, swapOptions, swapSpot, type SwapSpot } from '@/lib/hermes/swapLines';
 import { hasSeenScribeTour, markScribeTourSeen } from '@/lib/hermes/storage';
 import GuidedTour, { type TourStep } from './GuidedTour';
 import styles from './hermes.module.css';
@@ -16,6 +17,7 @@ import styles from './hermes.module.css';
 type RewriteProvider = 'hermes' | 'claude' | 'lightning';
 
 interface Target { section: number; line: number }
+interface Suggestion { spot: SwapSpot; lines: string[] }
 interface WordTarget { section: number; line: number; word: string; start: number; end: number }
 
 const SCRIBE_PROVIDER_KEY = 'hermes.scribeProvider.v1';
@@ -43,24 +45,24 @@ function setScribeProvider(provider: RewriteProvider): void {
 const TOUR_STEPS: TourStep[] = [
   { selector: '[data-tour="scribe-line-input"]', title: 'Edit any line', body: 'Every line is its own field — click in and type, just like a text box.' },
   { selector: '[data-tour="scribe-line-input"]', title: 'Word ideas', body: 'Double-click a word for similar words — same imagery and mood, sourced from the real lexicon.' },
-  { selector: '[data-tour="scribe-ai-rewrite"]', title: 'AI rewrite', body: 'Get 3 alternate phrasings for this line, powered by the HERMES brain.' },
+  { selector: '[data-tour="scribe-ai-rewrite"]', title: 'Try another line', body: 'See other lines that fit here. If the line rhymes with another, they change together.' },
   { selector: '[data-tour="scribe-add-line"]', title: 'Add a line', body: 'Insert a new blank line right below this one.' },
   { selector: '[data-tour="scribe-delete-line"]', title: 'Delete a line', body: "Remove a line you don't need." },
 ];
 
 // The Scribe editor — edit lyrics line by line instead of one big text block.
-// Every line gets its own field plus a small toolbar (✨ AI rewrite when the
-// Claude Engine is unlocked, + add a line below, × delete). Saves through the
+// Every line gets its own field plus a small toolbar (✨ other lines that fit,
+// from the songbook or an unlocked engine, + add a line below, × delete). Saves through the
 // same renderSections → onSave path the raw-text editor already uses, so
 // learn-from-edits keeps working unchanged.
 export default function ScribeEditor({
-  sections: initial, inputs, onSave, onCancel,
+  sections: initial, inputs, hook, bannedWords, onSave, onCancel,
 }: {
-  sections: SongSection[]; inputs: SongInputs; onSave: (rawText: string) => void; onCancel: () => void;
+  sections: SongSection[]; inputs: SongInputs; hook?: string; bannedWords?: string[]; onSave: (rawText: string) => void; onCancel: () => void;
 }) {
   const [sections, setSections] = useState<SongSection[]>(() => initial.map((s) => ({ ...s, lines: [...s.lines] })));
   const [suggestFor, setSuggestFor] = useState<Target | null>(null);
-  const [suggestions, setSuggestions] = useState<string[]>([]);
+  const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
   const [suggestLoading, setSuggestLoading] = useState(false);
   const [suggestError, setSuggestError] = useState<string | null>(null);
   const claudeReady = claudeEngineReady();
@@ -108,6 +110,7 @@ export default function ScribeEditor({
 
   async function requestRewrite(section: number, line: number) {
     const s = sections[section];
+    const oneLine = (alts: string[]) => setSuggestions(alts.map((a) => ({ spot: { kind: 'solo', section, lines: [line] }, lines: [a] })));
     setSuggestFor({ section, line });
     setSuggestions([]);
     setSuggestError(null);
@@ -130,7 +133,7 @@ export default function ScribeEditor({
             ctx,
             3,
           );
-          setSuggestions(alts);
+          oneLine(alts);
           return;
         } catch (e) {
           // Fall through to next provider
@@ -145,26 +148,30 @@ export default function ScribeEditor({
             ctx,
             3,
           );
-          setSuggestions(alts);
+          oneLine(alts);
           return;
         } catch (e) {
           // Fall through to HERMES
         }
       }
 
-      // Always try HERMES as primary or final fallback
-      try {
+      // A SCRIBE server, only where one is set up. Everyone else gets the songbook: it's
+      // here, it's free, and it always answers.
+      if (process.env.NEXT_PUBLIC_SCRIBE_REWRITE_ENDPOINT) try {
         const alts = await suggestHermesScribeLineRewrites(
           { endpoint: process.env.NEXT_PUBLIC_SCRIBE_REWRITE_ENDPOINT },
           ctx,
           3,
         );
-        setSuggestions(alts);
+        oneLine(alts);
         return;
       } catch (e) {
-        const msg = e instanceof HermesScribeProviderError ? e.message : 'HERMES rewrite unavailable';
-        setSuggestError(msg + ' — ensure the SCRIBE backend is running.');
+        // Fall through to the songbook
       }
+      const spot = swapSpot(sections, section, line, hook);
+      const found = spot ? swapOptions(sections, spot, inputs, { bannedWords }) : [];
+      if (spot && found.length) setSuggestions(found.map((lines) => ({ spot, lines })));
+      else setSuggestError(spot?.kind === 'hook' ? 'This is your hook. Close the editor and tap it to pick another.' : 'Nothing in the songbook fits this spot. Try your own words.');
     } catch (e) {
       setSuggestError(e instanceof ClaudeProviderError ? e.message : 'Rewrite request failed — try again.');
     } finally {
@@ -178,9 +185,8 @@ export default function ScribeEditor({
     closeSuggestions();
   }
 
-  function applySuggestion(text: string) {
-    if (!suggestFor) return;
-    updateLine(suggestFor.section, suggestFor.line, text);
+  function applySuggestion({ spot, lines }: Suggestion) {
+    setSections((prev) => applySwap(prev, spot, lines));
     closeSuggestions();
   }
 
@@ -247,7 +253,7 @@ export default function ScribeEditor({
                           ? 'AI rewrite with Lightning — 3 alternate phrasings'
                           : rewriteProvider === 'claude' && claudeReady
                             ? 'AI rewrite with Claude Engine — 3 alternate phrasings'
-                            : 'AI rewrite with HERMES — 3 alternate phrasings'
+                            : 'Other lines that fit here'
                       }
                       data-tour={si === 0 && li === 0 ? 'scribe-ai-rewrite' : undefined}
                     >
@@ -259,7 +265,7 @@ export default function ScribeEditor({
                 </div>
                 {suggestFor?.section === si && suggestFor.line === li && (
                   <div style={{ marginTop: 4, marginLeft: 4, padding: 8, border: '1px solid var(--line)', borderRadius: 8, background: 'var(--bg-1)' }}>
-                    {suggestLoading && <div className={styles.hint}>✨ asking for alternatives…</div>}
+                    {suggestLoading && <div className={styles.hint}>✨ looking for other lines…</div>}
                     {suggestError && <div className={styles.hint} style={{ color: 'var(--amber)' }}>{suggestError}</div>}
                     {!suggestLoading && suggestions.map((alt, ai) => (
                       <div
@@ -271,7 +277,7 @@ export default function ScribeEditor({
                         tabIndex={0}
                         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); applySuggestion(alt); } }}
                       >
-                        {alt}
+                        {alt.lines.map((l) => <div key={l}>{l}</div>)}
                       </div>
                     ))}
                     {!suggestLoading && (suggestions.length > 0 || suggestError) && (

@@ -19,6 +19,7 @@ import SongLabForm from './SongLabForm';
 import AgentBoard from './AgentBoard';
 import Council from './Council';
 import SongPackageView from './SongPackageView';
+import SongWords from './SongWords';
 import SongStage from './SongStage';
 import SharedSong from './SharedSong';
 import Studio from './Studio';
@@ -150,6 +151,12 @@ export default function HermesHitFactory() {
     () => (pkg ? voiceMirror(pkg, taste, vault.filter((s) => s.id !== pkg.id)).youPercent : 0),
     [pkg, vault, taste],
   );
+  // "Hear it from here" on a lyric line, and what other songs already say (so swaps don't).
+  const [hearFrom, setHearFrom] = useState<{ section: number; line: number; n: number } | null>(null);
+  const heardLines = useMemo(
+    () => vault.filter((s) => s.id !== pkg?.id).flatMap((s) => s.sections.flatMap((x) => x.lines)),
+    [vault, pkg?.id],
+  );
   // the artist's thermal brain signature — drives the Brain Scan heat-map ($0, local)
   const heat = useMemo(() => {
     const emo = pkg ? deriveEmotion(pkg.inputs) : { intensity: 0.3, valence: 0 };
@@ -257,10 +264,21 @@ export default function HermesHitFactory() {
     setPkg(getSong(updated.id) ?? updated);
   }
 
+  // A line swapped for another from the songbook. Neither wording is the artist's own, so
+  // unlike an edit it says nothing about their voice.
+  function swapLyrics(newText: string) {
+    if (!pkg) return;
+    const updated = withLyrics(pkg, newText, { bannedWords: banned, priorSongs: priorSongsForOriginality(pkg.id) });
+    setVaultWriteFailed(!saveSong(updated).persisted);
+    setVault(listSongs());
+    setPkg(getSong(updated.id) ?? updated);
+  }
+
   // choose-your-lead-hook: re-pick the hook, re-score honestly, learn the pick as voice
   function chooseHook(h: HookOption) {
     if (!pkg || pkg.chosenHook?.text === h.text) return;
-    const updated = singHook(pkg, h, { bannedWords: banned, priorSongs: priorSongsForOriginality(pkg.id) });
+    const known = pkg.hookOptions.some((o) => o.text === h.text);
+    const updated = singHook(known ? pkg : { ...pkg, hookOptions: [h, ...pkg.hookOptions] }, h, { bannedWords: banned, priorSongs: priorSongsForOriginality(pkg.id) });
     setTaste(recordTaste(keywords(h.text), []));
     setVaultWriteFailed(!saveSong(updated).persisted);
     setVault(listSongs());
@@ -588,6 +606,20 @@ export default function HermesHitFactory() {
           autoPlay={demoPlay}
           animate={device.ui.animation === 'full'}
           dock={device.ui.singleColumn}
+          from={hearFrom}
+        />
+      )}
+      {pkg && !running && (
+        <SongWords
+          key={`words-${pkg.id}`}
+          pkg={pkg}
+          bannedWords={banned}
+          heard={heardLines}
+          active={flowStage === 'refine'}
+          onSwap={swapLyrics}
+          onSaveEdit={saveLyricEdit}
+          onChooseHook={chooseHook}
+          onHear={(section, line) => setHearFrom((h) => ({ section, line, n: (h?.n ?? 0) + 1 }))}
         />
       )}
 
@@ -761,7 +793,7 @@ export default function HermesHitFactory() {
             </div>
           )}
           {pkg ? (
-            <SongPackageView pkg={pkg} onSaveEdit={saveLyricEdit} onChooseHook={chooseHook}
+            <SongPackageView pkg={pkg} onChooseHook={chooseHook}
               onRegenerateFromCritiques={(keys) => run(pkg.inputs, { cognitionFeedback: keys })}
               flowStage={flowStage} />
           ) : (

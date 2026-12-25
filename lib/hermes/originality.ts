@@ -66,7 +66,8 @@ export function checkOriginality(lyrics: string, opts: OriginalityOptions = {}):
   // how many times the hook (correctly) comes back.
   const distinct = [...new Set(lines.map(normalizeLine))].filter(Boolean);
 
-  // 2) a single line repeating a LOT (>=6) is worth a gentle "vary a word" nudge
+  // 2) a single line repeating a LOT is worth a gentle "vary a word" nudge. A chorus coming
+  // back is the point of a chorus: our longest arrangement sings its hook 8 times.
   const counts = new Map<string, number>();
   for (const l of lines) {
     const k = normalizeLine(l);
@@ -74,7 +75,7 @@ export function checkOriginality(lyrics: string, opts: OriginalityOptions = {}):
     counts.set(k, (counts.get(k) ?? 0) + 1);
   }
   for (const [k, c] of counts) {
-    if (c >= 6) {
+    if (c > 8) {
       const line = lines.find((l) => normalizeLine(l) === k)!;
       flags.push({ kind: 'repeated-hook', detail: `hook line repeats ${c}× — consider varying one word`, line });
     }

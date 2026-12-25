@@ -75,16 +75,16 @@ log — the visitor gets a direct, real answer from their own browser.
 
 ## Scribe — edit lyrics line by line, with AI rewrites
 
-The "Final lyrics" edit mode (`components/hermes/ScribeEditor.tsx`) is a per-line editor
+"Edit all" on the lyric sheet (`components/hermes/ScribeEditor.tsx`) is a per-line editor
 instead of one big text block — inspired by dedicated lyric-writing tools like Scribe:
 
 - Every line is its own field. Edit it directly, **+** adds a new line below it, **×** deletes it.
 - **✨** asks the Claude Engine for 3 alternate phrasings of *that one line* — same meaning,
   syllable count, and rhyme role, with the line before/after as context so the rewrite fits
   the surrounding lines (`suggestLineRewrites()`, `lib/hermes/providers/claudeLyricsProvider.ts`).
-  Click a suggestion to drop it into the line. Requires the Claude Engine unlocked + active
-  (BYOK, above); if it isn't, the button still works but shows an honest unlock hint instead
-  of quietly doing nothing.
+  Click a suggestion to drop it into the line. That needs the Claude Engine unlocked + active
+  (BYOK, above). Without it, ✨ offers other lines from the songbook that fit the same spot
+  (`lib/hermes/swapLines.ts`), free and offline.
 - **"edit as raw text"** switches to the original single-textarea editor for power users who
   want to paste in a whole rewritten song at once — no regression, both save through the same
   `renderSections()` → learn-from-edits path (`lib/hermes/edits.ts`), so taste-learning and

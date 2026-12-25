@@ -1,57 +1,33 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import type { HookOption, SongPackage, CritiqueKey } from '@/lib/hermes/types';
 import { deliberationForHook } from '@/lib/hermes/cognition';
 import { buildTrace } from '@/lib/hermes/trace';
 import { renderTraceHtml } from '@/lib/hermes/traceHtml';
-import { arrangeSong, clockTime } from '@/lib/hermes/band';
 import { sunoStyle, sunoLyrics, sunoTrack } from '@/lib/hermes/suno';
 import { songMarkdown } from '@/lib/hermes/markdownExport';
 import { downloadShareCard } from '@/lib/hermes/shareCard';
-import { rhymesWith } from '@/lib/hermes/lexicon';
 import { useShareLink } from './useShareLink';
-import ScribeEditor from './ScribeEditor';
 import VoiceNotes from './VoiceNotes';
 import HookBattle from './HookBattle';
 import styles from './hermes.module.css';
 
-export default function SongPackageView({ pkg, onSaveEdit, onChooseHook, onRegenerateFromCritiques, flowStage }: {
-  pkg: SongPackage; onSaveEdit?: (newText: string) => void; onChooseHook?: (h: HookOption) => void;
+export default function SongPackageView({ pkg, onChooseHook, onRegenerateFromCritiques, flowStage }: {
+  pkg: SongPackage; onChooseHook?: (h: HookOption) => void;
   onRegenerateFromCritiques?: (keys: CritiqueKey[]) => void;
-  /** Studio Flow rail stage — highlights the toolbar (release) or lyrics section (refine) when active. */
+  /** Studio Flow rail stage — highlights the toolbar (release) when active. */
   flowStage?: 'review' | 'refine' | 'lyrics' | 'keep' | 'release' | 'studio';
 }) {
   const rawLyrics = pkg.sections.map((s) => `[${s.label}]\n${s.lines.join('\n')}`).join('\n\n');
-  const [editing, setEditing] = useState(false);
-  const [rawMode, setRawMode] = useState(false);
-  const [draft, setDraft] = useState(rawLyrics);
-  const [learned, setLearned] = useState(false);
   const [copiedClip, setCopiedClip] = useState(-1);
   const [cardState, setCardState] = useState<'idle' | 'busy' | 'error'>('idle');
   const [copiedLyrics, setCopiedLyrics] = useState(false);
   const [copiedSuno, setCopiedSuno] = useState(false);
   const [copiedJson, setCopiedJson] = useState(false);
-  const [rhymeWord, setRhymeWord] = useState<string | null>(null);
-  const rhymeSuggestions = rhymeWord ? rhymesWith(rhymeWord, { max: 10 }) : [];
   // Mobile-mockup-plan Phase B: "Hook Battle" — a bracket-style reskin of picking the
   // lead hook, sitting alongside the existing flat list rather than replacing it.
   const [battleMode, setBattleMode] = useState(false);
-
-  const lineCount = pkg.sections.reduce((n, s) => n + s.lines.length, 0);
-  const wordCount = pkg.sections.reduce(
-    (n, s) => n + s.lines.reduce((m, l) => m + (l.trim() ? l.trim().split(/\s+/).length : 0), 0),
-    0,
-  );
-  // The length of the band's actual arrangement — the same number the Stage's clock shows.
-  const estRuntime = useMemo(() => clockTime(arrangeSong(pkg).duration), [pkg]);
-
-  function saveText(text: string) {
-    onSaveEdit?.(text);
-    setEditing(false);
-    setLearned(true);
-    setTimeout(() => setLearned(false), 2600);
-  }
 
   // A plain-text copy of the full lyrics (section labels + lines, no JSON wrapper) —
   // the fastest way to paste into Suno/Notes/a text/lyric sheet without the
@@ -71,43 +47,6 @@ export default function SongPackageView({ pkg, onSaveEdit, onChooseHook, onRegen
       setCopiedSuno(true);
       setTimeout(() => setCopiedSuno(false), 1600);
     }).catch(() => {});
-  }
-
-  // Rhyme helper — click any word in the read-only lyric view to see what else in
-  // the lexicon rhymes with it. Reference only: it never edits the lyric, just
-  // surfaces rhymesWith() (already built for generation) as a writer's tool.
-  function clickWord(raw: string) {
-    const clean = raw.toLowerCase().replace(/[^a-z']/g, '');
-    if (!clean) return;
-    setRhymeWord((prev) => (prev === clean ? null : clean));
-  }
-
-  function renderClickableLine(line: string, key: string) {
-    const tokens = line.split(/(\s+)/);
-    return (
-      <span key={key}>
-        {tokens.map((tok, i) => {
-          if (!tok || /^\s+$/.test(tok)) return tok;
-          const clean = tok.toLowerCase().replace(/[^a-z']/g, '');
-          const active = !!clean && clean === rhymeWord;
-          return (
-            <span
-              key={i}
-              onClick={() => clickWord(tok)}
-              title="Click for rhymes"
-              style={{
-                cursor: 'pointer',
-                borderBottom: '1px dotted var(--ink-faint)',
-                background: active ? 'rgba(54, 224, 212, 0.18)' : undefined,
-                borderRadius: active ? 3 : undefined,
-              }}
-            >
-              {tok}
-            </span>
-          );
-        })}
-      </span>
-    );
   }
 
   function exportSong() {
@@ -267,65 +206,6 @@ export default function SongPackageView({ pkg, onSaveEdit, onChooseHook, onRegen
         )}
         {pkg.chosenHook && <Deliberation hook={pkg.chosenHook.text} pkg={pkg} onRegenerateFromCritiques={onRegenerateFromCritiques} />}
       </Section>
-
-      <div id="song-lyrics" className={`${styles.pkgSection} ${styles.flowFocus}`} data-active={flowStage === 'refine'}>
-        <div className={styles.pkgLabel}>
-          Final lyrics
-          <span className={styles.hint} style={{ marginLeft: 8, textTransform: 'none', letterSpacing: 'normal', fontWeight: 400 }}>
-            {wordCount} words · {lineCount} lines · <span title="How long the band's arrangement runs">{estRuntime}</span>
-          </span>
-          {onSaveEdit && !editing && (
-            <button className={styles.copyBtn} onClick={() => { setDraft(rawLyrics); setRawMode(false); setEditing(true); }}>edit</button>
-          )}
-          {onSaveEdit && editing && (
-            <button className={styles.copyBtn} onClick={() => setRawMode((r) => !r)}>
-              {rawMode ? 'switch to line editor' : 'edit as raw text'}
-            </button>
-          )}
-          {learned && <span className={styles.copyBtn} style={{ color: 'var(--cyan)', borderColor: 'var(--cyan)' }}>🧠 brain learned from your edit</span>}
-        </div>
-        {editing ? (
-          rawMode ? (
-            <>
-              <textarea className={styles.lyricBlock} style={{ width: '100%', minHeight: 280, color: 'var(--ink)' }}
-                value={draft} onChange={(e) => setDraft(e.target.value)} aria-label="Edit lyrics as raw text" />
-              <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
-                <button className={styles.runBtn} style={{ width: 'auto', flex: 1, padding: 10 }} onClick={() => saveText(draft)}>Save — teach the brain</button>
-                <button className={styles.ghostBtn} onClick={() => setEditing(false)}>Cancel</button>
-              </div>
-            </>
-          ) : (
-            <ScribeEditor sections={pkg.sections} inputs={pkg.inputs} onSave={saveText} onCancel={() => setEditing(false)} />
-          )
-        ) : (
-          <>
-            <div className={styles.lyricBlock}>
-              {pkg.sections.map((s, i) => (
-                <div key={i} style={{ marginBottom: 12 }}>
-                  <span className={styles.sectionTag}>[{s.label}]</span>
-                  {'\n'}
-                  {s.lines.map((line, j) => (
-                    <div key={j}>{renderClickableLine(line, `${i}-${j}`)}</div>
-                  ))}
-                </div>
-              ))}
-            </div>
-            {rhymeWord && (
-              <div className={styles.hint} style={{ marginTop: 6, display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                <span>Rhymes with “{rhymeWord}”:</span>
-                {rhymeSuggestions.length ? (
-                  rhymeSuggestions.map((r) => (
-                    <span key={r.w} className={styles.copyBtn} style={{ marginLeft: 0, cursor: 'default' }}>{r.w}</span>
-                  ))
-                ) : (
-                  <span>nothing in the lexicon rhymes with that</span>
-                )}
-                <button className={styles.copyBtn} style={{ marginLeft: 0 }} onClick={() => setRhymeWord(null)}>×</button>
-              </div>
-            )}
-          </>
-        )}
-      </div>
 
       <Section label="🎙️ Your sound — record a take or upload an audio file for this song">
         <VoiceNotes songId={pkg.id} />

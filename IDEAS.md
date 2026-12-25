@@ -234,6 +234,14 @@ A second-opinion review flagged real risks worth acting on (truth-first):
 
 ## 🌱 Fresh captures
 
+- ✅ **"Keep making the music app better" (founder, 2026-12-25)** — toured a finished song on a phone.
+  The words were the best new thing in the app and the hardest to find or change. Shipped as swap a
+  line (roadmap 3.11).
+- 💭 **Where swapping goes next (2026-12-25, agent-captured while shipping roadmap 3.11):**
+  (a) swap a whole verse in one tap; (b) keep the lines an artist turns down out of their next song;
+  (c) let a friend suggest a line from the listening page and send it back; (d) the rest of the
+  finished-song page is still very long on a phone: fold the pro panels away until asked for.
+
 - ✅ **"Make the music app better" (founder, 2026-12-25)** — read the songs themselves and found the
   weak link was the words. Shipped as the songbook (roadmap 3.10).
 - 💭 **Where the words go next (2026-12-25, agent-captured while shipping roadmap 3.10):**
