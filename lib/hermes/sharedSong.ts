@@ -36,18 +36,25 @@ const same = (a: SongPackage, b: SongPackage) =>
 
 /**
  * A token that reproduces the song as it stands NOW. Rebuilds the first draft, carries only
- * what differs, then opens its own token to check. Null when no link can be faithful: the
+ * what differs, then opens its own token to check. The lead hook always travels (reopening
+ * ignores it when it's unchanged) so a chat preview can quote it without running the brain.
+ * Null when no link can be faithful: the
  * song has no seed (hand-written example, old import) or the lyrics are too long for a URL.
  */
 export async function shareTokenFor(pkg: SongPackage): Promise<string | null> {
   if (typeof pkg.seed !== 'number') return null;
   const draft = await openShared({ inputs: pkg.inputs, seed: pkg.seed });
   const lyrics = renderSections(pkg.sections);
-  const token = encodeShare(pkg.inputs, pkg.seed, {
+  const hook = pkg.chosenHook?.text;
+  const mint = (withHook: boolean) => encodeShare(pkg.inputs, pkg.seed!, {
     title: pkg.title === draft.title ? undefined : pkg.title,
-    hook: pkg.chosenHook?.text === draft.chosenHook?.text ? undefined : pkg.chosenHook?.text,
+    hook: withHook ? hook : undefined,
     lyrics: lyrics === renderSections(draft.sections) ? undefined : lyrics,
   });
-  const back = token.length <= MAX_TOKEN_LEN ? decodeShare(token) : null;
-  return back && same(await openShared(back), pkg) ? token : null;
+  // An unchanged hook is only a courtesy: if carrying it is what breaks the link, leave it out.
+  for (const token of hook === draft.chosenHook?.text ? [mint(true), mint(false)] : [mint(true)]) {
+    const back = token.length <= MAX_TOKEN_LEN ? decodeShare(token) : null;
+    if (back && same(await openShared(back), pkg)) return token;
+  }
+  return null;
 }

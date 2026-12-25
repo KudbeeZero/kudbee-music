@@ -7,7 +7,7 @@
 // hardening) and can never throw or pollute the prototype.
 import type { SongInputs, SongStructure, RhymeSchemeId } from './types';
 import { RHYME_SCHEME_IDS } from './types';
-import { isValidOccasionId, findOccasionPack } from './occasionPacks';
+import { isValidOccasionId, findOccasionPack, giftSongName } from './occasionPacks';
 
 /** Bumped if the token layout changes; decodeShare rejects unknown versions. */
 const SHARE_VERSION = 1;
@@ -139,5 +139,5 @@ export function giftMessage(inputs: SongInputs, url: string): string {
   const who = inputs.audience.trim();
   const pack = findOccasionPack(inputs.occasion);
   if (!pack || !who) return url;
-  return `${pack.emoji} A ${pack.label} song for ${who} — open it and press play: ${url}`;
+  return `${pack.emoji} ${giftSongName(pack)} for ${who} — open it and press play: ${url}`;
 }

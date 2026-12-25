@@ -35,6 +35,11 @@ export function findOccasionPack(id: string | undefined): OccasionPack | undefin
 
 /** Whitelist check for every untrusted-input boundary (pipeline normalize, share
  *  decode, vault import) — same discipline as RHYME_SCHEME_IDS in types.ts. */
+/** "A Christmas song", "An Anniversary song". */
+export function giftSongName(pack: OccasionPack): string {
+  return `${/^[aeiou]/i.test(pack.label) ? 'An' : 'A'} ${pack.label} song`;
+}
+
 export function isValidOccasionId(id: unknown): id is string {
   return typeof id === 'string' && OCCASION_PACKS.some((p) => p.id === id);
 }

@@ -125,7 +125,7 @@ node scripts/mobile-matrix.mjs   # anything touching layout (build the export fi
 - **Every URL/import payload is hostile.** Sanitize at the boundary like
   `shareLink.decodeShare` and `storage.importVault` do: length caps, field coercion,
   prototype-pollution key stripping, never throw.
-- The OG unfurl Pages Function stays env-gated (`OG_UNFURL=1`) and inert until the founder
+- The link-preview Pages Function (`functions/hermes.ts`) stays env-gated (`OG_UNFURL=1`) and inert until the founder
   activates it — merging server-side code must not change live behavior.
 - `IDEAS.md` founder-narrative privacy rule: never publish personal/medical specifics.
 
@@ -197,7 +197,7 @@ This lets Claude generate the right command upfront instead of learning via tria
 ## Status board
 
 <!-- STATUS:BEGIN generated: edit brain/roadmap.json, then GEN_DOCS=1 npx vitest run status -->
-**📊 Status board:** ✅ 101 shipped · 🔨 3 in build · 💤 11 queued (115 tracked) — full tables in [`STATUS.md`](STATUS.md), source of truth [`brain/roadmap.json`](brain/roadmap.json).
+**📊 Status board:** ✅ 102 shipped · 🔨 3 in build · 💤 11 queued (116 tracked) — full tables in [`STATUS.md`](STATUS.md), source of truth [`brain/roadmap.json`](brain/roadmap.json).
 <!-- STATUS:END -->
 
 ## Memory layers — where the brain keeps things

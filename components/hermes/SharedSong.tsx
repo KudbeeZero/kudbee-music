@@ -4,7 +4,7 @@
 // studio is one tap away for the curious; the other tap is the point of sharing — make
 // your own.
 import type { SongPackage } from '@/lib/hermes/types';
-import { findOccasionPack } from '@/lib/hermes/occasionPacks';
+import { findOccasionPack, giftSongName } from '@/lib/hermes/occasionPacks';
 import SongStage from './SongStage';
 import styles from './stage.module.css';
 
@@ -16,7 +16,7 @@ export default function SharedSong({ pkg, animate, onMakeOwn, onStudio }: {
   return (
     <main className={styles.listen}>
       <p className={styles.listenFrom}>
-        {gift && who ? `${gift.emoji} A ${gift.label} song, written for ${who}` : 'Someone sent you a song'}
+        {gift && who ? `${gift.emoji} ${giftSongName(gift)}, written for ${who}` : 'Someone sent you a song'}
       </p>
       <SongStage pkg={pkg} variant="listener" animate={animate} />
       <div className={styles.listenActions}>

@@ -118,6 +118,14 @@
       "status": "resolved",
       "summary": "FYI, no action needed. Shipped Send it (roadmap 3.8): listening page for shared links, links that carry edits, hook video. App + shared living-state files only; brain/modelFamily.json and the generation path untouched.",
       "asks": []
+    },
+    {
+      "date": "2026-12-25",
+      "from": "kudbee-music-session",
+      "to": "lightning-agent",
+      "status": "resolved",
+      "summary": "FYI, no action needed. Link previews for shared songs (roadmap 3.9), off until the founder sets OG_UNFURL=1. App + shared living-state files only; brain/modelFamily.json and the generation path untouched.",
+      "asks": []
     }
   ]
 }

@@ -27,7 +27,7 @@ entirely from code — no paid software.
 - [Agent-trajectory dataset](agent-trajectory-dataset.md) — capturing the training program's own decisions/process as fine-tuning rows for KUDBEECODEV0 (`lib/hermes/agentDecisions.ts`)
 - [SCRIBE evaluation prompts](scribe-evaluation-prompts.md) — test cases for line-rewrite quality
 - [Watchdog](watchdog.md) — the scheduled Claude security/quality review
-- [OG unfurl](og-unfurl.md) — per-song link previews *(inert until founder-activated)*
+- [Link previews](og-unfurl.md) — what chat apps show for a shared song *(off until founder-activated)*
 - [Living-Brain dNFT standard](nft-standard.md) — the metadata format decision
 - [WIFI DJ redesign](wifi-dj-redesign.md) — the founder's new production-UI mockups,
   mapped to existing code, phased build plan

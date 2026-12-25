@@ -235,7 +235,8 @@ A second-opinion review flagged real risks worth acting on (truth-first):
 ## 🌱 Fresh captures
 
 - 💭 **Where sending goes next (2026-12-25, agent-captured while shipping roadmap 3.8):**
-  (a) turn on per-song previews (`docs/og-unfurl.md`), so a pasted link shows the title and hook;
+  (a) ✅ per-song previews, so a pasted link shows the title and hook (roadmap 3.9, waiting on
+  the founder's `OG_UNFURL` switch); next step there: the song's own words drawn in the picture;
   (b) pick which section the video uses; (c) let a listener answer a song with their own verse
   and send it back; (d) put the artist's name on the clip and the listening page.
 - ✅ **"Keep making this app amazingly the best" (founder, 2026-12-25)** — followed a song past the
