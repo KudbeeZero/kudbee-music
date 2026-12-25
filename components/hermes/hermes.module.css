@@ -551,6 +551,10 @@
   .shell { padding: 18px clamp(12px, 3vw, 24px) 72px; }
   /* the deck already collapses to one column (rule above); tighten the gap */
   .deck { gap: 14px; }
+  /* stacked: the song's own panels first, then scores, then the (empty) form and settings */
+  .deck > .col:nth-child(1) { order: 3; }
+  .deck > .col:nth-child(2) { order: 1; }
+  .deck > .col:nth-child(3) { order: 2; }
 }
 
 /* ---- mobile (≤640) ---- */
@@ -603,6 +607,8 @@
 .shell[data-touch] .copyBtn,
 .shell[data-touch] .personaChip,
 .shell[data-touch] .chip { min-height: 34px; display: inline-flex; align-items: center; }
+.shell[data-touch] .copyBtn, .shell[data-touch] .navPrimary { min-height: 44px; }
+.shell input[type='file'] { max-width: 100%; min-width: 0; }
 .shell[data-touch] .input,
 .shell[data-touch] .textarea,
 .shell[data-touch] .select { font-size: 16px; } /* iOS: no focus zoom, any width */
@@ -636,7 +642,11 @@
   position: sticky; z-index: 44;
   background: var(--bg-0); padding: 8px 2px; margin: 0 -2px 14px;
   border-bottom: 1px solid var(--line-strong);
+  /* one swipeable row: wrapped, the pinned tabs ate two rows of every phone screen */
+  flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
 }
+.shell[data-sticky-rail] .flowRail::-webkit-scrollbar { display: none; }
+.shell[data-sticky-rail] .flowTab { flex: none; }
 
 /* ---- bottom nav (phone-only, device.ui.singleColumn) ---- */
 .shell[data-bottomnav] { padding-bottom: 78px; }

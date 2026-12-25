@@ -409,8 +409,9 @@ function fill(frame: string, inputs: SongInputs, rng: () => number, rhyme = '', 
   const nextNoun = () => (anchorLeft-- > 0 ? anchor : nouns[ni++ % nouns.length]);
   // pick a meaningful audience word — skip leading articles ("the lonely" -> "lonely")
   const WHO_STOP = new Set(['the', 'a', 'an', 'my', 'for', 'to', 'of', 'all']);
-  const whoTokens = (inputs.audience || '').split(/\s+/).filter(Boolean);
-  const who = whoTokens.find((w) => !WHO_STOP.has(w.toLowerCase())) || whoTokens[whoTokens.length - 1] || 'mine';
+  // edge punctuation belongs to the brief, not the lyric ("yourself, a year from now" → "yourself")
+  const whoTokens = (inputs.audience || '').split(/\s+/).map((w) => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')).filter(Boolean);
+  const who = whoTokens.find((w) => !WHO_STOP.has(w.toLowerCase())) || whoTokens[whoTokens.length - 1] || 'my people'; // reads right in every {who} frame
   // Determiner–noun number agreement, decided at the SLOT (review improvement #1):
   // when the template puts a noun slot right after a singular determiner ("took that
   // {noun}", "all this {noun}"), a plural theme word gets singularized — "took that

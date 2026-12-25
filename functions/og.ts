@@ -21,7 +21,8 @@ export const onRequestGet = (ctx: PagesContext<OgEnv>): Response => {
   const token = url.searchParams.get('s') ?? '';
   const decoded = token ? decodeShare(token) : null; // null ⇒ generic fallback card
 
-  const svg = renderOgSvg(decoded?.inputs ?? null, decoded?.seed ?? 0);
+  const inputs = decoded && { ...decoded.inputs, title: decoded.edits?.title ?? decoded.inputs.title };
+  const svg = renderOgSvg(inputs, decoded?.seed ?? 0);
   return new Response(svg, {
     status: 200,
     headers: {

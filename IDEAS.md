@@ -233,6 +233,24 @@ A second-opinion review flagged real risks worth acting on (truth-first):
   disclaimer in the README + Uniqueness panel. _(#37)_
 
 ## 🌱 Fresh captures
+
+- 💭 **Where sending goes next (2026-12-25, agent-captured while shipping roadmap 3.8):**
+  (a) turn on per-song previews (`docs/og-unfurl.md`), so a pasted link shows the title and hook;
+  (b) pick which section the video uses; (c) let a listener answer a song with their own verse
+  and send it back; (d) put the artist's name on the clip and the listening page.
+- ✅ **"Keep making this app amazingly the best" (founder, 2026-12-25)** — followed a song past the
+  moment it's finished: what the friend you send it to actually sees. Shipped as Send it (3.8).
+
+- 💭 **Where the Band goes next (2026-12-25, agent-captured while shipping roadmap 3.7):**
+  (a) pre-fill the Lyric Timing editor from the band's word timings, so `.srt`/`.json` export
+  works with no audio upload; (b) MIDI export of the score, to finish the song in a real DAW;
+  (c) hand the bounced WAV + timings to `hermes from-song`, closing the loop to a music video
+  with zero external audio; (d) key / tempo / groove dials on the Stage (would need a home in
+  `SongInputs` + share links); (e) decide whether separate-stem download stays free — today
+  the WAV matches the mixer, so soloing a stem and downloading it already works, while the
+  tier plan lists stem export as a paid feature.
+- ✅ **Hear the song (2026-12-25)** — founder ask was "make this app amazing"; the biggest gap
+  was that a music app was silent. Shipped as the Band + the Stage (roadmap 3.7).
 - 💭 **A tabbed "accomplishments" hub (badges/tracking, Dunkin'-Rewards-style) + an "economic" graphs
   page + eventual blockchain tie-in** *(founder, 2026-07-07)* — reference screenshot: the Dunkin'
   Rewards app's home screen (points progress bar, "unlock boosted status" visit-count tracker, a

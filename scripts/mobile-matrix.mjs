@@ -9,6 +9,9 @@
 //   · horizontal overflow (scrollWidth > viewport — the classic mobile bug)
 //   · tap targets smaller than 40px on touch devices (Apple HIG floor is 44px;
 //     40 keeps borderless icon-buttons honest without false alarms)
+// /hermes is audited three times: at the welcome gate, as a shared link, and with a finished
+// song open — the screen people actually spend their time on (its overflow bug once hid the bottom
+// nav on every phone while this script, gate-only, stayed green).
 // Screenshots land in out/mobile-matrix/ (gitignored) for eyeballing.
 //
 //   STATIC_EXPORT=1 npm run web:build     # build the export first
@@ -38,6 +41,11 @@ const MATRIX = [
   { name: 'iPad Mini', profile: devices['iPad Mini'] },
   { name: 'Desktop 1280', profile: { viewport: { width: 1280, height: 800 } } },
 ];
+// A share token in the v1 layout (lib/hermes/shareLink.ts), with a long title to stress wrapping.
+const SHARED = Buffer.from(JSON.stringify({
+  v: 1, s: 12345,
+  i: { title: 'Kitchen Light, Sunday Morning, Grandmother’s House', theme: 'my grandmother singing while she cooked', mood: 'warm', genre: 'soul', tempoMin: 80, tempoMax: 96, voice: '', audience: 'Rosa', doNotUse: [], references: '', structure: 'full-song' },
+})).toString('base64url');
 const PAGES = ['/', '/hermes', '/crossroads', '/tde'];
 
 const argv = process.argv.slice(2);
@@ -97,10 +105,31 @@ async function auditPage(context, base, path, dev, slug) {
   await page.goto(`${base}${path}`, { waitUntil: 'load', timeout: 30_000 });
   await page.waitForTimeout(900); // let reveals settle
 
-  const overflow = await page.evaluate(() => {
-    const el = document.scrollingElement ?? document.documentElement;
-    return { scrollW: el.scrollWidth, innerW: window.innerWidth };
-  });
+  const problems = await inspect(page, dev, slug, consoleErrors);
+  if (path === '/hermes') {
+    consoleErrors.length = 0; // already reported above; collect the song view's own
+    await page.getByRole('button', { name: /guest/i }).first().click();
+    await page.getByRole('button', { name: /Hear a finished song/ }).click();
+    await page.waitForTimeout(900);
+    const withSong = await inspect(page, dev, `${slug}-song`, consoleErrors);
+    problems.push(...withSong.map((p) => `[song open] ${p}`));
+    // …and the page a shared link opens, which is most visitors' first sight of the app
+    consoleErrors.length = 0;
+    await page.goto(`${base}/hermes?s=${SHARED}`, { waitUntil: 'load' });
+    await page.getByRole('button', { name: 'Play the song' }).waitFor();
+    await page.waitForTimeout(400);
+    const listening = await inspect(page, dev, `${slug}-shared`, consoleErrors);
+    problems.push(...listening.map((p) => `[shared link] ${p}`));
+  }
+  await page.close();
+  return problems;
+}
+
+async function inspect(page, dev, slug, consoleErrors) {
+  // Compare with the DEVICE width: on a phone, window.innerWidth grows to fit overflowing
+  // content, so scrollWidth > innerWidth can never catch the bug it's looking for.
+  const scrollW = await page.evaluate(() => (document.scrollingElement ?? document.documentElement).scrollWidth);
+  const deviceW = dev.profile.viewport.width;
 
   const smallTargets = dev.profile.hasTouch
     ? await page.evaluate(() => {
@@ -120,11 +149,10 @@ async function auditPage(context, base, path, dev, slug) {
 
   const problems = [];
   if (consoleErrors.length) problems.push(`console errors: ${consoleErrors.slice(0, 3).join(' | ')}`);
-  if (overflow.scrollW > overflow.innerW + 1) {
-    problems.push(`horizontal overflow: scrollWidth ${overflow.scrollW} > viewport ${overflow.innerW}`);
+  if (scrollW > deviceW + 1) {
+    problems.push(`horizontal overflow: scrollWidth ${scrollW} > device ${deviceW}`);
   }
   if (smallTargets.length) problems.push(`tap targets <40px: ${smallTargets.join(', ')}`);
-  await page.close();
   return problems;
 }
 
@@ -136,7 +164,9 @@ if (!existsSync(join(OUT, 'index.html'))) {
 await mkdir(SHOTS, { recursive: true });
 const server = await serveExport();
 const base = `http://127.0.0.1:${server.address().port}`;
-const browser = await chromium.launch();
+// Cloud sessions ship a chromium that may not match the pinned playwright build — use it.
+const PREINSTALLED = '/opt/pw-browsers/chromium';
+const browser = await chromium.launch(existsSync(PREINSTALLED) ? { executablePath: PREINSTALLED } : {});
 
 let failures = 0;
 try {

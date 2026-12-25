@@ -1,7 +1,7 @@
 # Sharing a song — the link and the card
 
-HERMES is a static, $0, client-only brain. Two ways to share a song come out of that,
-and both run entirely in the browser — no server, no API key, no wall-clock, nothing to
+HERMES is a static, $0, client-only brain. Three ways to share a song come out of that,
+and all of them run entirely in the browser — no server, no API key, no wall-clock, nothing to
 pay for.
 
 ## 1. The deterministic share **link** (`lib/hermes/shareLink.ts`)
@@ -10,11 +10,20 @@ Because generation is a hard determinism contract — same inputs + same seed �
 byte-identical song — a whole song fits in a URL:
 
 ```
-/hermes?s=<base64url token of { inputs, seed }>
+/hermes?s=<base64url token of { inputs, seed, edits? }>
 ```
 
-Open it and the brain re-generates the **identical** package in front of you:
-"here's the song my brain wrote — click and watch it think." The token is untrusted
+Open it and you land on a **listening page** (`SharedSong.tsx`): the song ready to play, its
+lyrics, and "Make your own song". "Watch the brain write this one" opens it in the studio;
+adding `&studio=1` to a link goes there directly. Listening saves nothing to the visitor's
+vault, and a song someone else sent never trains their taste.
+
+Inputs + seed only reproduce the *first draft*, so anything changed since (lyrics, lead hook,
+title) travels in the token as `edits`. `shareTokenFor()` in `sharedSong.ts` rebuilds the
+draft, carries only the differences, then opens its own token to check the result matches. If
+it can't (no seed, or lyrics too long for a URL) there is no link, never a wrong one.
+
+The token is untrusted
 input, so `decodeShare` caps its length, rejects unknown versions, strips
 prototype-pollution keys, and coerces every field; it can never throw. 100% static.
 
@@ -38,6 +47,13 @@ same idiom as the JSON export. The `⬇ Share card` button lives next to `🔗 S
 > Font note: canvas can't easily load the app's self-hosted Space Grotesk woff2, so the
 > card falls back to a bold web-safe stack (`"Space Grotesk", system sans`). Text is
 > measured + wrapped defensively so metric differences never overflow the card.
+
+## 3. The hook **video** (`lib/hermes/clipVideo.ts`)
+
+"Make a hook video" records the song's biggest hook (12–30s, cut on bar lines) as a 720×1280
+karaoke clip: a canvas plus the Band's own mix, encoded by the browser's MediaRecorder in real
+time while you watch. Chrome and Safari save MP4; browsers that can't save WebM and say so.
+Phones that can share files get the share sheet. Nothing is uploaded.
 
 ## What is **not** static: auto-unfurling OG images
 

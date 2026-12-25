@@ -3,15 +3,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { SongInputs, SongPackage, AgentOutput, HookOption, CritiqueKey } from '@/lib/hermes/types';
 import { AGENT_DEFINITIONS } from '@/lib/hermes/agents';
-import { runPipeline, buildClips } from '@/lib/hermes/pipeline';
+import { runPipeline } from '@/lib/hermes/pipeline';
 import { mockProviders } from '@/lib/hermes/providers/mockProviders';
 import { createClaudeLyricsProvider, ClaudeProviderError } from '@/lib/hermes/providers/claudeLyricsProvider';
 import { getClaudeKey, claudeEngineReady } from '@/lib/hermes/claudeKey';
-import { withChosenHook } from '@/lib/hermes/rescore';
+import { withChosenHook, withLyrics } from '@/lib/hermes/rescore';
 import { keywords } from '@/lib/hermes/text';
 import { listSongs, saveSong, getSong, deleteSong, duplicateSong, renameSong, recordRecentlyViewed, priorSongsForOriginality, loadBannedWords, saveBannedWords, listAlbums, saveAlbum, deleteAlbum, loadTaste, recordTaste, type Taste } from '@/lib/hermes/storage';
 import { allAvoidWords, newLearnedExclusions } from '@/lib/hermes/memory';
-import { diffEdit, parseSections } from '@/lib/hermes/edits';
+import { diffEdit } from '@/lib/hermes/edits';
 import { demoSong } from '@/lib/hermes/exampleSong';
 import type { Album } from '@/lib/hermes/album';
 import type { ExpansionPack } from '@/lib/hermes/expansionPacks';
@@ -19,6 +19,8 @@ import SongLabForm from './SongLabForm';
 import AgentBoard from './AgentBoard';
 import Council from './Council';
 import SongPackageView from './SongPackageView';
+import SongStage from './SongStage';
+import SharedSong from './SharedSong';
 import Studio from './Studio';
 import BottomNav from './BottomNav';
 import YourAgent from './YourAgent';
@@ -37,12 +39,11 @@ import VoiceMirror from './VoiceMirror';
 import { createNervousSystem, signalForAgent, type Signal } from '@/lib/hermes/nervousSystem';
 import { createWorkingMemory } from '@/lib/hermes/workingMemory';
 import { brainHeat } from '@/lib/hermes/heat';
-import { deriveEmotion, emotionClarity } from '@/lib/hermes/emotion';
-import { checkOriginality } from '@/lib/hermes/originality';
-import { scoreSong } from '@/lib/hermes/scoring';
+import { deriveEmotion } from '@/lib/hermes/emotion';
 import { voiceMirror } from '@/lib/hermes/becomingYou';
 import { currentProfile, signInGuest, signOut, type Profile } from '@/lib/hermes/identity';
-import { decodeShare } from '@/lib/hermes/shareLink';
+import { decodeShare, type SharedSong as SharedLink } from '@/lib/hermes/shareLink';
+import { applyShareEdits, openShared } from '@/lib/hermes/sharedSong';
 import { findOccasionPack, type OccasionPack } from '@/lib/hermes/occasionPacks';
 import { useDevice } from './useDevice';
 import WelcomeGate from '../auth/WelcomeGate';
@@ -84,6 +85,9 @@ export default function HermesHitFactory() {
   // Song Gifts (phase 2): set when an opened share link decodes to a package with an
   // Occasion Pack + a dedicated name — the "gift reveal" moment before the brain scan.
   const [giftReveal, setGiftReveal] = useState<{ pack: OccasionPack; who: string } | null>(null);
+  // Someone else's song, opened from a link: 'opening' while it's rebuilt, then listened to
+  // on its own page. It stays out of the vault and the taste model until they ask for it.
+  const [shared, setShared] = useState<'opening' | { link: SharedLink; pkg: SongPackage } | null>(null);
   const regenRef = useRef(0); // bumps each run so the same idea yields a fresh take
   const nsRef = useRef(createNervousSystem());      // the nervous system (signal bus)
   const wmRef = useRef(createWorkingMemory(16));     // short-term (working) memory
@@ -97,6 +101,14 @@ export default function HermesHitFactory() {
     return unsub;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  // Bumped whenever a finished song is put on screen (generated, opened, demoed). The Stage
+  // sits at the top of the page, so arriving means going there — not wherever the previous
+  // view happened to be scrolled to. Edits don't bump it, so saving never moves the page.
+  const [arrival, setArrival] = useState(0);
+  const [demoPlay, setDemoPlay] = useState(false);
+  useEffect(() => {
+    if (arrival) window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [arrival]);
   const stageRef = useRef<HTMLDivElement>(null);     // the brain/result column (scroll target on mobile)
   // Measured so the sticky Studio Flow rail (phone-only) can sit flush under the sticky
   // header instead of overlapping it — the header wraps to a different height depending
@@ -152,6 +164,7 @@ export default function HermesHitFactory() {
 
   // hydrate from local storage on mount (client only — avoids SSR mismatch)
   useEffect(() => {
+    if (new URLSearchParams(window.location.search).has('s')) setShared('opening');
     setProfile(currentProfile());
     setIdentityReady(true);
     setVault(listSongs());
@@ -160,30 +173,54 @@ export default function HermesHitFactory() {
     setTaste(loadTaste());
   }, []);
 
-  // "HERMES Live" share link: a ?s= token deterministically REPRODUCES the exact
-  // song it encodes. On arrival we auto-enter as a guest (zero friction — the whole
-  // point is the visitor immediately watches the brain think), reproduce with the
-  // decoded seed, and strip the param so a reload doesn't re-fire. Runs once.
+  // "HERMES Live" share link: a ?s= token rebuilds the exact song it encodes and opens it
+  // on the listening page — no gate, one play button. `&studio=1` (the landing playground's
+  // own "open in the studio") skips straight to the full deck. The token stays in the URL
+  // while listening, so a reload or a re-share still has the song. Runs once.
   const sharedRef = useRef(false);
   useEffect(() => {
-    if (!identityReady || sharedRef.current || typeof window === 'undefined') return;
+    if (!identityReady || sharedRef.current) return;
     const params = new URLSearchParams(window.location.search);
     const token = params.get('s');
-    if (!token) return;
+    if (token === null) return;
     sharedRef.current = true;
-    const decoded = decodeShare(token);
-    // strip ?s= regardless (malformed or not) so reloads/back don't retrigger
-    const url = new URL(window.location.href);
-    url.searchParams.delete('s');
-    window.history.replaceState({}, '', url.toString());
-    if (!decoded) return; // hostile/garbage token → app just loads normally
-    if (!currentProfile()) setProfile(signInGuest());
-    const giftPack = findOccasionPack(decoded.inputs.occasion);
-    const who = decoded.inputs.audience.trim();
-    if (giftPack && who) setGiftReveal({ pack: giftPack, who });
-    void run(decoded.inputs, { seed: decoded.seed });
+    const link = decodeShare(token);
+    if (!link) { leaveShared(); return; } // hostile/garbage token → app just loads normally
+    if (params.get('studio') === '1') { openSharedInStudio(link); return; }
+    openShared(link)
+      .then((song) => {
+        setShared({ link, pkg: song });
+        pageTitle.current = document.title;
+        document.title = `${song.title || 'A song for you'} · HERMES`;
+      })
+      .catch((e) => { console.error('shared song failed to open', e); leaveShared(); });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [identityReady]);
+
+  const pageTitle = useRef('');
+  function leaveShared() {
+    if (pageTitle.current) document.title = pageTitle.current;
+    const url = new URL(window.location.href);
+    url.searchParams.delete('s');
+    url.searchParams.delete('studio');
+    window.history.replaceState({}, '', url.toString());
+    setShared(null);
+  }
+
+  function makeYourOwn() {
+    leaveShared();
+    if (!currentProfile()) setProfile(signInGuest());
+    setArrival((n) => n + 1);
+  }
+
+  function openSharedInStudio(link: SharedLink) {
+    leaveShared();
+    if (!currentProfile()) setProfile(signInGuest());
+    const giftPack = findOccasionPack(link.inputs.occasion);
+    const who = link.inputs.audience.trim();
+    if (giftPack && who) setGiftReveal({ pack: giftPack, who });
+    void run(link.inputs, { seed: link.seed, edits: link.edits });
+  }
 
   // On mobile/tablet the deck stacks (form/tools above the brain), so when a run
   // starts, bring the brain-scan + result into view — the generation "moment"
@@ -212,20 +249,9 @@ export default function HermesHitFactory() {
         }
       }
     }
-    // Re-derive everything downstream of the lyrics so an edit ripples through
-    // the whole panel instead of leaving Banger Score/Uniqueness/clips stale —
-    // the same pure functions the pipeline itself uses, just replayed against
-    // the edited text. (Council's ranking already reads pkg.sections fresh on
-    // every render, so it needed no fix here.)
-    const sections = parseSections(newText);
-    const uniqueness = checkOriginality(newText, { bannedWords: banned, priorSongs: priorSongsForOriginality(pkg.id) });
-    const viralClips = buildClips(sections, pkg.chosenHook);
-    const clarity = emotionClarity(pkg.inputs, sections);
-    const score = scoreSong({
-      inputs: pkg.inputs, chosenHook: pkg.chosenHook, sections, uniqueness,
-      visuals: pkg.visuals, viralClips, emotionClarity: clarity,
-    });
-    const updated = { ...pkg, finalLyrics: newText, sections, uniqueness, viralClips, score };
+    // Everything downstream of the lyrics is re-derived too, so an edit ripples through the
+    // whole panel. (Council's ranking already reads pkg.sections fresh on every render.)
+    const updated = withLyrics(pkg, newText, { bannedWords: banned, priorSongs: priorSongsForOriginality(pkg.id) });
     setVaultWriteFailed(!saveSong(updated).persisted);
     setVault(listSongs());
     setPkg(getSong(updated.id) ?? updated);
@@ -245,8 +271,9 @@ export default function HermesHitFactory() {
     setPreset({ genre: pack.style.split(',')[0].trim(), mood: pack.description, references: `${pack.title} expansion — ${pack.hookGuidance}` });
   }
 
-  async function run(inputs: SongInputs, runOpts?: { forcedHook?: string; cognitionFeedback?: CritiqueKey[]; seed?: number }) {
+  async function run(inputs: SongInputs, runOpts?: { forcedHook?: string; cognitionFeedback?: CritiqueKey[]; seed?: number; edits?: SharedLink['edits'] }) {
     setRunning(true);
+    setDemoPlay(false);
     setPkg(null);
     setOutputs({});
     setError(null);
@@ -286,6 +313,8 @@ export default function HermesHitFactory() {
         ({ pkg: result } = await runPipeline(inputs, runOptions));
       }
 
+      if (runOpts?.edits) result = applyShareEdits(result, runOpts.edits);
+
       // new session: clear working memory, seed it with the committed hook
       const wm = wmRef.current; const ns = nsRef.current;
       wm.clear(); setWmSize(0); setSignalLog([]);
@@ -305,10 +334,12 @@ export default function HermesHitFactory() {
       const { song: saved, persisted } = saveSong(result);
       setVaultWriteFailed(!persisted);
       setPkg(saved);
+      setArrival((n) => n + 1);
       setVault(listSongs());
-      // consolidate short-term → long-term: the session's salient words become voice
+      // consolidate short-term → long-term: the session's salient words become voice — but
+      // only the artist's own. A song someone else sent must not teach this brain its words.
       const { keep } = wm.consolidate();
-      if (keep.length) setTaste(recordTaste(keep, []));
+      if (keep.length && !reproduce) setTaste(recordTaste(keep, []));
     } catch (e) {
       // never leave the deck stuck on "working…" — surface the failure
       console.error('HERMES pipeline failed', e);
@@ -331,6 +362,8 @@ export default function HermesHitFactory() {
     setVault(listSongs());
     setError(null);
     setPkg(s);
+    setDemoPlay(true);
+    setArrival((n) => n + 1);
     const map: Record<string, AgentOutput> = {};
     for (const o of s.agentOutputs) map[o.id] = o;
     setOutputs(map);
@@ -351,6 +384,8 @@ export default function HermesHitFactory() {
     if (!s) return;
     recordRecentlyViewed(id);
     setPkg(s);
+    setDemoPlay(false);
+    setArrival((n) => n + 1);
     const map: Record<string, AgentOutput> = {};
     for (const o of s.agentOutputs) map[o.id] = o;
     setOutputs(map);
@@ -467,7 +502,7 @@ export default function HermesHitFactory() {
             all live in ProfileMenu now — see that component for why. Vault keeps its
             own desktop-only button (phase 1) since desktop has no BottomNav to fall
             back on; phone already reaches Vault via BottomNav's always-on tab. */}
-        {profile && (
+        {profile && !shared && (
           <>
             <span className={styles.modeBadge}>● V1 · local mock — no API key</span>
             {mode === 'studio' && <button className={styles.navPrimary} onClick={newSong}>✨ New</button>}
@@ -503,7 +538,14 @@ export default function HermesHitFactory() {
         />
       )}
 
-      {!identityReady ? null : !profile ? (
+      {!identityReady || shared === 'opening' ? null : shared ? (
+        <SharedSong
+          pkg={shared.pkg}
+          animate={device.ui.animation === 'full'}
+          onMakeOwn={makeYourOwn}
+          onStudio={() => openSharedInStudio(shared.link)}
+        />
+      ) : !profile ? (
         <WelcomeGate onEnter={setProfile} />
       ) : (
       <>
@@ -523,11 +565,11 @@ export default function HermesHitFactory() {
               Describe a song — a feeling, a story, a genre. {AGENT_DEFINITIONS.length} cross-checking
               agents turn it into a complete original package: hooks, lyrics, production, and a Suno prompt.
             </p>
-            <div id="song-lab-anchor"><SongLabForm running={running} onRun={run} preset={preset} /></div>
-            <div className={styles.composeDivider}>or</div>
             <div className={styles.composeDemo}>
-              <button className={styles.ghostBtn} onClick={loadDemo}>▶ See a finished example — “Cold Hard Gold” (99/100)</button>
+              <button className={styles.navPrimary} onClick={loadDemo}>▶ Hear a finished song: “Cold Hard Gold”</button>
             </div>
+            <div className={styles.composeDivider}>or write your own</div>
+            <div id="song-lab-anchor" style={{ marginTop: 18 }}><SongLabForm running={running} onRun={run} preset={preset} /></div>
             {/* Bring-your-own-Claude-key up front — enter it here and your very first
                 song generates with your own Claude brain, no throwaway song first. */}
             <div style={{ marginTop: 18, textAlign: 'left' }}>
@@ -537,16 +579,26 @@ export default function HermesHitFactory() {
         </div>
       ) : (
       <>
-      {/* pipeline rail */}
-      <div className={styles.rail}>
+      {pkg && (
+        <SongStage
+          key={pkg.id}
+          pkg={pkg}
+          autoPlay={demoPlay}
+          animate={device.ui.animation === 'full'}
+          dock={device.ui.singleColumn}
+        />
+      )}
+
+      {/* pipeline rail — live progress only; once a song exists the Agent Board carries it */}
+      {running && <div className={styles.rail}>
         {AGENT_DEFINITIONS.map((d) => (
           <span key={d.id} className={styles.railDot} data-on={outputs[d.id]?.status ?? 'idle'}>
             <span className={styles.statusPip} data-status={outputs[d.id]?.status ?? 'idle'} />
             {d.name.replace('HERMES ', '')}
           </span>
         ))}
-        {running && <span className={styles.railDot}>{doneCount}/{AGENT_DEFINITIONS.length}</span>}
-      </div>
+        <span className={styles.railDot}>{doneCount}/{AGENT_DEFINITIONS.length}</span>
+      </div>}
 
       {pkg && (
         <div

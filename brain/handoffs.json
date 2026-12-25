@@ -102,6 +102,22 @@
         "KUDBEECODEV0: 2 more runs of the 47-case suite before marking the 40% confirmed (needs 3 runs).",
         "End your next session by appending a handoff entry here AND updating brain/modelFamily.json, then npx vitest run modelFamily + a PR."
       ]
+    },
+    {
+      "date": "2026-12-25",
+      "from": "kudbee-music-session",
+      "to": "lightning-agent",
+      "status": "resolved",
+      "summary": "FYI, no action needed. Shipped the Band + the Stage (roadmap 3.7): songs are now audible in the browser. App + shared living-state files only; brain/modelFamily.json untouched. One generation change that affects regenerated training data: {who} frames now strip edge punctuation from the audience word, and an empty audience reads 'my people' instead of 'mine'.",
+      "asks": []
+    },
+    {
+      "date": "2026-12-25",
+      "from": "kudbee-music-session",
+      "to": "lightning-agent",
+      "status": "resolved",
+      "summary": "FYI, no action needed. Shipped Send it (roadmap 3.8): listening page for shared links, links that carry edits, hook video. App + shared living-state files only; brain/modelFamily.json and the generation path untouched.",
+      "asks": []
     }
   ]
 }

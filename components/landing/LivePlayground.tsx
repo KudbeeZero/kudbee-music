@@ -16,6 +16,7 @@ import { allAvoidWords } from '@/lib/hermes/memory';
 import { encodeShare, shareUrl } from '@/lib/hermes/shareLink';
 import { inputsFromLine, PLAYGROUND_GENRES } from '@/lib/hermes/livePlayground';
 import BrainScan from '@/components/hermes/BrainScan';
+import SongStage from '@/components/hermes/SongStage';
 import styles from './landing.module.css';
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -187,6 +188,7 @@ export default function LivePlayground() {
                     <span className={styles.playVerdict}>{score.verdict}</span>
                   </div>
                 )}
+                <SongStage pkg={pkg} variant="compact" animate={!reduced} />
                 <div className={styles.playActions}>
                   <button className={styles.playActionGhost} onClick={() => void copyShare()}>
                     {copied ? '✓ Link copied' : '🔗 Share this'}
@@ -194,7 +196,7 @@ export default function LivePlayground() {
                   {shareToken && (
                     <Link
                       className={styles.playActionPrimary}
-                      href={`/hermes?s=${shareToken}`}
+                      href={`/hermes?s=${shareToken}&studio=1`}
                     >
                       Open in the full studio →
                     </Link>
