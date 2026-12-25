@@ -9,7 +9,7 @@ import { makeRng } from './text';
 
 export type Kit = 'punch' | 'live' | 'club' | 'dusty' | 'retro';
 export type Drum =
-  | 'kick' | 'snare' | 'clap' | 'rim' | 'hat' | 'openhat' | 'shaker' | 'conga' | 'crash'
+  | 'kick' | 'snare' | 'clap' | 'rim' | 'snap' | 'hat' | 'openhat' | 'shaker' | 'conga' | 'crash'
   | 'tomHi' | 'tomMid' | 'tomLow' | 'impact' | 'swell' | 'vinyl';
 export type Tone = 'piano' | 'epiano' | 'guitar' | 'power' | 'mute' | 'ebass' | 'bell' | 'marimba';
 
@@ -118,6 +118,12 @@ export function renderDrum(drum: Drum, kit: Kit, sr: number, take = 0): Float32A
         const n = noise();
         return hp(bp(n) * 1.6 + n * 0.25) * e;
       }), sr);
+    }
+    case 'snap': {
+      // a finger snap: a tiny click, then the hollow of the palm ringing
+      const bp = biquad('band', 2100 * vary, 2.2, sr), hp = biquad('high', 900, 0.7, sr);
+      return finish(make(sr, 0.16, (t) =>
+        hp(noise()) * Math.exp(-t / 0.0015) + bp(noise()) * Math.min(1, Math.max(0, t - 0.004) / 0.002) * Math.exp(-t / 0.028) * 2.2), sr);
     }
     case 'rim': {
       const bp = biquad('band', 2400, 1.5, sr);

@@ -2,7 +2,7 @@
 
 > **Generated from [`brain/roadmap.json`](brain/roadmap.json) — do not hand-edit.** Status lives ONLY in the spine; edit it there, then regenerate with `GEN_DOCS=1 npx vitest run status`. `statusBoard.test.ts` fails CI if this file drifts.
 
-**Scoreboard:** ✅ 107 shipped · 🔨 3 in build · 💤 11 queued — 121 tracked items
+**Scoreboard:** ✅ 108 shipped · 🔨 3 in build · 💤 11 queued — 122 tracked items
 (legend: ✅ shipped · 🔌 scaffold shipped, founder-gated · 🔨 in build · ⏭️ next · 💤 queued · 💭 idea · 🚧 blocked on founder)
 
 ## Tracks
@@ -50,7 +50,7 @@
 | ✅ | **Agent Network codenames — Council companion identities** | `lib/hermes/agents.ts + components/hermes/Council.tsx` | #185 |
 | ✅ | **AgentAvatar — $0 SVG glyphs for the Agent Network codenames** | `components/hermes/AgentAvatar.tsx` | #186 |
 
-### Phase 3 — Make it yours (the living world) — `▰▰▰▰▰▰▰▰▰▱` 13/14
+### Phase 3 — Make it yours (the living world) — `▰▰▰▰▰▰▰▰▰▱` 14/15
 
 | | Item | Where it lives | PR |
 |---|------|----------------|----|
@@ -67,7 +67,8 @@
 | ✅ | **🎲 Swap a line — the words up front, and yours to change** | `lib/hermes/swapLines.ts + components/hermes/SongWords.tsx + lib/staleBuild.ts` | #257 |
 | ✅ | **✍️ One line in, a whole song out — a simple start and a short finish** | `components/hermes/SongLabForm.tsx + Fold.tsx + lib/hermes/sounds.ts + lib/hermes/accounts.ts` | #258 |
 | ✅ | **🔊 It plays the moment it's done — one line on the front page to a playing song** | `components/landing/HeroAsk.tsx + lib/hermes/firstIdea.ts + lib/hermes/soundGate.ts` | #259 |
-| ✅ | **🎸 A real band — modelled instruments, a proper arrangement and a stereo mix** | `lib/hermes/instruments.ts + lib/hermes/band.ts + lib/hermes/bandPlayer.ts` | — |
+| ✅ | **🎸 A real band — modelled instruments, a proper arrangement and a stereo mix** | `lib/hermes/instruments.ts + lib/hermes/band.ts + lib/hermes/bandPlayer.ts` | #260 |
+| ✅ | **🎤 Hip-hop R&B — rapped verses, sung hooks, ad-libs, snaps and ninth chords** | `lib/hermes/band.ts + lib/hermes/sounds.ts` | — |
 
 ### Phase 4 — Durability — `▰▰▰▰▰▱▱▱▱▱` 1/2
 

@@ -559,6 +559,10 @@ Board** governance / Solana / token / NFT layer integrates with this engine via 
 later (kept out of this repo's core so it stays free + local).
 
 ## ✅ Shipped (newest first)
+- [x] **🎤 Hip-hop R&B (roadmap 3.15)** — a style of its own: rapped verses, sung hooks, ad-libs that
+      answer the hook, finger snaps, a sliding 808 and rootless ninth chords on electric piano. It has its
+      own progressions and only answers to "hip-hop r&b" style genre words, so "R&B love song" and
+      "hip-hop" songs sound as they did. The other ten styles' tunes are unchanged. _(this PR)_
 - [x] **🎸 A real band (roadmap 3.14)** — "Let's really upgrade the sound." The instruments are now
       modelled instead of beeped (`lib/hermes/instruments.ts`: plucked-string guitars and bass, a
       piano and electric piano, amped power chords, bells, marimba, five drum kits), still computed
@@ -567,7 +571,7 @@ later (kept out of this repo's core so it stays free + local).
       verses and strummed hooks, tom fills, ghost notes, a riff made from the hook's own tune, and
       harmony from the second hook. A real mix: stereo seats, a hall, an echo in time, a kick the
       bass ducks under. Every existing song keeps its key, chords, tempo and tune, locked by a test
-      in `band.test.ts`. _(this PR)_
+      in `band.test.ts`. _(#260)_
 - [x] **🔊 It plays the moment it's done (roadmap 3.13)** — the front page now asks "What's your song
       about?" (`HeroAsk.tsx`). One line, one tap, and the studio opens already writing, then the
       song starts by itself, about three seconds later. The tap opens the browser's sound
