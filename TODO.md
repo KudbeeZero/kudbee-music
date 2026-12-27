@@ -80,6 +80,7 @@ binding constraint. The phases below are ordered by what actually drives revenue
   people actually use (candidates already built: SCRIBE AI rewrites, stem export,
   unlimited generations) rather than the full 8-plugin catalog
 - [ ] **Stem export + multi-track downloads** — a concrete deliverable people pay for
+  (free for now: no way to pay yet, founder 2026-12-27)
 - [ ] Usage limits actually enforced server-side per Stripe tier (needs Phase 0)
 
 **Phase 4 — Growth loop (compounding, not paid ads)**
@@ -431,7 +432,7 @@ shipped it. This file is the human-readable view; keep the two in sync._
 _Creator economy + monetization pipeline. Each phase ships as a separate PR following green-loop discipline._
 - **Phase 1 ✅ — Email/password auth** (`lib/hermes/auth.ts`, `EmailAuth.tsx`). Unblocks user identity for all downstream features.
 - **Phase 2 — Creator marketplace** — Artist profiles + beat/template uploads + revenue-share model (30/70 split).
-- **Phase 3 — Stem export** — Multi-track downloads (drums/bass/melody/FX as separate .wav). Premium tier unlock.
+- **Phase 3 — Stem export** — Multi-track downloads (drums/bass/melody/FX as separate .wav). Free for now, since there is no way to pay yet (founder, 2026-12-27); a paid tier is a later decision.
 - **Phase 4 — Workflow docs** — SCRIBE-style interactive guides + onboarding walkthroughs.
 - **Phase 5 — Streaming publish** — Direct release to Spotify/TikTok/YouTube Music (via DistroKit/Tunecore API).
 

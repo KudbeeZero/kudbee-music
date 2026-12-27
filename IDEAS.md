@@ -292,9 +292,9 @@ A second-opinion review flagged real risks worth acting on (truth-first):
   works with no audio upload; (b) MIDI export of the score, to finish the song in a real DAW;
   (c) hand the bounced WAV + timings to `hermes from-song`, closing the loop to a music video
   with zero external audio; (d) key / tempo / groove dials on the Stage (would need a home in
-  `SongInputs` + share links); (e) decide whether separate-stem download stays free — today
-  the WAV matches the mixer, so soloing a stem and downloading it already works, while the
-  tier plan lists stem export as a paid feature.
+  `SongInputs` + share links); (e) ✅ decided (founder, 2026-12-27): separate part downloads stay
+  free for now, since there is no way to pay yet. The WAV matches the mixer, so muting the other
+  parts and downloading already works. Do not gate it behind a tier.
 - ✅ **Hear the song (2026-12-25)** — founder ask was "make this app amazing"; the biggest gap
   was that a music app was silent. Shipped as the Band + the Stage (roadmap 3.7).
 - 💭 **A tabbed "accomplishments" hub (badges/tracking, Dunkin'-Rewards-style) + an "economic" graphs
